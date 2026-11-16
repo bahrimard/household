@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+phpunit.*.xml
+
+# Salinan PRD dan catatan kerja lokal (bukan bagian repo)
+docs/prd/
