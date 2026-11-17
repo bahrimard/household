@@ -34,6 +34,9 @@
             </dl>
 
             <div class="mt-4 flex flex-wrap gap-2">
+                @if ($t->status === 'posted' && $t->type === 'purchase' && ! $t->asset_id && Route::has('assets.create'))
+                    <a href="{{ route('assets.create', ['mode' => 'register', 'transaction' => $t->id]) }}" class="inline-flex items-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">Daftarkan sebagai aset</a>
+                @endif
                 @if ($t->status === 'draft' && $can['record'])
                     <a href="{{ route('finance.transactions.edit', $t->id) }}" class="rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Ubah draf</a>
                     <form method="POST" action="{{ route('finance.transactions.submit', $t->id) }}">@csrf<x-ui.button variant="secondary">Ajukan persetujuan</x-ui.button></form>

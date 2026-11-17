@@ -40,7 +40,16 @@
                 @csrf
                 <div class="space-y-1">
                     <label for="transaction_id" class="block text-sm font-medium text-slate-700">ID transaksi pembelian</label>
-                    <input id="transaction_id" name="transaction_id" value="{{ old('transaction_id', $transactionId) }}" required placeholder="UUID transaksi (lihat halaman detail transaksi)" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                    @if (! empty($unlinkedPurchases))
+                        <select id="transaction_id" name="transaction_id" required class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                            <option value="">Pilih transaksi pembelian…</option>
+                            @foreach ($unlinkedPurchases as $p)
+                                <option value="{{ $p->id }}" @selected(old('transaction_id', $transactionId) === $p->id)>{{ \App\Shared\Support\Format::date($p->date) }} · {{ $p->description }} · {{ \App\Shared\Support\Format::money($p->amount, trim($p->currency)) }}</option>
+                            @endforeach
+                        </select>
+                    @else
+                        <input id="transaction_id" name="transaction_id" value="{{ old('transaction_id', $transactionId) }}" required placeholder="UUID transaksi (lihat halaman detail transaksi)" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                    @endif
                     @error('transaction_id')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
                     @if ($transaction)
                         <p class="text-sm text-slate-600">{{ $transaction->description }} · {{ \App\Shared\Support\Format::date($transaction->date) }} · <x-ui.money :amount="$transaction->amount" :currency="trim($transaction->currency)" /> · status {{ $transaction->status }}@if ($transaction->assetId) · <span class="text-red-600">sudah terdaftar sebagai aset</span>@endif</p>

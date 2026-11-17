@@ -34,6 +34,22 @@ final class EloquentTransactionReader implements TransactionReader
         );
     }
 
+    public function unlinkedAssetPurchases(string $householdId, int $limit = 50): array
+    {
+        return Transaction::query()
+            ->where('household_id', $householdId)
+            ->where('type', 'purchase')
+            ->where('status', Transaction::POSTED)
+            ->whereNull('asset_id')
+            ->orderByDesc('occurred_on')->orderByDesc('created_at')
+            ->limit(max(1, min($limit, 200)))
+            ->pluck('id')
+            ->map(fn ($id) => $this->find($householdId, (string) $id))
+            ->filter()
+            ->values()
+            ->all();
+    }
+
     public function linkAsset(string $householdId, string $transactionId, string $assetId): void
     {
         DB::transaction(function () use ($householdId, $transactionId, $assetId) {

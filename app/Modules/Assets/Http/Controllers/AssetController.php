@@ -67,6 +67,7 @@ final class AssetController extends AssetsController
             'mode' => $transaction !== null || $transactionId !== '' ? 'register' : $mode,
             'transaction' => $transaction,
             'transactionId' => $transactionId,
+            'unlinkedPurchases' => $transactions->unlinkedAssetPurchases($h),
             'categories' => $categories->listFor($h),
             'assetAccounts' => array_values(array_filter($accounts->postableAccounts($h, 'asset'), fn ($a) => ! $a->isCash && ! $a->isContra)),
             'paymentAccounts' => array_values(array_filter(array_merge($accounts->postableAccounts($h, 'asset'), $accounts->postableAccounts($h, 'liability')), fn ($a) => ! $a->isContra)),
