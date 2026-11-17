@@ -1,4 +1,4 @@
-@props(['title' => null, 'wide' => false])
+@props(['title' => null, 'wide' => false, 'subtitle' => null, 'back' => null, 'backLabel' => 'Kembali'])
 @php
     // Ikon garis 24px (gaya lucide) per kunci menu; modul baru otomatis memakai ikon titik.
     $icons = [
@@ -120,13 +120,27 @@
         </header>
 
         <main id="main" tabindex="-1" class="mx-auto w-full {{ $wide ? 'max-w-7xl' : 'max-w-5xl' }} flex-1 space-y-6 p-4 focus:outline-none md:px-8 md:py-10">
-            @if ($title)<h1 class="text-[1.625rem] font-semibold leading-tight tracking-tight text-zinc-950 md:text-[2rem]">{{ $title }}</h1>@endif
+            @if ($title || isset($actions))
+                <div class="page-head">
+                    <div class="min-w-0">
+                        @if ($back)<a href="{{ $back }}" class="page-back"><x-ui.icon name="chevron-left" size="h-4 w-4" /> {{ $backLabel }}</a>@endif
+                        @if ($title)<h1 class="text-[1.625rem] font-semibold leading-tight tracking-tight text-zinc-950 md:text-[2rem]">{{ $title }}</h1>@endif
+                        @if ($subtitle)<p class="mt-1 text-sm text-zinc-600 md:text-base">{{ $subtitle }}</p>@endif
+                    </div>
+                    @isset($actions)<div class="page-actions">{{ $actions }}</div>@endisset
+                </div>
+            @endif
             @if (session('status'))<x-ui.alert type="success">{{ session('status') }}</x-ui.alert>@endif
-            @if ($errors->any() && ! $errors->has('code') )
-                <x-ui.alert type="error">
-                    <p class="font-medium">Ada isian yang perlu diperbaiki:</p>
-                    <ul class="mt-1 list-inside list-disc">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
-                </x-ui.alert>
+            @if ($errors->any() && ! $errors->has('code'))
+                {{-- Pelanggaran aturan bisnis (kunci "domain") berupa satu pesan utuh; selebihnya daftar isian yang salah. --}}
+                @if ($errors->count() === 1 && $errors->has('domain'))
+                    <x-ui.alert type="error">{{ $errors->first('domain') }}</x-ui.alert>
+                @else
+                    <x-ui.alert type="error">
+                        <p class="font-medium">Ada isian yang perlu diperbaiki:</p>
+                        <ul class="mt-1 list-inside list-disc">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+                    </x-ui.alert>
+                @endif
             @endif
             {{ $slot }}
         </main>

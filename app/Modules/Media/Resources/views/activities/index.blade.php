@@ -1,6 +1,6 @@
 <x-layouts.app title="Aktivitas" :wide="true">
     <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <nav class="flex gap-2" aria-label="Filter status">
+        <nav class="flex flex-wrap gap-2" aria-label="Filter status">
             <a href="{{ route('activities.index') }}" class="tab" @if ($status === null) aria-current="page" @endif>Semua</a>
             @foreach (\App\Modules\Media\Models\ActivityRecord::STATUSES as $key => $label)
                 <a href="{{ route('activities.index', ['status' => $key]) }}" class="tab" @if ($status === $key) aria-current="page" @endif>{{ $label }}</a>

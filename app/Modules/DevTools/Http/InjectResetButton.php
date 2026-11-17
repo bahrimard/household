@@ -42,7 +42,7 @@ final class InjectResetButton
 
         $form = '<form method="POST" action="'.e($action).'" data-devtools-reset data-no-loading'
             .' onsubmit="return confirm(\'Reset database dev? Semua user dan data akan dihapus (data acuan tetap).\')"'
-            .' style="position:fixed;left:12px;bottom:12px;z-index:2147483647;margin:0">'
+            .' style="position:fixed;right:12px;bottom:12px;z-index:2147483647;margin:0">'
             .'<input type="hidden" name="_token" value="'.e($csrfToken).'">'
             .'<button type="submit" style="font:600 12px/1.2 system-ui,sans-serif;color:#fff;background:#b91c1c;border:2px solid #fff;'
             .'border-radius:8px;padding:8px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)">DEV · Reset DB</button></form>';

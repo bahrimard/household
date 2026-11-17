@@ -1,11 +1,12 @@
-@props(['name', 'label' => null, 'options' => [], 'value' => null, 'placeholder' => null, 'help' => null])
+@props(['name', 'label' => null, 'options' => [], 'value' => null, 'placeholder' => null, 'help' => null, 'wrap' => null, 'id' => null])
 @php
+    $id = $id ?: $name;
     $hasError = $errors->has($name);
-    $describedBy = trim(($help ? $name.'-help ' : '').($hasError ? $name.'-error' : ''));
+    $describedBy = trim(($help ? $id.'-help ' : '').($hasError ? $id.'-error' : ''));
 @endphp
-<div>
-    @if ($label)<label for="{{ $name }}" class="field-label">{{ $label }}@if ($attributes->has('required'))<span class="text-red-700" aria-hidden="true"> *</span>@endif</label>@endif
-    <select id="{{ $name }}" name="{{ $name }}"
+<div @if ($wrap) class="{{ $wrap }}" @endif>
+    @if ($label)<label for="{{ $id }}" class="field-label">{{ $label }}@if ($attributes->has('required'))<span class="text-red-700" aria-hidden="true"> *</span>@endif</label>@endif
+    <select id="{{ $id }}" name="{{ $name }}"
             @if ($hasError) aria-invalid="true" @endif
             @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif
             {{ $attributes }}>
@@ -14,6 +15,6 @@
             <option value="{{ $optValue }}" @selected((string) old($name, $value) === (string) $optValue)>{{ $optLabel }}</option>
         @endforeach
     </select>
-    @if ($help)<p id="{{ $name }}-help" class="field-help">{{ $help }}</p>@endif
-    @error($name)<p id="{{ $name }}-error" class="field-error">{{ $message }}</p>@enderror
+    @if ($help)<p id="{{ $id }}-help" class="field-help">{{ $help }}</p>@endif
+    @error($name)<p id="{{ $id }}-error" class="field-error">{{ $message }}</p>@enderror
 </div>

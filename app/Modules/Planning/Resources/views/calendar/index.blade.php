@@ -31,7 +31,7 @@
     </div>
 
     <div class="grid gap-4 xl:grid-cols-4">
-        <div class="xl:col-span-3">
+        <div class="min-w-0 xl:col-span-3">
             @if ($view === 'month')
                 <div class="overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200">
                     <div class="grid min-w-[40rem] grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-medium text-slate-500">
