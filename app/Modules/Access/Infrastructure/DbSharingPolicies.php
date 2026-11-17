@@ -65,6 +65,27 @@ final class DbSharingPolicies implements SharingPolicies
         ], $byUserId);
     }
 
+    public function activeFor(string $resourceType, string $resourceId): array
+    {
+        return DB::table('data_sharing_policies')
+            ->where('resource_type', $resourceType)->where('resource_id', $resourceId)
+            ->where('grantee_type', 'user')
+            ->whereNull('revoked_at')
+            ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+            ->orderBy('created_at')
+            ->get(['id', 'grantee_id', 'permission', 'expires_at', 'created_at'])->all();
+    }
+
+    public function resourceIdsSharedWithUser(string $resourceType, string $userId): array
+    {
+        return DB::table('data_sharing_policies')
+            ->where('resource_type', $resourceType)
+            ->where('grantee_type', 'user')->where('grantee_id', $userId)
+            ->whereNull('revoked_at')
+            ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+            ->pluck('resource_id')->map(fn ($v) => (string) $v)->unique()->values()->all();
+    }
+
     public function revokeAllFor(string $resourceType, string $resourceId): void
     {
         DB::table('data_sharing_policies')

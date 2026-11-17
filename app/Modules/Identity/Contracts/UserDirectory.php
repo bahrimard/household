@@ -17,4 +17,7 @@ interface UserDirectory
     public function findByEmail(string $email): ?UserView;
 
     public function isActive(string $userId): bool;
+
+    /** User id pengelola (wali) akun anak yang dikelola, atau null. */
+    public function managerOf(string $userId): ?string;
 }

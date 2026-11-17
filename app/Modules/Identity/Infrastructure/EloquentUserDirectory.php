@@ -40,6 +40,13 @@ final class EloquentUserDirectory implements UserDirectory
         return User::query()->whereKey($userId)->where('status', 'active')->exists();
     }
 
+    public function managerOf(string $userId): ?string
+    {
+        $id = User::query()->whereKey($userId)->value('managed_by_user_id');
+
+        return $id === null ? null : (string) $id;
+    }
+
     private function view(User $user): UserView
     {
         return new UserView($user->id, $user->name, $user->email, $user->locale, $user->timezone, $user->status);

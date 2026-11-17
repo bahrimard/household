@@ -51,6 +51,12 @@
 
             <div class="ml-auto flex items-center gap-3 text-sm">
                 @isset($headerExtra){{ $headerExtra }}@endisset
+                @if (isset($unreadNotifications) && Route::has('notifications.index'))
+                    <a href="{{ route('notifications.index') }}" class="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label="Notifikasi{{ $unreadNotifications ? ', '.$unreadNotifications.' belum dibaca' : '' }}">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0"/></svg>
+                        @if ($unreadNotifications > 0)<span class="absolute -right-0.5 -top-0.5 rounded-full bg-red-600 px-1.5 text-xs font-medium text-white">{{ $unreadNotifications > 99 ? '99+' : $unreadNotifications }}</span>@endif
+                    </a>
+                @endif
                 <a href="{{ route('account.show') }}" class="hidden text-slate-600 hover:text-slate-900 sm:inline">{{ auth()->user()->name }}</a>
                 <form method="POST" action="{{ route('logout') }}">@csrf
                     <button class="rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100">Keluar</button>

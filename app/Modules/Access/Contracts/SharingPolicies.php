@@ -30,4 +30,14 @@ interface SharingPolicies
 
     /** Cabut semua berbagi atas satu resource. */
     public function revokeAllFor(string $resourceType, string $resourceId): void;
+
+    /**
+     * Berbagi aktif (belum dicabut/kedaluwarsa) atas sebuah resource kepada pengguna, untuk ditampilkan ke pemilik.
+     *
+     * @return list<object{id: string, grantee_id: string, permission: string, expires_at: ?string, created_at: string}>
+     */
+    public function activeFor(string $resourceType, string $resourceId): array;
+
+    /** @return list<string> id resource bertipe tertentu yang kini dibagikan langsung kepada user */
+    public function resourceIdsSharedWithUser(string $resourceType, string $userId): array;
 }
