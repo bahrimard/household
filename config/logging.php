@@ -63,6 +63,9 @@ return [
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
+            // Berkas log bisa dibuat oleh root (perintah lewat docker exec) atau www-data (php-fpm);
+            // 0666 menjaga keduanya tetap bisa menulis, supaya gagal log tidak berubah jadi error 500.
+            'permission' => 0666,
         ],
 
         'daily' => [

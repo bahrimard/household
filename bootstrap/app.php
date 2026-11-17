@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
+        // Pelanggaran aturan bisnis dipulangkan ke pengguna sebagai pesan; itu alur normal, bukan kerusakan, jadi tidak dilaporkan ke log.
+        $exceptions->dontReport(DomainRuleViolation::class);
+
         // Pelanggaran aturan bisnis → pesan yang ramah, bukan error 500.
         $exceptions->render(function (DomainRuleViolation $e, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {
