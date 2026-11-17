@@ -5,7 +5,7 @@
 
     <x-ui.card title="Catatan saya">
         <x-slot:actions>
-            <a href="{{ route('notes.create') }}" class="rounded-lg bg-brand-600 px-3 py-1.5 text-sm text-white hover:bg-brand-700">Catatan baru</a>
+            <a href="{{ route('notes.create') }}" class="btn btn-primary">Catatan baru</a>
         </x-slot:actions>
         <ul class="divide-y divide-slate-100 text-sm">
             @forelse ($own as $n)

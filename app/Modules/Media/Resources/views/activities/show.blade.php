@@ -1,8 +1,8 @@
 <x-layouts.app :title="$activity->title" :wide="true">
     <div class="flex flex-wrap gap-2 text-sm">
-        <a href="{{ route('activities.report', $activity->id) }}" class="rounded-lg bg-brand-600 px-3 py-1.5 font-medium text-white hover:bg-brand-700">Laporan akhir</a>
-        <a href="{{ route('activities.report.pdf', $activity->id) }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-50">Unduh PDF</a>
-        @if ($canManage)<a href="{{ route('activities.edit', $activity->id) }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-50">Ubah</a>@endif
+        <a href="{{ route('activities.report', $activity->id) }}" class="btn btn-primary">Laporan akhir</a>
+        <a href="{{ route('activities.report.pdf', $activity->id) }}" class="btn btn-secondary">Unduh PDF</a>
+        @if ($canManage)<a href="{{ route('activities.edit', $activity->id) }}" class="btn btn-secondary">Ubah</a>@endif
         @if ($canDelete)
             <form method="POST" action="{{ route('activities.destroy', $activity->id) }}" onsubmit="return confirm('Hapus aktivitas? Media tidak ikut terhapus.')">@csrf @method('DELETE')<x-ui.button variant="danger">Hapus</x-ui.button></form>
         @endif
@@ -45,7 +45,7 @@
                         <ul class="mt-2 space-y-1 text-xs">
                             @foreach ($media as $m)
                                 <li class="flex items-center justify-between gap-2"><span class="truncate">{{ $m->original_name }}</span>
-                                    <form method="POST" action="{{ route('activities.media.destroy', [$activity->id, $m->id]) }}">@csrf @method('DELETE')<button class="text-red-600 hover:underline">Lepas</button></form></li>
+                                    <form method="POST" action="{{ route('activities.media.destroy', [$activity->id, $m->id]) }}">@csrf @method('DELETE')<button class="text-red-700 hover:underline">Lepas</button></form></li>
                             @endforeach
                         </ul>
                     @endif
@@ -64,7 +64,7 @@
                         <ul class="mt-2 space-y-1 text-xs">
                             @foreach ($activity->places as $p)
                                 <li class="flex items-center justify-between gap-2"><span>{{ $p->name }}</span>
-                                    <form method="POST" action="{{ route('activities.places.destroy', [$activity->id, $p->id]) }}">@csrf @method('DELETE')<button class="text-red-600 hover:underline">Hapus</button></form></li>
+                                    <form method="POST" action="{{ route('activities.places.destroy', [$activity->id, $p->id]) }}">@csrf @method('DELETE')<button class="text-red-700 hover:underline">Hapus</button></form></li>
                             @endforeach
                         </ul>
                     @endif
@@ -88,7 +88,7 @@
                             <li>@if ($l->safeUrl())<a href="{{ $l->safeUrl() }}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline">{{ $l->title ?: 'Tonton' }}</a>@else{{ $l->title }}@endif
                                 <x-ui.badge>{{ $l->status }}</x-ui.badge>
                                 @if ($l->status === 'live')
-                                    <form method="POST" action="{{ route('activities.live.end', [$activity->id, $l->id]) }}" class="inline">@csrf<button class="text-red-600 hover:underline">Akhiri</button></form>
+                                    <form method="POST" action="{{ route('activities.live.end', [$activity->id, $l->id]) }}" class="inline">@csrf<button class="text-red-700 hover:underline">Akhiri</button></form>
                                 @endif
                             </li>
                         @endforeach

@@ -1,12 +1,12 @@
 @props(['title' => null, 'subtitle' => null])
-<section {{ $attributes->class(['rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200']) }}>
+<section {{ $attributes->class(['rounded-md border border-slate-200 bg-white p-5 sm:p-6']) }}>
     @if ($title || isset($actions))
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                @if ($title)<h2 class="text-base font-semibold">{{ $title }}</h2>@endif
-                @if ($subtitle)<p class="text-sm text-slate-500">{{ $subtitle }}</p>@endif
+                @if ($title)<h2 class="text-base font-semibold text-slate-900">{{ $title }}</h2>@endif
+                @if ($subtitle)<p class="mt-0.5 text-sm text-slate-600">{{ $subtitle }}</p>@endif
             </div>
-            @isset($actions)<div class="flex gap-2">{{ $actions }}</div>@endisset
+            @isset($actions)<div class="flex flex-wrap gap-2">{{ $actions }}</div>@endisset
         </div>
     @endif
     {{ $slot }}

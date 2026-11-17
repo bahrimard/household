@@ -3,7 +3,7 @@
     <x-ui.card subtitle="Periode tertutup menolak posting; periode terkunci bersifat permanen. Koreksi di periode tertutup dilakukan lewat jurnal pembalik pada periode berjalan.">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-left text-slate-500"><th class="py-2">Periode</th><th>Rentang</th><th>Status</th>@if ($canClose)<th></th>@endif</tr></thead>
+                <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Periode</th><th scope="col">Rentang</th><th scope="col">Status</th>@if ($canClose)<th scope="col"></th>@endif</tr></thead>
                 <tbody>
                     @forelse ($periods as $p)
                         <tr class="border-t border-slate-100">

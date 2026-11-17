@@ -25,7 +25,7 @@
         <p>Belum ada pengeluaran yang ditautkan.</p>
     @else
         <table>
-            <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Akun</th><th style="text-align:right">Jumlah</th></tr></thead>
+            <thead><tr><th scope="col">Tanggal</th><th scope="col">Keterangan</th><th scope="col">Akun</th><th scope="col" style="text-align:right">Jumlah</th></tr></thead>
             <tbody>
             @foreach ($expenses as $e)
                 <tr><td>{{ $e->date }}</td><td>{{ $e->description }}</td><td>{{ $e->accountName ?? '—' }}</td><td style="text-align:right">{{ \App\Shared\Support\Format::money($e->amount, $e->currency) }}</td></tr>

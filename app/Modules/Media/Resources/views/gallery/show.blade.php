@@ -21,7 +21,7 @@
         <dl class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             <dt class="text-slate-500">Nama berkas</dt><dd class="break-all">{{ $asset->original_name }}</dd>
             <dt class="text-slate-500">Jenis / ukuran</dt><dd>{{ $asset->type }} · {{ $asset->mime }} · {{ $kb($asset->size) }}</dd>
-            <dt class="text-slate-500">Tanggal</dt><dd>{{ $asset->takenAt()->translatedFormat('d F Y H:i') }}@if (! $asset->captured_at) <span class="text-slate-400">(waktu unggah)</span>@endif</dd>
+            <dt class="text-slate-500">Tanggal</dt><dd>{{ $asset->takenAt()->translatedFormat('d F Y H:i') }}@if (! $asset->captured_at) <span class="text-slate-600">(waktu unggah)</span>@endif</dd>
             <dt class="text-slate-500">Privasi</dt><dd><x-ui.badge :color="$asset->classification === 'shared' ? 'green' : 'amber'">{{ $classLabels[$asset->classification] ?? $asset->classification }}</x-ui.badge></dd>
             <dt class="text-slate-500">Status</dt><dd>{{ $statusLabels[$asset->status] ?? $asset->status }}</dd>
             @if ($meta?->width)<dt class="text-slate-500">Dimensi</dt><dd>{{ $meta->width }} × {{ $meta->height }} px</dd>@endif
@@ -29,7 +29,7 @@
                 <dt class="text-slate-500">Kamera</dt><dd>{{ trim(($meta->exif['Make'] ?? '').' '.($meta->exif['Model'] ?? '')) ?: '—' }}</dd>
             @endif
             @if ($showGps && $meta && $meta->gps_lat !== null)
-                <dt class="text-slate-500">Lokasi (GPS)</dt><dd>{{ $meta->gps_lat }}, {{ $meta->gps_lng }} <span class="text-xs text-slate-400">hanya terlihat oleh Anda</span></dd>
+                <dt class="text-slate-500">Lokasi (GPS)</dt><dd>{{ $meta->gps_lat }}, {{ $meta->gps_lng }} <span class="text-xs text-slate-600">hanya terlihat oleh Anda</span></dd>
             @endif
             @if ($activity)<dt class="text-slate-500">Aktivitas</dt><dd><a class="text-brand-700 hover:underline" href="{{ route('activities.show', $activity->id) }}">{{ $activity->title }}</a></dd>@endif
         </dl>
@@ -37,7 +37,7 @@
 
         @if ($asset->status === 'ready')
             <div class="mt-4 flex flex-wrap gap-2">
-                <a href="{{ route('gallery.download', $asset->id) }}" class="inline-flex items-center rounded-lg px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Unduh</a>
+                <a href="{{ route('gallery.download', $asset->id) }}" class="btn btn-secondary">Unduh</a>
                 @if ($canManage)
                     <form method="POST" action="{{ route('gallery.destroy', $asset->id) }}" onsubmit="return confirm('Hapus media ini secara permanen?')">@csrf @method('DELETE')<x-ui.button variant="danger">Hapus</x-ui.button></form>
                 @endif
@@ -64,9 +64,9 @@
             <ul class="space-y-1 text-sm">
                 @forelse ($shares as $s)
                     <li class="flex items-center justify-between gap-2"><span>{{ $shareNames[$s->person_id]->fullName ?? 'Anggota' }}</span>
-                        <form method="POST" action="{{ route('gallery.unshare', [$asset->id, $s->id]) }}">@csrf @method('DELETE')<button class="text-xs text-red-600 hover:underline">Cabut</button></form></li>
+                        <form method="POST" action="{{ route('gallery.unshare', [$asset->id, $s->id]) }}">@csrf @method('DELETE')<button class="text-xs text-red-700 hover:underline">Cabut</button></form></li>
                 @empty
-                    <li class="text-slate-400">Belum dibagikan secara khusus.</li>
+                    <li class="text-slate-600">Belum dibagikan secara khusus.</li>
                 @endforelse
             </ul>
             <form method="POST" action="{{ route('gallery.share', $asset->id) }}" class="mt-3 flex flex-wrap items-end gap-2">@csrf
@@ -81,7 +81,7 @@
             <form method="POST" action="{{ $albums->isEmpty() ? '#' : route('gallery.albums.items.store', $albums->first()->id) }}" class="flex flex-wrap items-end gap-2" id="album-form">@csrf
                 <input type="hidden" name="asset_id" value="{{ $asset->id }}">
                 <div class="space-y-1">
-                    <label for="album-select" class="block text-sm font-medium text-slate-700">Tambahkan ke album</label>
+                    <label for="album-select" class="field-label">Tambahkan ke album</label>
                     <select id="album-select" class="block rounded-lg border-slate-300 text-sm" onchange="this.form.action = this.value">
                         @foreach ($albums as $a)<option value="{{ route('gallery.albums.items.store', $a->id) }}">{{ $a->name }}{{ in_array($a->id, $inAlbums, true) ? ' (sudah)' : '' }}</option>@endforeach
                     </select>
@@ -119,7 +119,7 @@
                 @foreach ($jobs as $j)
                     <li class="flex flex-wrap items-center gap-2">Unggahan {{ $j->target }}: <x-ui.badge :color="$j->status === 'failed' ? 'red' : ($j->status === 'done' ? 'green' : 'blue')">{{ $jobLabels[$j->status] ?? $j->status }}</x-ui.badge>
                         <span class="text-slate-500">percobaan {{ $j->attempts }}/{{ $j->max_attempts }}</span>
-                        @if ($j->last_error)<span class="text-xs text-red-600">{{ $j->last_error }}</span>@endif
+                        @if ($j->last_error)<span class="text-xs text-red-700">{{ $j->last_error }}</span>@endif
                         @if ($j->status === 'failed')
                             <form method="POST" action="{{ route('gallery.uploads.retry', $j->id) }}">@csrf<button class="text-xs text-brand-700 hover:underline">Coba lagi</button></form>
                         @endif

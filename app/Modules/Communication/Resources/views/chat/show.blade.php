@@ -28,7 +28,7 @@
                 </template>
             </div>
 
-            <p x-show="error" x-text="error" role="alert" class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800"></p>
+            <p x-show="error" x-text="error" role="alert" class="btn btn-ghost bg-red-50 text-red-800"></p>
 
             <form class="mt-3 space-y-2 border-t border-slate-100 pt-3" @submit.prevent="submit()">
                 <div x-show="replyTo" class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-1 text-xs text-slate-600">
@@ -41,7 +41,7 @@
                 </div>
                 <label for="chat-body" class="sr-only">Tulis pesan</label>
                 <textarea id="chat-body" x-model="body" rows="2" maxlength="4000" placeholder="Tulis pesan…"
-                          class="block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500"
+                          class="block w-full rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500"
                           @keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); submit(); }"></textarea>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <label class="text-xs text-slate-600" x-show="!editing">Lampiran

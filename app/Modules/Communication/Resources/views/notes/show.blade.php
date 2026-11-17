@@ -10,7 +10,7 @@
 
         @if ($isOwner)
             <div class="mt-4 flex flex-wrap gap-2">
-                <a href="{{ route('notes.edit', $note->id) }}" class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Ubah</a>
+                <a href="{{ route('notes.edit', $note->id) }}" class="btn btn-secondary">Ubah</a>
                 <form method="POST" action="{{ route('notes.pin', $note->id) }}">@csrf<x-ui.button variant="secondary">{{ $note->pinned ? 'Lepas sematan' : 'Sematkan' }}</x-ui.button></form>
                 @if ($note->hasPasscode())
                     <form method="POST" action="{{ route('notes.lock', $note->id) }}">@csrf<x-ui.button variant="secondary">Kunci sekarang</x-ui.button></form>

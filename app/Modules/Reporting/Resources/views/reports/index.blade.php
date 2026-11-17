@@ -28,7 +28,7 @@
                     @if ($item['definition']->user_id === $userId)
                         <form method="POST" action="{{ route('reports.saved.destroy', $item['definition']->id) }}" onsubmit="return confirm('Hapus laporan tersimpan ini?')">
                             @csrf @method('DELETE')
-                            <button class="text-red-600 hover:underline">Hapus</button>
+                            <button class="text-red-700 hover:underline">Hapus</button>
                         </form>
                     @endif
                 </li>

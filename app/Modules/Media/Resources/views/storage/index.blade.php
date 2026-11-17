@@ -8,7 +8,7 @@
                         @unless ($p->is_default)
                             <form method="POST" action="{{ route('gallery.storage.default', $p->id) }}">@csrf<button class="text-xs text-brand-700 hover:underline">Jadikan bawaan</button></form>
                         @endunless
-                        <form method="POST" action="{{ route('gallery.storage.destroy', $p->id) }}" onsubmit="return confirm('Hapus penyedia ini?')">@csrf @method('DELETE')<button class="text-xs text-red-600 hover:underline">Hapus</button></form>
+                        <form method="POST" action="{{ route('gallery.storage.destroy', $p->id) }}" onsubmit="return confirm('Hapus penyedia ini?')">@csrf @method('DELETE')<button class="text-xs text-red-700 hover:underline">Hapus</button></form>
                     </span>
                 </li>
             @empty

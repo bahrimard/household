@@ -8,9 +8,9 @@
 
     <x-ui.card>
         <x-slot:actions>
-            <a href="{{ route('assets.advisor', $asset->id) }}" class="rounded-lg bg-white px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Asisten harga jual</a>
-            @if ($canDispose)<a href="{{ route('assets.dispose.create', $asset->id) }}" class="rounded-lg bg-red-600 px-3 py-1.5 text-sm text-white hover:bg-red-700">Jual / lepas aset</a>@endif
-            <a href="{{ route('assets.schedule.export', [$asset->id, 'format' => 'xlsx']) }}" class="rounded-lg bg-white px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Ekspor jadwal</a>
+            <a href="{{ route('assets.advisor', $asset->id) }}" class="btn btn-secondary">Asisten harga jual</a>
+            @if ($canDispose)<a href="{{ route('assets.dispose.create', $asset->id) }}" class="btn btn-danger">Jual / lepas aset</a>@endif
+            <a href="{{ route('assets.schedule.export', [$asset->id, 'format' => 'xlsx']) }}" class="btn btn-secondary">Ekspor jadwal</a>
         </x-slot:actions>
         <div class="mb-3 flex flex-wrap items-center gap-2">
             <x-ui.badge :color="$statusColors[$asset->status]">{{ $statusLabels[$asset->status] }}</x-ui.badge>
@@ -57,9 +57,9 @@
                 <x-ui.input name="name" label="Nama" :value="$asset->name" maxlength="150" required />
                 <x-ui.input name="serial_number" label="Nomor seri" :value="$asset->serial_number" maxlength="100" />
                 <x-ui.input name="location" label="Lokasi" :value="$asset->location" maxlength="150" />
-                <div class="space-y-1"><label for="condition" class="block text-sm font-medium text-slate-700">Kondisi</label><select id="condition" name="condition" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($conditions as $v => $l)<option value="{{ $v }}" @selected($asset->condition === $v)>{{ $l }}</option>@endforeach</select></div>
+                <div class="space-y-1"><label for="condition" class="field-label">Kondisi</label><select id="condition" name="condition" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($conditions as $v => $l)<option value="{{ $v }}" @selected($asset->condition === $v)>{{ $l }}</option>@endforeach</select></div>
                 <x-ui.input name="warranty_until" type="date" label="Garansi sampai" :value="$asset->warranty_until?->format('Y-m-d')" />
-                <div class="space-y-1"><label for="classification" class="block text-sm font-medium text-slate-700">Visibilitas</label><select id="classification" name="classification" class="block w-full rounded-lg border-slate-300 text-sm"><option value="shared" @selected($asset->classification === 'shared')>Dibagikan</option><option value="private" @selected($asset->classification === 'private')>Privat</option></select></div>
+                <div class="space-y-1"><label for="classification" class="field-label">Visibilitas</label><select id="classification" name="classification" class="block w-full rounded-lg border-slate-300 text-sm"><option value="shared" @selected($asset->classification === 'shared')>Dibagikan</option><option value="private" @selected($asset->classification === 'private')>Privat</option></select></div>
                 <div class="sm:col-span-3"><x-ui.textarea name="description" label="Deskripsi" :value="$asset->description" :rows="2" /></div>
                 <div class="sm:col-span-3"><x-ui.textarea name="notes" label="Catatan" :value="$asset->notes" :rows="2" /></div>
                 <div class="sm:col-span-3"><x-ui.button>Simpan perubahan</x-ui.button></div>
@@ -93,7 +93,7 @@
         @else
             <div class="max-h-96 overflow-auto">
                 <table class="w-full text-sm">
-                    <thead class="sticky top-0 bg-white"><tr class="text-left text-slate-500"><th class="py-2">#</th><th>Periode</th><th class="text-right">Penyusutan</th><th class="text-right">Akumulasi</th><th class="text-right">Nilai buku</th><th>Status</th></tr></thead>
+                    <thead class="sticky top-0 bg-white"><tr class="text-left text-slate-500"><th scope="col" class="py-2">#</th><th scope="col">Periode</th><th scope="col" class="text-right">Penyusutan</th><th scope="col" class="text-right">Akumulasi</th><th scope="col" class="text-right">Nilai buku</th><th scope="col">Status</th></tr></thead>
                     <tbody>
                         @foreach ($schedule as $s)
                             <tr class="border-t border-slate-100">
@@ -115,7 +115,7 @@
                 <p class="text-sm font-medium sm:col-span-4">Revisi estimasi (berlaku ke periode berikutnya; riwayat tidak berubah)</p>
                 <x-ui.input name="useful_life_months" type="number" label="Umur manfaat total (bulan)" :value="$asset->useful_life_months" min="1" max="1200" required />
                 <x-ui.input name="salvage_value" label="Nilai residu" :value="$asset->salvage_value" inputmode="decimal" />
-                <div class="space-y-1"><label for="rev_method" class="block text-sm font-medium text-slate-700">Metode</label><select id="rev_method" name="depreciation_method" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($methods as $v => $l)<option value="{{ $v }}" @selected($asset->depreciation_method === $v)>{{ $l }}</option>@endforeach</select></div>
+                <div class="space-y-1"><label for="rev_method" class="field-label">Metode</label><select id="rev_method" name="depreciation_method" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($methods as $v => $l)<option value="{{ $v }}" @selected($asset->depreciation_method === $v)>{{ $l }}</option>@endforeach</select></div>
                 <div class="flex items-end"><x-ui.button variant="secondary">Revisi estimasi</x-ui.button></div>
             </form>
         @endif
@@ -123,7 +123,7 @@
 
     <x-ui.card title="Valuasi">
         <table class="w-full text-sm">
-            <thead><tr class="text-left text-slate-500"><th class="py-2">Tanggal</th><th>Jenis</th><th class="text-right">Nilai</th><th>Sumber</th></tr></thead>
+            <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Tanggal</th><th scope="col">Jenis</th><th scope="col" class="text-right">Nilai</th><th scope="col">Sumber</th></tr></thead>
             <tbody>
                 @forelse ($valuations as $v)
                     <tr class="border-t border-slate-100"><td class="py-1.5">{{ \App\Shared\Support\Format::date($v->valued_on) }}</td><td>{{ $valuationTypes[$v->type] }}</td><td class="text-right"><x-ui.money :amount="$v->amount" :currency="$asset->currency" /></td><td>{{ $v->source ?: '—' }}</td></tr>
@@ -136,7 +136,7 @@
             <form method="POST" action="{{ route('assets.valuations.store', $asset->id) }}" class="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-5">
                 @csrf
                 <x-ui.input name="valued_on" type="date" label="Tanggal" :value="$today" required />
-                <div class="space-y-1"><label for="val_type" class="block text-sm font-medium text-slate-700">Jenis</label><select id="val_type" name="type" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($valuationTypes as $v => $l)<option value="{{ $v }}" @selected($v === 'market')>{{ $l }}</option>@endforeach</select></div>
+                <div class="space-y-1"><label for="val_type" class="field-label">Jenis</label><select id="val_type" name="type" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($valuationTypes as $v => $l)<option value="{{ $v }}" @selected($v === 'market')>{{ $l }}</option>@endforeach</select></div>
                 <x-ui.input name="amount" label="Nilai" inputmode="decimal" required />
                 <x-ui.input name="source" label="Sumber" maxlength="150" />
                 <div class="flex items-end"><x-ui.button variant="secondary">Catat valuasi</x-ui.button></div>
@@ -146,7 +146,7 @@
 
     <x-ui.card title="Pemeliharaan">
         <table class="w-full text-sm">
-            <thead><tr class="text-left text-slate-500"><th class="py-2">Tanggal</th><th>Pekerjaan</th><th>Vendor</th><th class="text-right">Biaya</th><th>Berikutnya</th></tr></thead>
+            <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Tanggal</th><th scope="col">Pekerjaan</th><th scope="col">Vendor</th><th scope="col" class="text-right">Biaya</th><th scope="col">Berikutnya</th></tr></thead>
             <tbody>
                 @forelse ($maintenance as $m)
                     <tr class="border-t border-slate-100"><td class="py-1.5">{{ \App\Shared\Support\Format::date($m->performed_on) }}</td><td>{{ $m->description }}</td><td>{{ $m->vendor ?: '—' }}</td><td class="text-right"><x-ui.money :amount="$m->cost" :currency="$asset->currency" /></td><td>{{ \App\Shared\Support\Format::date($m->next_due_on) }}</td></tr>

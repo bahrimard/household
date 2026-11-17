@@ -5,9 +5,9 @@
 @endphp
 <x-layouts.app title="Galeri" :wide="true">
     <div class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="{{ route('gallery.albums') }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-100">Album</a>
-        <a href="{{ route('activities.index') }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-100">Aktivitas</a>
-        <a href="{{ route('gallery.storage') }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-100">Penyimpanan</a>
+        <a href="{{ route('gallery.albums') }}" class="btn btn-secondary">Album</a>
+        <a href="{{ route('activities.index') }}" class="btn btn-secondary">Aktivitas</a>
+        <a href="{{ route('gallery.storage') }}" class="btn btn-secondary">Penyimpanan</a>
     </div>
 
     @if ($canUpload)
@@ -15,7 +15,7 @@
             <form id="upload-form" method="POST" action="{{ route('gallery.upload') }}" enctype="multipart/form-data" class="space-y-3" data-household="{{ $householdId }}">
                 @csrf
                 <div class="space-y-1">
-                    <label for="upload-files" class="block text-sm font-medium text-slate-700">Berkas (foto, video, audio, dokumen)</label>
+                    <label for="upload-files" class="field-label">Berkas (foto, video, audio, dokumen)</label>
                     <input id="upload-files" type="file" name="files[]" multiple required class="block w-full text-sm" accept="image/*,video/*,audio/*,.pdf,.txt,.docx,.xlsx,.pptx">
                 </div>
                 <div class="grid gap-3 md:grid-cols-3">
@@ -26,13 +26,13 @@
                 <div class="flex flex-wrap items-center gap-3">
                     <x-ui.button>Unggah</x-ui.button>
                     <span id="queue-status" class="text-sm text-slate-500" role="status" aria-live="polite"></span>
-                    <button type="button" id="queue-sync" class="hidden rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-100">Sinkronkan antrean</button>
+                    <button type="button" id="queue-sync" class="btn btn-secondary hidden">Sinkronkan antrean</button>
                 </div>
             </form>
         </x-ui.card>
     @endif
 
-    <form method="GET" action="{{ route('gallery.index') }}" class="grid gap-2 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2 lg:grid-cols-6">
+    <form method="GET" action="{{ route('gallery.index') }}" class="grid gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:grid-cols-2 lg:grid-cols-6">
         <x-ui.input name="q" label="Cari" :value="$filters['q'] ?? ''" />
         <x-ui.select name="type" label="Jenis" placeholder="Semua" :options="$typeLabels" :value="$filters['type'] ?? ''" />
         <x-ui.select name="album" label="Album" placeholder="Semua" :options="$albums->pluck('name', 'id')->all()" :value="$filters['album'] ?? ''" />

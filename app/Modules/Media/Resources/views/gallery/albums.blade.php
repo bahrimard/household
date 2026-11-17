@@ -10,7 +10,7 @@
     @endif
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($albums as $a)
-            <a href="{{ route('gallery.albums.show', $a->id) }}" class="block rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 hover:ring-brand-500">
+            <a href="{{ route('gallery.albums.show', $a->id) }}" class="block rounded-2xl bg-white p-4 ring-1 ring-slate-200 hover:ring-brand-500">
                 <p class="font-medium">{{ $a->name }}</p>
                 <p class="text-sm text-slate-500">{{ $a->visible_count }} media</p>
                 @if ($a->description)<p class="mt-1 line-clamp-2 text-xs text-slate-500">{{ $a->description }}</p>@endif

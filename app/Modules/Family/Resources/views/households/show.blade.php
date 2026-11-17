@@ -2,7 +2,7 @@
     <x-ui.card title="Anggota" subtitle="Keanggotaan terpisah dari relasi keluarga dan kepemilikan aset.">
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
-                <thead class="text-left text-slate-500"><tr><th class="py-2">Nama</th><th>Peran</th><th>Bergabung</th><th></th></tr></thead>
+                <thead class="text-left text-slate-500"><tr><th scope="col" class="py-2">Nama</th><th scope="col">Peran</th><th scope="col">Bergabung</th><th scope="col"></th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                 @foreach ($members as $m)
                     @php($role = $roleByMember[$m->id] ?? 'member')
@@ -24,7 +24,7 @@
                             @if ($canManageMembers || $m->person_id === $myPersonId)
                                 <form method="POST" action="{{ route('household.members.remove', $m->id) }}" onsubmit="return confirm('Yakin?')">
                                     @csrf @method('DELETE')
-                                    <button class="text-red-600 hover:underline">{{ $m->person_id === $myPersonId ? 'Keluar' : 'Keluarkan' }}</button>
+                                    <button class="text-red-700 hover:underline">{{ $m->person_id === $myPersonId ? 'Keluar' : 'Keluarkan' }}</button>
                                 </form>
                             @endif
                         </td>
@@ -57,7 +57,7 @@
                             <span class="flex gap-3">
                                 @if ($inv->status === 'awaiting_approval' && $canManageMembers)
                                     <form method="POST" action="{{ route('household.invitations.approve', $inv->id) }}">@csrf<button class="text-emerald-700 hover:underline">Setujui</button></form>
-                                    <form method="POST" action="{{ route('household.invitations.reject', $inv->id) }}">@csrf<button class="text-red-600 hover:underline">Tolak</button></form>
+                                    <form method="POST" action="{{ route('household.invitations.reject', $inv->id) }}">@csrf<button class="text-red-700 hover:underline">Tolak</button></form>
                                 @endif
                                 <form method="POST" action="{{ route('household.invitations.revoke', $inv->id) }}">@csrf @method('DELETE')<button class="text-slate-500 hover:underline">Cabut</button></form>
                             </span>

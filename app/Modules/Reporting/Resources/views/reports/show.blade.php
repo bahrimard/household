@@ -13,8 +13,8 @@
             </ul>
         @endif
         <div class="mt-4 flex gap-3">
-            <a href="{{ $url }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Buka laporan</a>
-            <a href="{{ route('reports.index') }}" class="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Kembali</a>
+            <a href="{{ $url }}" class="btn btn-primary">Buka laporan</a>
+            <a href="{{ route('reports.index') }}" class="btn btn-secondary">Kembali</a>
         </div>
     </x-ui.card>
 </x-layouts.app>

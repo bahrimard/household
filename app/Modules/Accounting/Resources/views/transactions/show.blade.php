@@ -35,10 +35,10 @@
 
             <div class="mt-4 flex flex-wrap gap-2">
                 @if ($t->status === 'posted' && $t->type === 'purchase' && ! $t->asset_id && Route::has('assets.create'))
-                    <a href="{{ route('assets.create', ['mode' => 'register', 'transaction' => $t->id]) }}" class="inline-flex items-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">Daftarkan sebagai aset</a>
+                    <a href="{{ route('assets.create', ['mode' => 'register', 'transaction' => $t->id]) }}" class="btn btn-secondary">Daftarkan sebagai aset</a>
                 @endif
                 @if ($t->status === 'draft' && $can['record'])
-                    <a href="{{ route('finance.transactions.edit', $t->id) }}" class="rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Ubah draf</a>
+                    <a href="{{ route('finance.transactions.edit', $t->id) }}" class="btn btn-secondary">Ubah draf</a>
                     <form method="POST" action="{{ route('finance.transactions.submit', $t->id) }}">@csrf<x-ui.button variant="secondary">Ajukan persetujuan</x-ui.button></form>
                     <form method="POST" action="{{ route('finance.transactions.destroy', $t->id) }}" onsubmit="return confirm('Hapus draf ini?')">@csrf @method('DELETE')<x-ui.button variant="danger">Hapus draf</x-ui.button></form>
                 @endif
@@ -74,7 +74,7 @@
 
     @if ($t->status === 'draft' && $t->is_advanced)
         <x-ui.card title="Baris jurnal (draf)">
-            <table class="w-full text-sm"><thead><tr class="text-left text-slate-500"><th>Akun</th><th class="text-right">Debit</th><th class="text-right">Kredit</th></tr></thead><tbody>
+            <table class="w-full text-sm"><thead><tr class="text-left text-slate-500"><th scope="col">Akun</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Kredit</th></tr></thead><tbody>
                 @foreach ($draftLines as $l)<tr class="border-t border-slate-100"><td class="py-1">{{ $accountNames[$l->account_id] ?? '—' }}</td><td class="text-right"><x-ui.money :amount="$l->debit" :currency="trim($t->currency)" /></td><td class="text-right"><x-ui.money :amount="$l->credit" :currency="trim($t->currency)" /></td></tr>@endforeach
             </tbody></table>
         </x-ui.card>
@@ -83,7 +83,7 @@
     @foreach ($journal as $entry)
         <x-ui.card :title="($entry['is_reversal'] ? 'Jurnal pembalik · ' : 'Jurnal · ').\App\Shared\Support\Format::date($entry['date'])" :subtitle="$entry['description']">
             <p class="mb-2 break-all font-mono text-xs text-slate-500">ID jurnal: {{ $entry['id'] }}</p>
-            <table class="w-full text-sm"><thead><tr class="text-left text-slate-500"><th>Akun</th><th class="text-right">Debit</th><th class="text-right">Kredit</th></tr></thead><tbody>
+            <table class="w-full text-sm"><thead><tr class="text-left text-slate-500"><th scope="col">Akun</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Kredit</th></tr></thead><tbody>
                 @foreach ($entry['lines'] as $l)
                     <tr class="border-t border-slate-100"><td class="py-1"><a class="hover:underline" href="{{ route('finance.accounts.show', $l->account_id) }}">{{ $accountNames[$l->account_id] ?? '—' }}</a></td><td class="text-right"><x-ui.money :amount="$l->debit" :currency="trim($t->currency)" /></td><td class="text-right"><x-ui.money :amount="$l->credit" :currency="trim($t->currency)" /></td></tr>
                 @endforeach
@@ -98,7 +98,7 @@
                     <a class="text-brand-700 hover:underline" href="{{ route('finance.transactions.attachments.download', [$t->id, $a->id]) }}">{{ $a->original_name }}</a>
                     <span class="flex items-center gap-2 text-xs text-slate-500">{{ number_format($a->size_bytes / 1024, 0, ',', '.') }} KB
                         @if (in_array($t->status, ['draft', 'pending'], true) && $can['record'])
-                            <form method="POST" action="{{ route('finance.transactions.attachments.destroy', [$t->id, $a->id]) }}">@csrf @method('DELETE')<button class="text-red-600 hover:underline">Hapus</button></form>
+                            <form method="POST" action="{{ route('finance.transactions.attachments.destroy', [$t->id, $a->id]) }}">@csrf @method('DELETE')<button class="text-red-700 hover:underline">Hapus</button></form>
                         @endif
                     </span>
                 </li>
@@ -109,7 +109,7 @@
         @if ($can['record'] && $t->status !== 'voided')
             <form method="POST" action="{{ route('finance.transactions.attachments.store', $t->id) }}" enctype="multipart/form-data" class="mt-3 flex flex-wrap items-end gap-2">
                 @csrf
-                <div><label for="file" class="block text-xs text-slate-500">Tambah lampiran</label><input id="file" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required class="text-sm"></div>
+                <div><label for="file" class="field-label">Tambah lampiran</label><input id="file" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required class="text-sm"></div>
                 <x-ui.button variant="secondary">Unggah</x-ui.button>
             </form>
         @endif
