@@ -11,6 +11,7 @@ use App\Modules\Family\Console\BackfillHouseholdRegions;
 use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Contracts\GuardianLookup;
 use App\Modules\Family\Contracts\HouseholdDirectory;
+use App\Modules\Family\Contracts\InvitationGateway;
 use App\Modules\Family\Contracts\MembershipLookup;
 use App\Modules\Family\Contracts\PersonDirectory;
 use App\Modules\Family\Http\Middleware\EnsureHousehold;
@@ -18,6 +19,7 @@ use App\Modules\Family\Infrastructure\CurrentHouseholdResolver;
 use App\Modules\Family\Infrastructure\FamilyDataExporter;
 use App\Modules\Family\Infrastructure\FamilyDirectory;
 use App\Modules\Family\Infrastructure\FamilyGuardianLookup;
+use App\Modules\Family\Infrastructure\FamilyInvitationGateway;
 use App\Modules\Identity\Contracts\PersonalDataExporter;
 use App\Modules\Identity\Events\UserAnonymized;
 use App\Modules\Identity\Events\UserRegistered;
@@ -41,6 +43,7 @@ final class FamilyServiceProvider extends ModuleProvider
         $this->app->bind(MembershipLookup::class, FamilyDirectory::class);
         $this->app->bind(PersonDirectory::class, FamilyDirectory::class);
         $this->app->bind(GuardianLookup::class, FamilyGuardianLookup::class);
+        $this->app->bind(InvitationGateway::class, FamilyInvitationGateway::class);
         $this->app->scoped(CurrentHousehold::class, CurrentHouseholdResolver::class);
 
         $this->app->singleton(NavRegistry::class);

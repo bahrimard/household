@@ -176,9 +176,11 @@ final class HouseholdController
         }
 
         $userId = (string) $request->user()->id;
-        $service->invite($id, $userId, (string) $this->memberships->roleKeyFor($userId, $id), $data['email'], $data['role_key'], $relationship);
+        [, $token] = $service->invite($id, $userId, (string) $this->memberships->roleKeyFor($userId, $id), $data['email'], $data['role_key'], $relationship);
 
-        return back()->with('status', 'Undangan dikirim.');
+        // Tautan yang sama dengan isi email ditampilkan sekali agar bisa dibagikan lewat WhatsApp dsb. (disimpan hanya di flash sesi).
+        return back()->with('status', 'Undangan dikirim ke email. Tautannya juga bisa disalin dan dibagikan langsung.')
+            ->with('invitation_link', route('invitations.show', $token));
     }
 
     public function approveInvitation(Request $request, string $invitation, InvitationService $service): RedirectResponse

@@ -46,6 +46,17 @@
                 <div class="md:col-span-4"><x-ui.button>Kirim undangan</x-ui.button></div>
             </form>
 
+            @if (session('invitation_link'))
+                <div class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950" x-data="{ copied: false, async copy() { try { await navigator.clipboard.writeText(this.$refs.link.value); this.copied = true; setTimeout(() => this.copied = false, 2500); } catch (e) { this.$refs.link.select(); } } }">
+                    <label for="invitation-link" class="font-medium">Tautan undangan (berlaku {{ \App\Modules\Family\Application\InvitationService::TTL_DAYS }} hari, hanya bisa dipakai pemilik email)</label>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        <input id="invitation-link" x-ref="link" type="text" readonly value="{{ session('invitation_link') }}" class="min-w-0 flex-1" @focus="$el.select()">
+                        <button type="button" class="btn btn-secondary btn-sm" @click="copy()">Salin tautan</button>
+                    </div>
+                    <p class="mt-2 text-xs" role="status" aria-live="polite"><span x-show="copied" x-cloak>Tautan disalin.</span></p>
+                </div>
+            @endif
+
             @if ($invitations->isNotEmpty())
                 <h3 class="mt-5 text-sm font-semibold">Undangan aktif</h3>
                 <ul class="mt-2 divide-y divide-slate-100 text-sm">
