@@ -1,9 +1,9 @@
 <x-layouts.app title="Tambah aset" :wide="true">
     @include('assets::partials.nav')
 
-    <div class="flex gap-2 text-sm" role="tablist">
-        <a href="{{ route('assets.create') }}" @class(['rounded-lg px-3 py-1.5', 'bg-brand-600 text-white' => $mode === 'new', 'bg-white ring-1 ring-slate-300' => $mode !== 'new'])>Akuisisi baru</a>
-        <a href="{{ route('assets.create', ['mode' => 'register']) }}" @class(['rounded-lg px-3 py-1.5', 'bg-brand-600 text-white' => $mode === 'register', 'bg-white ring-1 ring-slate-300' => $mode !== 'register'])>Daftarkan dari transaksi</a>
+    <div class="flex flex-wrap gap-2">
+        <a href="{{ route('assets.create') }}" class="tab" @if ($mode === 'new') aria-current="page" @endif>Akuisisi baru</a>
+        <a href="{{ route('assets.create', ['mode' => 'register']) }}" class="tab" @if ($mode === 'register') aria-current="page" @endif>Daftarkan dari transaksi</a>
     </div>
 
     @if ($mode === 'new')

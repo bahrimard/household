@@ -4,10 +4,10 @@
     "description": "Kelola keuangan, aset, dan kehidupan keluarga dalam satu tempat.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#f8fafc",
-    "theme_color": "#0f766e",
+    "background_color": "#f6f6f8",
+    "theme_color": "#0d1016",
     "lang": "id",
     "icons": [
-        { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+        { "src": "/icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
     ]
 }

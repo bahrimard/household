@@ -10,8 +10,8 @@
 
     <div x-data="txForm(@js(['mode' => old('mode', $mode), 'type' => old('type', $prefillType), 'lines' => array_values($initialLines), 'householdId' => $householdId, 'editing' => (bool) $t]))">
         <div class="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Mode formulir">
-            <button type="button" role="tab" :aria-selected="mode === 'simple'" @click="mode = 'simple'" :class="mode === 'simple' ? 'bg-brand-600 text-white border-brand-600 hover:bg-brand-700' : ''" class="btn btn-secondary">Formulir sederhana</button>
-            <button type="button" role="tab" :aria-selected="mode === 'advanced'" @click="mode = 'advanced'" :class="mode === 'advanced' ? 'bg-brand-600 text-white border-brand-600 hover:bg-brand-700' : ''" class="btn btn-secondary">Formulir lanjutan (jurnal)</button>
+            <button type="button" role="tab" :aria-selected="mode === 'simple'" @click="mode = 'simple'" class="tab">Formulir sederhana</button>
+            <button type="button" role="tab" :aria-selected="mode === 'advanced'" @click="mode = 'advanced'" class="tab">Formulir lanjutan (jurnal)</button>
         </div>
 
         <form method="POST" action="{{ $action }}" @submit="submitForm($event)" x-ref="form" class="space-y-4">

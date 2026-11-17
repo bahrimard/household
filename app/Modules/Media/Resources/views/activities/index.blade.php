@@ -1,9 +1,9 @@
 <x-layouts.app title="Aktivitas" :wide="true">
     <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
         <nav class="flex gap-2" aria-label="Filter status">
-            <a href="{{ route('activities.index') }}" @class(['rounded-lg px-3 py-1.5 ring-1 ring-slate-300', 'bg-brand-600 text-white' => $status === null])>Semua</a>
+            <a href="{{ route('activities.index') }}" class="tab" @if ($status === null) aria-current="page" @endif>Semua</a>
             @foreach (\App\Modules\Media\Models\ActivityRecord::STATUSES as $key => $label)
-                <a href="{{ route('activities.index', ['status' => $key]) }}" @class(['rounded-lg px-3 py-1.5 ring-1 ring-slate-300', 'bg-brand-600 text-white' => $status === $key])>{{ $label }}</a>
+                <a href="{{ route('activities.index', ['status' => $key]) }}" class="tab" @if ($status === $key) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
         </nav>
         @if ($canManage)<a href="{{ route('activities.create') }}" class="btn btn-primary">+ Aktivitas</a>@endif

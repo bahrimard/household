@@ -9,12 +9,18 @@
     ];
 @endphp
 <div role="{{ $type === 'error' ? 'alert' : 'status' }}" {{ $attributes->class([
-    'flex items-start gap-3 rounded-md border border-l-4 px-4 py-3 text-[0.9375rem]',
-    'border-sky-600 bg-sky-50 text-sky-900' => $type === 'info',
-    'border-emerald-600 bg-emerald-50 text-emerald-900' => $type === 'success',
-    'border-amber-600 bg-amber-50 text-amber-950' => $type === 'warning',
-    'border-red-600 bg-red-50 text-red-900' => $type === 'error',
+    'flex items-start gap-3 rounded-lg border px-4 py-3.5 text-[0.9375rem]',
+    'border-sky-200 bg-sky-50 text-sky-950' => $type === 'info',
+    'border-emerald-200 bg-emerald-50 text-emerald-950' => $type === 'success',
+    'border-amber-200 bg-amber-50 text-amber-950' => $type === 'warning',
+    'border-red-200 bg-red-50 text-red-950' => $type === 'error',
 ]) }}>
-    <svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icons[$type] ?? $icons['info'] }}"/></svg>
+    <svg @class([
+        'mt-0.5 h-5 w-5 shrink-0',
+        'text-sky-700' => $type === 'info',
+        'text-emerald-700' => $type === 'success',
+        'text-amber-700' => $type === 'warning',
+        'text-red-700' => $type === 'error',
+    ]) fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icons[$type] ?? $icons['info'] }}"/></svg>
     <div class="min-w-0">{{ $slot }}</div>
 </div>

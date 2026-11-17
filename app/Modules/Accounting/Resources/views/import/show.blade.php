@@ -41,7 +41,7 @@
             </x-slot:actions>
             <div class="mb-3 flex flex-wrap gap-2 text-sm">
                 @foreach (['' => 'Semua', 'valid' => 'Valid', 'duplicate' => 'Duplikat', 'error' => 'Galat', 'imported' => 'Diimpor'] as $v => $l)
-                    <a href="{{ route('finance.import.show', ['batch' => $batch->id, 'status' => $v ?: null]) }}" @class(['rounded-md px-3 py-1', 'bg-brand-600 text-white' => ($statusFilter ?? '') === $v, 'bg-slate-100' => ($statusFilter ?? '') !== $v])>{{ $l }}</a>
+                    <a href="{{ route('finance.import.show', ['batch' => $batch->id, 'status' => $v ?: null]) }}" class="tab" @if (($statusFilter ?? '') === $v) aria-current="page" @endif>{{ $l }}</a>
                 @endforeach
             </div>
             <div class="overflow-x-auto">
