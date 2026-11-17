@@ -27,6 +27,7 @@ final class InvitationService
         private readonly Auditor $auditor,
         private readonly MemberService $members,
         private readonly RelationshipService $relationships,
+        private readonly ApprovalNotifier $approvalNotifier,
     ) {}
 
     /**
@@ -123,6 +124,8 @@ final class InvitationService
 
             if ($invitation->auto_approve) {
                 $this->activate($invitation, $invitation->invited_by_user_id);
+            } else {
+                $this->approvalNotifier->awaitingApproval($invitation, $userId);
             }
 
             return $invitation->refresh();
