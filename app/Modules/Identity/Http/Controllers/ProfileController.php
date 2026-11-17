@@ -11,6 +11,7 @@ use App\Modules\Identity\Application\Mfa\Totp;
 use App\Modules\Identity\Application\Mfa\TwoFactorService;
 use App\Modules\Identity\Application\PhoneVerifier;
 use App\Modules\Identity\Models\UserProfile;
+use App\Modules\Reference\Contracts\ReferenceLookup;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,6 +27,7 @@ final class ProfileController
         private readonly Auditor $auditor,
         private readonly TwoFactorService $twoFactor,
         private readonly DeviceRegistry $devices,
+        private readonly ReferenceLookup $reference,
     ) {}
 
     public function show(Request $request): View
@@ -41,7 +43,8 @@ final class ProfileController
             'mfaSecret' => $secret,
             'mfaUri' => $secret ? Totp::uri($secret, $user->email, (string) config('app.name')) : null,
             'recoveryCodes' => session('recovery_codes'),
-            'languages' => ['id' => 'Bahasa Indonesia', 'en' => 'English'],
+            'languages' => collect($this->reference->languages(supportedOnly: true))->mapWithKeys(fn ($l) => [$l->alpha2 => $l->nameId])->all(),
+            'genders' => $this->reference->valueOptions(ReferenceLookup::SET_GENDER),
         ]);
     }
 
@@ -52,9 +55,13 @@ final class ProfileController
             'name' => ['required', 'string', 'max:120'],
             'display_name' => ['nullable', 'string', 'max:80'],
             'birth_date' => ['nullable', 'date', 'before:today'],
-            'gender' => ['nullable', Rule::in(['male', 'female', 'other', 'undisclosed'])],
-            'locale' => ['required', Rule::in(['id', 'en'])],
-            'timezone' => ['required', 'timezone:all'],
+            'gender' => ['nullable', Rule::in(array_keys($this->reference->valueOptions(ReferenceLookup::SET_GENDER)))],
+            'locale' => ['required', Rule::in(array_map(fn ($l) => $l->alpha2, $this->reference->languages(supportedOnly: true)))],
+            'timezone' => ['required', 'timezone:all', function (string $attribute, mixed $value, \Closure $fail) use ($user) {
+                if ($value !== $user->timezone && ! $this->reference->timezoneExists((string) $value)) {
+                    $fail('Zona waktu tidak ada pada daftar zona waktu IANA.');
+                }
+            }],
             'share_birth_date' => ['sometimes', 'boolean'],
             'share_phone' => ['sometimes', 'boolean'],
         ]);

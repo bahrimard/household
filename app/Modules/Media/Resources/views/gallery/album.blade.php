@@ -12,7 +12,7 @@
                 </a>
                 @if ($canEdit)
                     <form method="POST" action="{{ route('gallery.albums.items.destroy', [$album->id, $asset->id]) }}" class="absolute right-1 top-1">@csrf @method('DELETE')
-                        <button class="rounded bg-white/90 px-1.5 text-xs text-red-600" aria-label="Keluarkan dari album">&times;</button></form>
+                        <button class="rounded bg-white/90 px-1.5 text-xs text-red-700" aria-label="Keluarkan dari album">&times;</button></form>
                 @endif
             </div>
         @empty

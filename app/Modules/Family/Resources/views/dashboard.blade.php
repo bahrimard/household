@@ -2,7 +2,7 @@
     @if (! $household)
         <x-ui.card title="Selamat datang">
             <p class="mb-4 text-sm text-slate-600">Mulai dengan membuat rumah tangga Anda, atau terima undangan dari anggota keluarga.</p>
-            <a href="{{ route('households.create') }}" class="inline-flex rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Buat rumah tangga</a>
+            <a href="{{ route('households.create') }}" class="btn btn-primary">Buat rumah tangga</a>
         </x-ui.card>
     @else
         <div class="grid gap-4 lg:grid-cols-3">

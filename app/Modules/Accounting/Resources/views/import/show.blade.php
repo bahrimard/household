@@ -23,10 +23,10 @@
             <form method="POST" action="{{ route('finance.import.map', $batch->id) }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 @csrf
                 @foreach ($fields as $field => $label)
-                    <div class="space-y-1"><label for="map-{{ $field }}" class="block text-sm font-medium text-slate-700">{{ $label }}@if (in_array($field, ['date', 'amount'])) <span class="text-red-600">*</span>@endif</label>
+                    <div class="space-y-1"><label for="map-{{ $field }}" class="field-label">{{ $label }}@if (in_array($field, ['date', 'amount'])) <span class="text-red-700">*</span>@endif</label>
                         <select id="map-{{ $field }}" name="mapping[{{ $field }}]" class="block w-full rounded-lg border-slate-300 text-sm"><option value="">— tidak dipakai —</option>@foreach ($batch->headers as $h)<option value="{{ $h }}" @selected(($batch->mapping[$field] ?? null) === $h)>{{ $h }}</option>@endforeach</select></div>
                 @endforeach
-                <div class="space-y-1"><label for="default_account_id" class="block text-sm font-medium text-slate-700">Akun kas/bank bawaan</label>
+                <div class="space-y-1"><label for="default_account_id" class="field-label">Akun kas/bank bawaan</label>
                     <select id="default_account_id" name="default_account_id" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['asset', 'liability'], 'selected' => $batch->options['default_account_id'] ?? ''])</select></div>
                 <div class="flex items-end gap-2 sm:col-span-2 lg:col-span-3"><x-ui.button>Lihat pratinjau</x-ui.button></div>
             </form>
@@ -37,16 +37,16 @@
     @if ($batch->status !== 'uploaded')
         <x-ui.card title="2. Pratinjau" subtitle="Hanya 200 baris pertama yang ditampilkan.">
             <x-slot:actions>
-                <a href="{{ route('finance.import.errors', $batch->id) }}" class="rounded-lg bg-white px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Unduh laporan galat/duplikat</a>
+                <a href="{{ route('finance.import.errors', $batch->id) }}" class="btn btn-secondary">Unduh laporan galat/duplikat</a>
             </x-slot:actions>
             <div class="mb-3 flex flex-wrap gap-2 text-sm">
                 @foreach (['' => 'Semua', 'valid' => 'Valid', 'duplicate' => 'Duplikat', 'error' => 'Galat', 'imported' => 'Diimpor'] as $v => $l)
-                    <a href="{{ route('finance.import.show', ['batch' => $batch->id, 'status' => $v ?: null]) }}" @class(['rounded-full px-3 py-1', 'bg-brand-600 text-white' => ($statusFilter ?? '') === $v, 'bg-slate-100' => ($statusFilter ?? '') !== $v])>{{ $l }}</a>
+                    <a href="{{ route('finance.import.show', ['batch' => $batch->id, 'status' => $v ?: null]) }}" class="tab" @if (($statusFilter ?? '') === $v) aria-current="page" @endif>{{ $l }}</a>
                 @endforeach
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead><tr class="text-left text-slate-500"><th class="py-2">Baris</th><th>Status</th><th>Tanggal</th><th>Deskripsi</th><th>Tipe</th><th class="text-right">Jumlah</th><th>Catatan</th></tr></thead>
+                    <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Baris</th><th scope="col">Status</th><th scope="col">Tanggal</th><th scope="col">Deskripsi</th><th scope="col">Tipe</th><th scope="col" class="text-right">Jumlah</th><th scope="col">Catatan</th></tr></thead>
                     <tbody>
                         @foreach ($rows as $r)
                             <tr class="border-t border-slate-100 align-top">
@@ -72,7 +72,7 @@
                 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="include_duplicates" value="1"> Sertakan baris duplikat</label>
                 <x-ui.button>Buat {{ $batch->valid_rows }} transaksi draf</x-ui.button>
             </form>
-            <form method="POST" action="{{ route('finance.import.discard', $batch->id) }}" class="mt-3" onsubmit="return confirm('Buang batch ini?')">@csrf @method('DELETE')<button class="text-sm text-red-600 hover:underline">Buang batch</button></form>
+            <form method="POST" action="{{ route('finance.import.discard', $batch->id) }}" class="mt-3" onsubmit="return confirm('Buang batch ini?')">@csrf @method('DELETE')<button class="text-sm text-red-700 hover:underline">Buang batch</button></form>
         </x-ui.card>
     @elseif ($batch->status === 'committed')
         <x-ui.card title="Rollback" subtitle="Menghapus semua transaksi draf dari batch ini. Ditolak bila ada yang sudah diposting.">

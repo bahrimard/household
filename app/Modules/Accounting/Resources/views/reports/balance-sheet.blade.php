@@ -2,7 +2,7 @@
     @include('accounting::partials.nav')
     <x-ui.card :subtitle="'Per '.\App\Shared\Support\Format::date($asOf)">
         <x-slot:actions>@if ($canExport)@include('accounting::partials.export-links', ['route' => 'finance.reports.balance-sheet', 'query' => ['as_of' => $asOf], 'formats' => ['xlsx', 'csv', 'pdf']])@endif</x-slot:actions>
-        <form method="GET" class="mb-4 flex items-end gap-2 text-sm"><div><label for="as_of" class="block text-xs text-slate-500">Per tanggal</label><input id="as_of" type="date" name="as_of" value="{{ $asOf }}" class="rounded-lg border-slate-300 text-sm"></div><x-ui.button variant="secondary">Terapkan</x-ui.button></form>
+        <form method="GET" class="mb-4 flex items-end gap-2 text-sm"><div><label for="as_of" class="field-label">Per tanggal</label><input id="as_of" type="date" name="as_of" value="{{ $asOf }}" class="rounded-lg border-slate-300 text-sm"></div><x-ui.button variant="secondary">Terapkan</x-ui.button></form>
 
         <div class="grid gap-6 lg:grid-cols-2">
             <div>

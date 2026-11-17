@@ -2,7 +2,7 @@
     @include('accounting::partials.nav')
     <x-ui.card subtitle="Dijalankan otomatis setiap hari. Tanpa 'posting otomatis', hasilnya berupa draf untuk ditinjau.">
         <table class="w-full text-sm">
-            <thead><tr class="text-left text-slate-500"><th class="py-2">Nama</th><th>Jadwal</th><th class="text-right">Jumlah</th><th>Berikutnya</th><th>Status</th>@if ($canRecord)<th></th>@endif</tr></thead>
+            <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Nama</th><th scope="col">Jadwal</th><th scope="col" class="text-right">Jumlah</th><th scope="col">Berikutnya</th><th scope="col">Status</th>@if ($canRecord)<th scope="col"></th>@endif</tr></thead>
             <tbody>
                 @forelse ($items as $i)
                     <tr class="border-t border-slate-100">
@@ -29,13 +29,13 @@
             <form method="POST" action="{{ route('finance.recurring.store') }}" class="grid gap-3 sm:grid-cols-3" x-data="{ type: 'expense' }">
                 @csrf
                 <x-ui.input name="name" label="Nama" maxlength="150" required />
-                <div class="space-y-1"><label for="r_type" class="block text-sm font-medium text-slate-700">Tipe</label><select id="r_type" name="type" x-model="type" class="block w-full rounded-lg border-slate-300 text-sm"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option><option value="transfer">Transfer</option></select></div>
+                <div class="space-y-1"><label for="r_type" class="field-label">Tipe</label><select id="r_type" name="type" x-model="type" class="block w-full rounded-lg border-slate-300 text-sm"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option><option value="transfer">Transfer</option></select></div>
                 <x-ui.input name="amount" label="Jumlah" inputmode="decimal" required />
-                <div class="space-y-1" x-show="type !== 'income'"><label for="r_from" class="block text-sm font-medium text-slate-700">Dari akun</label><select id="r_from" name="from_account_id" :disabled="type === 'income'" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['asset', 'liability']])</select></div>
-                <div class="space-y-1" x-show="type !== 'expense'"><label for="r_to" class="block text-sm font-medium text-slate-700">Ke akun</label><select id="r_to" name="to_account_id" :disabled="type === 'expense'" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['asset', 'liability']])</select></div>
-                <div class="space-y-1" x-show="type !== 'transfer'"><label for="r_cat" class="block text-sm font-medium text-slate-700">Kategori</label><select id="r_cat" name="category_account_id" :disabled="type === 'transfer'" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['income', 'expense']])</select></div>
+                <div class="space-y-1" x-show="type !== 'income'"><label for="r_from" class="field-label">Dari akun</label><select id="r_from" name="from_account_id" :disabled="type === 'income'" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['asset', 'liability']])</select></div>
+                <div class="space-y-1" x-show="type !== 'expense'"><label for="r_to" class="field-label">Ke akun</label><select id="r_to" name="to_account_id" :disabled="type === 'expense'" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['asset', 'liability']])</select></div>
+                <div class="space-y-1" x-show="type !== 'transfer'"><label for="r_cat" class="field-label">Kategori</label><select id="r_cat" name="category_account_id" :disabled="type === 'transfer'" class="block w-full rounded-lg border-slate-300 text-sm">@include('accounting::partials.account-options', ['accounts' => $accounts, 'only' => ['income', 'expense']])</select></div>
                 <x-ui.input name="description" label="Deskripsi transaksi" maxlength="500" />
-                <div class="space-y-1"><label for="r_freq" class="block text-sm font-medium text-slate-700">Frekuensi</label><select id="r_freq" name="frequency" class="block w-full rounded-lg border-slate-300 text-sm"><option value="monthly">Bulanan</option><option value="weekly">Mingguan</option><option value="daily">Harian</option><option value="yearly">Tahunan</option></select></div>
+                <div class="space-y-1"><label for="r_freq" class="field-label">Frekuensi</label><select id="r_freq" name="frequency" class="block w-full rounded-lg border-slate-300 text-sm"><option value="monthly">Bulanan</option><option value="weekly">Mingguan</option><option value="daily">Harian</option><option value="yearly">Tahunan</option></select></div>
                 <x-ui.input name="interval_n" type="number" label="Setiap (interval)" value="1" min="1" max="366" />
                 <x-ui.input name="start_date" type="date" label="Mulai" required />
                 <x-ui.input name="end_date" type="date" label="Berakhir (opsional)" />

@@ -22,7 +22,7 @@
         </x-ui.card>
         <div class="flex gap-2">
             <x-ui.button>Simpan</x-ui.button>
-            <a href="{{ $isEdit ? route('activities.show', $activity->id) : route('activities.index') }}" class="inline-flex items-center rounded-lg px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Batal</a>
+            <a href="{{ $isEdit ? route('activities.show', $activity->id) : route('activities.index') }}" class="btn btn-secondary">Batal</a>
         </div>
     </form>
 </x-layouts.app>

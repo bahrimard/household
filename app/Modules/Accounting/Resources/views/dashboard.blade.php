@@ -5,8 +5,8 @@
         @include('accounting::partials.period-picker', ['period' => $period, 'action' => route('finance.index')])
         @if ($canRecord)
             <div class="flex gap-2">
-                <a href="{{ route('finance.transactions.create') }}" class="rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700">Catat transaksi</a>
-                <a href="{{ route('finance.opening-balance.show') }}" class="rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Saldo awal</a>
+                <a href="{{ route('finance.transactions.create') }}" class="btn btn-primary">Catat transaksi</a>
+                <a href="{{ route('finance.opening-balance.show') }}" class="btn btn-secondary">Saldo awal</a>
             </div>
         @endif
     </div>
@@ -66,7 +66,7 @@
         <x-ui.card title="Tren nilai aset" subtitle="Akhir bulan, 6 bulan terakhir">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead><tr class="text-left text-slate-500"><th class="py-1">Bulan</th><th class="text-right">Aset</th><th class="text-right">Kekayaan bersih</th><th class="text-right">Tabungan</th></tr></thead>
+                    <thead><tr class="text-left text-slate-500"><th scope="col" class="py-1">Bulan</th><th scope="col" class="text-right">Aset</th><th scope="col" class="text-right">Kekayaan bersih</th><th scope="col" class="text-right">Tabungan</th></tr></thead>
                     <tbody>
                         @foreach ($summary['trend'] as $m)
                             <tr class="border-t border-slate-100"><td class="py-1">{{ $m['month'] }}</td><td class="text-right"><x-ui.money :amount="$m['assets']" :currency="$currency" /></td><td class="text-right"><x-ui.money :amount="$m['net_worth']" :currency="$currency" :signed="true" /></td><td class="text-right"><x-ui.money :amount="$m['savings']" :currency="$currency" :signed="true" /></td></tr>

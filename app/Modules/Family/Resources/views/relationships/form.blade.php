@@ -5,7 +5,7 @@
             @csrf
             <x-ui.select name="from_person_id" label="Person A" :options="$people" :value="$from" placeholder="Pilih…" required />
             <div class="space-y-1">
-                <label for="relationship_type_id" class="block text-sm font-medium text-slate-700">Tipe</label>
+                <label for="relationship_type_id" class="field-label">Tipe</label>
                 <select id="relationship_type_id" name="relationship_type_id" class="block w-full rounded-lg border-slate-300 text-sm" required>
                     @foreach ($types as $t)<option value="{{ $t->id }}">{{ $t->label }}@if (! $t->is_symmetric) ↔ {{ $t->inverse_label }}@endif</option>@endforeach
                 </select>

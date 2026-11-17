@@ -1,0 +1,1426 @@
+[
+{
+"code": "AED",
+"numeric": "784",
+"minor_unit": 2,
+"name_en": "UAE Dirham",
+"name_id": "Dirham Uni Emirat Arab",
+"kind": "currency"
+},
+{
+"code": "AFN",
+"numeric": "971",
+"minor_unit": 2,
+"name_en": "Afghani",
+"name_id": "Afgani Afganistan",
+"kind": "currency"
+},
+{
+"code": "ALL",
+"numeric": "008",
+"minor_unit": 2,
+"name_en": "Lek",
+"name_id": "Lek Albania",
+"kind": "currency"
+},
+{
+"code": "AMD",
+"numeric": "051",
+"minor_unit": 2,
+"name_en": "Armenian Dram",
+"name_id": "Dram Armenia",
+"kind": "currency"
+},
+{
+"code": "AOA",
+"numeric": "973",
+"minor_unit": 2,
+"name_en": "Kwanza",
+"name_id": "Kwanza Angola",
+"kind": "currency"
+},
+{
+"code": "ARS",
+"numeric": "032",
+"minor_unit": 2,
+"name_en": "Argentine Peso",
+"name_id": "Peso Argentina",
+"kind": "currency"
+},
+{
+"code": "AUD",
+"numeric": "036",
+"minor_unit": 2,
+"name_en": "Australian Dollar",
+"name_id": "Dolar Australia",
+"kind": "currency"
+},
+{
+"code": "AWG",
+"numeric": "533",
+"minor_unit": 2,
+"name_en": "Aruban Florin",
+"name_id": "Florin Aruba",
+"kind": "currency"
+},
+{
+"code": "AZN",
+"numeric": "944",
+"minor_unit": 2,
+"name_en": "Azerbaijan Manat",
+"name_id": "Manat Azerbaijan",
+"kind": "currency"
+},
+{
+"code": "BAM",
+"numeric": "977",
+"minor_unit": 2,
+"name_en": "Convertible Mark",
+"name_id": "Mark Konvertibel Bosnia-Herzegovina",
+"kind": "currency"
+},
+{
+"code": "BBD",
+"numeric": "052",
+"minor_unit": 2,
+"name_en": "Barbados Dollar",
+"name_id": "Dolar Barbados",
+"kind": "currency"
+},
+{
+"code": "BDT",
+"numeric": "050",
+"minor_unit": 2,
+"name_en": "Taka",
+"name_id": "Taka Bangladesh",
+"kind": "currency"
+},
+{
+"code": "BHD",
+"numeric": "048",
+"minor_unit": 3,
+"name_en": "Bahraini Dinar",
+"name_id": "Dinar Bahrain",
+"kind": "currency"
+},
+{
+"code": "BIF",
+"numeric": "108",
+"minor_unit": 0,
+"name_en": "Burundi Franc",
+"name_id": "Franc Burundi",
+"kind": "currency"
+},
+{
+"code": "BMD",
+"numeric": "060",
+"minor_unit": 2,
+"name_en": "Bermudian Dollar",
+"name_id": "Dolar Bermuda",
+"kind": "currency"
+},
+{
+"code": "BND",
+"numeric": "096",
+"minor_unit": 2,
+"name_en": "Brunei Dollar",
+"name_id": "Dolar Brunei",
+"kind": "currency"
+},
+{
+"code": "BOB",
+"numeric": "068",
+"minor_unit": 2,
+"name_en": "Boliviano",
+"name_id": "Boliviano",
+"kind": "currency"
+},
+{
+"code": "BOV",
+"numeric": "984",
+"minor_unit": 2,
+"name_en": "Mvdol",
+"name_id": "Mvdol Bolivia",
+"kind": "fund"
+},
+{
+"code": "BRL",
+"numeric": "986",
+"minor_unit": 2,
+"name_en": "Brazilian Real",
+"name_id": "Real Brasil",
+"kind": "currency"
+},
+{
+"code": "BSD",
+"numeric": "044",
+"minor_unit": 2,
+"name_en": "Bahamian Dollar",
+"name_id": "Dolar Bahama",
+"kind": "currency"
+},
+{
+"code": "BTN",
+"numeric": "064",
+"minor_unit": 2,
+"name_en": "Ngultrum",
+"name_id": "Ngultrum Bhutan",
+"kind": "currency"
+},
+{
+"code": "BWP",
+"numeric": "072",
+"minor_unit": 2,
+"name_en": "Pula",
+"name_id": "Pula Botswana",
+"kind": "currency"
+},
+{
+"code": "BYN",
+"numeric": "933",
+"minor_unit": 2,
+"name_en": "Belarusian Ruble",
+"name_id": "Rubel Belarusia",
+"kind": "currency"
+},
+{
+"code": "BZD",
+"numeric": "084",
+"minor_unit": 2,
+"name_en": "Belize Dollar",
+"name_id": "Dolar Belize",
+"kind": "currency"
+},
+{
+"code": "CAD",
+"numeric": "124",
+"minor_unit": 2,
+"name_en": "Canadian Dollar",
+"name_id": "Dolar Kanada",
+"kind": "currency"
+},
+{
+"code": "CDF",
+"numeric": "976",
+"minor_unit": 2,
+"name_en": "Congolese Franc",
+"name_id": "Franc Kongo",
+"kind": "currency"
+},
+{
+"code": "CHE",
+"numeric": "947",
+"minor_unit": 2,
+"name_en": "WIR Euro",
+"name_id": "Euro WIR",
+"kind": "fund"
+},
+{
+"code": "CHF",
+"numeric": "756",
+"minor_unit": 2,
+"name_en": "Swiss Franc",
+"name_id": "Franc Swiss",
+"kind": "currency"
+},
+{
+"code": "CHW",
+"numeric": "948",
+"minor_unit": 2,
+"name_en": "WIR Franc",
+"name_id": "Franc WIR",
+"kind": "fund"
+},
+{
+"code": "CLF",
+"numeric": "990",
+"minor_unit": 4,
+"name_en": "Unidad de Fomento",
+"name_id": "Satuan Hitung (UF) Cile",
+"kind": "fund"
+},
+{
+"code": "CLP",
+"numeric": "152",
+"minor_unit": 0,
+"name_en": "Chilean Peso",
+"name_id": "Peso Cile",
+"kind": "currency"
+},
+{
+"code": "CNY",
+"numeric": "156",
+"minor_unit": 2,
+"name_en": "Yuan Renminbi",
+"name_id": "Yuan Tiongkok",
+"kind": "currency"
+},
+{
+"code": "COP",
+"numeric": "170",
+"minor_unit": 2,
+"name_en": "Colombian Peso",
+"name_id": "Peso Kolombia",
+"kind": "currency"
+},
+{
+"code": "COU",
+"numeric": "970",
+"minor_unit": 2,
+"name_en": "Unidad de Valor Real",
+"name_id": "Unit Nilai Nyata Kolombia",
+"kind": "fund"
+},
+{
+"code": "CRC",
+"numeric": "188",
+"minor_unit": 2,
+"name_en": "Costa Rican Colon",
+"name_id": "Colon Kosta Rika",
+"kind": "currency"
+},
+{
+"code": "CUP",
+"numeric": "192",
+"minor_unit": 2,
+"name_en": "Cuban Peso",
+"name_id": "Peso Kuba",
+"kind": "currency"
+},
+{
+"code": "CVE",
+"numeric": "132",
+"minor_unit": 2,
+"name_en": "Cabo Verde Escudo",
+"name_id": "Escudo Tanjung Verde",
+"kind": "currency"
+},
+{
+"code": "CZK",
+"numeric": "203",
+"minor_unit": 2,
+"name_en": "Czech Koruna",
+"name_id": "Koruna Cheska",
+"kind": "currency"
+},
+{
+"code": "DJF",
+"numeric": "262",
+"minor_unit": 0,
+"name_en": "Djibouti Franc",
+"name_id": "Franc Jibuti",
+"kind": "currency"
+},
+{
+"code": "DKK",
+"numeric": "208",
+"minor_unit": 2,
+"name_en": "Danish Krone",
+"name_id": "Krone Denmark",
+"kind": "currency"
+},
+{
+"code": "DOP",
+"numeric": "214",
+"minor_unit": 2,
+"name_en": "Dominican Peso",
+"name_id": "Peso Dominika",
+"kind": "currency"
+},
+{
+"code": "DZD",
+"numeric": "012",
+"minor_unit": 2,
+"name_en": "Algerian Dinar",
+"name_id": "Dinar Algeria",
+"kind": "currency"
+},
+{
+"code": "EGP",
+"numeric": "818",
+"minor_unit": 2,
+"name_en": "Egyptian Pound",
+"name_id": "Pound Mesir",
+"kind": "currency"
+},
+{
+"code": "ERN",
+"numeric": "232",
+"minor_unit": 2,
+"name_en": "Nakfa",
+"name_id": "Nakfa Eritrea",
+"kind": "currency"
+},
+{
+"code": "ETB",
+"numeric": "230",
+"minor_unit": 2,
+"name_en": "Ethiopian Birr",
+"name_id": "Birr Etiopia",
+"kind": "currency"
+},
+{
+"code": "EUR",
+"numeric": "978",
+"minor_unit": 2,
+"name_en": "Euro",
+"name_id": "Euro",
+"kind": "currency"
+},
+{
+"code": "FJD",
+"numeric": "242",
+"minor_unit": 2,
+"name_en": "Fiji Dollar",
+"name_id": "Dolar Fiji",
+"kind": "currency"
+},
+{
+"code": "FKP",
+"numeric": "238",
+"minor_unit": 2,
+"name_en": "Falkland Islands Pound",
+"name_id": "Pound Kepulauan Falkland",
+"kind": "currency"
+},
+{
+"code": "GBP",
+"numeric": "826",
+"minor_unit": 2,
+"name_en": "Pound Sterling",
+"name_id": "Pound Inggris",
+"kind": "currency"
+},
+{
+"code": "GEL",
+"numeric": "981",
+"minor_unit": 2,
+"name_en": "Lari",
+"name_id": "Lari Georgia",
+"kind": "currency"
+},
+{
+"code": "GHS",
+"numeric": "936",
+"minor_unit": 2,
+"name_en": "Ghana Cedi",
+"name_id": "Cedi Ghana",
+"kind": "currency"
+},
+{
+"code": "GIP",
+"numeric": "292",
+"minor_unit": 2,
+"name_en": "Gibraltar Pound",
+"name_id": "Pound Gibraltar",
+"kind": "currency"
+},
+{
+"code": "GMD",
+"numeric": "270",
+"minor_unit": 2,
+"name_en": "Dalasi",
+"name_id": "Dalasi Gambia",
+"kind": "currency"
+},
+{
+"code": "GNF",
+"numeric": "324",
+"minor_unit": 0,
+"name_en": "Guinean Franc",
+"name_id": "Franc Guinea",
+"kind": "currency"
+},
+{
+"code": "GTQ",
+"numeric": "320",
+"minor_unit": 2,
+"name_en": "Quetzal",
+"name_id": "Quetzal Guatemala",
+"kind": "currency"
+},
+{
+"code": "GYD",
+"numeric": "328",
+"minor_unit": 2,
+"name_en": "Guyana Dollar",
+"name_id": "Dolar Guyana",
+"kind": "currency"
+},
+{
+"code": "HKD",
+"numeric": "344",
+"minor_unit": 2,
+"name_en": "Hong Kong Dollar",
+"name_id": "Dolar Hong Kong",
+"kind": "currency"
+},
+{
+"code": "HNL",
+"numeric": "340",
+"minor_unit": 2,
+"name_en": "Lempira",
+"name_id": "Lempira Honduras",
+"kind": "currency"
+},
+{
+"code": "HTG",
+"numeric": "332",
+"minor_unit": 2,
+"name_en": "Gourde",
+"name_id": "Gourde Haiti",
+"kind": "currency"
+},
+{
+"code": "HUF",
+"numeric": "348",
+"minor_unit": 2,
+"name_en": "Forint",
+"name_id": "Forint Hungaria",
+"kind": "currency"
+},
+{
+"code": "IDR",
+"numeric": "360",
+"minor_unit": 2,
+"name_en": "Rupiah",
+"name_id": "Rupiah Indonesia",
+"kind": "currency"
+},
+{
+"code": "ILS",
+"numeric": "376",
+"minor_unit": 2,
+"name_en": "New Israeli Sheqel",
+"name_id": "Shekel Baru Israel",
+"kind": "currency"
+},
+{
+"code": "INR",
+"numeric": "356",
+"minor_unit": 2,
+"name_en": "Indian Rupee",
+"name_id": "Rupee India",
+"kind": "currency"
+},
+{
+"code": "IQD",
+"numeric": "368",
+"minor_unit": 3,
+"name_en": "Iraqi Dinar",
+"name_id": "Dinar Irak",
+"kind": "currency"
+},
+{
+"code": "IRR",
+"numeric": "364",
+"minor_unit": 2,
+"name_en": "Iranian Rial",
+"name_id": "Rial Iran",
+"kind": "currency"
+},
+{
+"code": "ISK",
+"numeric": "352",
+"minor_unit": 0,
+"name_en": "Iceland Krona",
+"name_id": "Krona Islandia",
+"kind": "currency"
+},
+{
+"code": "JMD",
+"numeric": "388",
+"minor_unit": 2,
+"name_en": "Jamaican Dollar",
+"name_id": "Dolar Jamaika",
+"kind": "currency"
+},
+{
+"code": "JOD",
+"numeric": "400",
+"minor_unit": 3,
+"name_en": "Jordanian Dinar",
+"name_id": "Dinar Yordania",
+"kind": "currency"
+},
+{
+"code": "JPY",
+"numeric": "392",
+"minor_unit": 0,
+"name_en": "Yen",
+"name_id": "Yen Jepang",
+"kind": "currency"
+},
+{
+"code": "KES",
+"numeric": "404",
+"minor_unit": 2,
+"name_en": "Kenyan Shilling",
+"name_id": "Shilling Kenya",
+"kind": "currency"
+},
+{
+"code": "KGS",
+"numeric": "417",
+"minor_unit": 2,
+"name_en": "Som",
+"name_id": "Som Kirgistan",
+"kind": "currency"
+},
+{
+"code": "KHR",
+"numeric": "116",
+"minor_unit": 2,
+"name_en": "Riel",
+"name_id": "Riel Kamboja",
+"kind": "currency"
+},
+{
+"code": "KMF",
+"numeric": "174",
+"minor_unit": 0,
+"name_en": "Comorian Franc",
+"name_id": "Franc Komoro",
+"kind": "currency"
+},
+{
+"code": "KPW",
+"numeric": "408",
+"minor_unit": 2,
+"name_en": "North Korean Won",
+"name_id": "Won Korea Utara",
+"kind": "currency"
+},
+{
+"code": "KRW",
+"numeric": "410",
+"minor_unit": 0,
+"name_en": "Won",
+"name_id": "Won Korea Selatan",
+"kind": "currency"
+},
+{
+"code": "KWD",
+"numeric": "414",
+"minor_unit": 3,
+"name_en": "Kuwaiti Dinar",
+"name_id": "Dinar Kuwait",
+"kind": "currency"
+},
+{
+"code": "KYD",
+"numeric": "136",
+"minor_unit": 2,
+"name_en": "Cayman Islands Dollar",
+"name_id": "Dolar Kepulauan Cayman",
+"kind": "currency"
+},
+{
+"code": "KZT",
+"numeric": "398",
+"minor_unit": 2,
+"name_en": "Tenge",
+"name_id": "Tenge Kazakstan",
+"kind": "currency"
+},
+{
+"code": "LAK",
+"numeric": "418",
+"minor_unit": 2,
+"name_en": "Lao Kip",
+"name_id": "Kip Laos",
+"kind": "currency"
+},
+{
+"code": "LBP",
+"numeric": "422",
+"minor_unit": 2,
+"name_en": "Lebanese Pound",
+"name_id": "Pound Lebanon",
+"kind": "currency"
+},
+{
+"code": "LKR",
+"numeric": "144",
+"minor_unit": 2,
+"name_en": "Sri Lanka Rupee",
+"name_id": "Rupee Sri Lanka",
+"kind": "currency"
+},
+{
+"code": "LRD",
+"numeric": "430",
+"minor_unit": 2,
+"name_en": "Liberian Dollar",
+"name_id": "Dolar Liberia",
+"kind": "currency"
+},
+{
+"code": "LSL",
+"numeric": "426",
+"minor_unit": 2,
+"name_en": "Loti",
+"name_id": "Loti Lesotho",
+"kind": "currency"
+},
+{
+"code": "LYD",
+"numeric": "434",
+"minor_unit": 3,
+"name_en": "Libyan Dinar",
+"name_id": "Dinar Libya",
+"kind": "currency"
+},
+{
+"code": "MAD",
+"numeric": "504",
+"minor_unit": 2,
+"name_en": "Moroccan Dirham",
+"name_id": "Dirham Maroko",
+"kind": "currency"
+},
+{
+"code": "MDL",
+"numeric": "498",
+"minor_unit": 2,
+"name_en": "Moldovan Leu",
+"name_id": "Leu Moldova",
+"kind": "currency"
+},
+{
+"code": "MGA",
+"numeric": "969",
+"minor_unit": 2,
+"name_en": "Malagasy Ariary",
+"name_id": "Ariary Madagaskar",
+"kind": "currency"
+},
+{
+"code": "MKD",
+"numeric": "807",
+"minor_unit": 2,
+"name_en": "Denar",
+"name_id": "Denar Makedonia",
+"kind": "currency"
+},
+{
+"code": "MMK",
+"numeric": "104",
+"minor_unit": 2,
+"name_en": "Kyat",
+"name_id": "Kyat Myanmar",
+"kind": "currency"
+},
+{
+"code": "MNT",
+"numeric": "496",
+"minor_unit": 2,
+"name_en": "Tugrik",
+"name_id": "Tugrik Mongolia",
+"kind": "currency"
+},
+{
+"code": "MOP",
+"numeric": "446",
+"minor_unit": 2,
+"name_en": "Pataca",
+"name_id": "Pataca Makau",
+"kind": "currency"
+},
+{
+"code": "MRU",
+"numeric": "929",
+"minor_unit": 2,
+"name_en": "Ouguiya",
+"name_id": "Ouguiya",
+"kind": "currency"
+},
+{
+"code": "MUR",
+"numeric": "480",
+"minor_unit": 2,
+"name_en": "Mauritius Rupee",
+"name_id": "Rupee Mauritius",
+"kind": "currency"
+},
+{
+"code": "MVR",
+"numeric": "462",
+"minor_unit": 2,
+"name_en": "Rufiyaa",
+"name_id": "Rufiyaa Maladewa",
+"kind": "currency"
+},
+{
+"code": "MWK",
+"numeric": "454",
+"minor_unit": 2,
+"name_en": "Malawi Kwacha",
+"name_id": "Kwacha Malawi",
+"kind": "currency"
+},
+{
+"code": "MXN",
+"numeric": "484",
+"minor_unit": 2,
+"name_en": "Mexican Peso",
+"name_id": "Peso Meksiko",
+"kind": "currency"
+},
+{
+"code": "MXV",
+"numeric": "979",
+"minor_unit": 2,
+"name_en": "Mexican Unidad de Inversion (UDI)",
+"name_id": "Unit Investasi Meksiko",
+"kind": "fund"
+},
+{
+"code": "MYR",
+"numeric": "458",
+"minor_unit": 2,
+"name_en": "Malaysian Ringgit",
+"name_id": "Ringgit Malaysia",
+"kind": "currency"
+},
+{
+"code": "MZN",
+"numeric": "943",
+"minor_unit": 2,
+"name_en": "Mozambique Metical",
+"name_id": "Metical Mozambik",
+"kind": "currency"
+},
+{
+"code": "NAD",
+"numeric": "516",
+"minor_unit": 2,
+"name_en": "Namibia Dollar",
+"name_id": "Dolar Namibia",
+"kind": "currency"
+},
+{
+"code": "NGN",
+"numeric": "566",
+"minor_unit": 2,
+"name_en": "Naira",
+"name_id": "Naira Nigeria",
+"kind": "currency"
+},
+{
+"code": "NIO",
+"numeric": "558",
+"minor_unit": 2,
+"name_en": "Cordoba Oro",
+"name_id": "Cordoba Nikaragua",
+"kind": "currency"
+},
+{
+"code": "NOK",
+"numeric": "578",
+"minor_unit": 2,
+"name_en": "Norwegian Krone",
+"name_id": "Krone Norwegia",
+"kind": "currency"
+},
+{
+"code": "NPR",
+"numeric": "524",
+"minor_unit": 2,
+"name_en": "Nepalese Rupee",
+"name_id": "Rupee Nepal",
+"kind": "currency"
+},
+{
+"code": "NZD",
+"numeric": "554",
+"minor_unit": 2,
+"name_en": "New Zealand Dollar",
+"name_id": "Dolar Selandia Baru",
+"kind": "currency"
+},
+{
+"code": "OMR",
+"numeric": "512",
+"minor_unit": 3,
+"name_en": "Rial Omani",
+"name_id": "Rial Oman",
+"kind": "currency"
+},
+{
+"code": "PAB",
+"numeric": "590",
+"minor_unit": 2,
+"name_en": "Balboa",
+"name_id": "Balboa Panama",
+"kind": "currency"
+},
+{
+"code": "PEN",
+"numeric": "604",
+"minor_unit": 2,
+"name_en": "Sol",
+"name_id": "Sol Peru",
+"kind": "currency"
+},
+{
+"code": "PGK",
+"numeric": "598",
+"minor_unit": 2,
+"name_en": "Kina",
+"name_id": "Kina Papua Nugini",
+"kind": "currency"
+},
+{
+"code": "PHP",
+"numeric": "608",
+"minor_unit": 2,
+"name_en": "Philippine Peso",
+"name_id": "Peso Filipina",
+"kind": "currency"
+},
+{
+"code": "PKR",
+"numeric": "586",
+"minor_unit": 2,
+"name_en": "Pakistan Rupee",
+"name_id": "Rupee Pakistan",
+"kind": "currency"
+},
+{
+"code": "PLN",
+"numeric": "985",
+"minor_unit": 2,
+"name_en": "Zloty",
+"name_id": "Polandia Zloty",
+"kind": "currency"
+},
+{
+"code": "PYG",
+"numeric": "600",
+"minor_unit": 0,
+"name_en": "Guarani",
+"name_id": "Guarani Paraguay",
+"kind": "currency"
+},
+{
+"code": "QAR",
+"numeric": "634",
+"minor_unit": 2,
+"name_en": "Qatari Rial",
+"name_id": "Rial Qatar",
+"kind": "currency"
+},
+{
+"code": "RON",
+"numeric": "946",
+"minor_unit": 2,
+"name_en": "Romanian Leu",
+"name_id": "Leu Rumania",
+"kind": "currency"
+},
+{
+"code": "RSD",
+"numeric": "941",
+"minor_unit": 2,
+"name_en": "Serbian Dinar",
+"name_id": "Dinar Serbia",
+"kind": "currency"
+},
+{
+"code": "RUB",
+"numeric": "643",
+"minor_unit": 2,
+"name_en": "Russian Ruble",
+"name_id": "Rubel Rusia",
+"kind": "currency"
+},
+{
+"code": "RWF",
+"numeric": "646",
+"minor_unit": 0,
+"name_en": "Rwanda Franc",
+"name_id": "Franc Rwanda",
+"kind": "currency"
+},
+{
+"code": "SAR",
+"numeric": "682",
+"minor_unit": 2,
+"name_en": "Saudi Riyal",
+"name_id": "Riyal Arab Saudi",
+"kind": "currency"
+},
+{
+"code": "SBD",
+"numeric": "090",
+"minor_unit": 2,
+"name_en": "Solomon Islands Dollar",
+"name_id": "Dolar Kepulauan Solomon",
+"kind": "currency"
+},
+{
+"code": "SCR",
+"numeric": "690",
+"minor_unit": 2,
+"name_en": "Seychelles Rupee",
+"name_id": "Rupee Seychelles",
+"kind": "currency"
+},
+{
+"code": "SDG",
+"numeric": "938",
+"minor_unit": 2,
+"name_en": "Sudanese Pound",
+"name_id": "Pound Sudan",
+"kind": "currency"
+},
+{
+"code": "SEK",
+"numeric": "752",
+"minor_unit": 2,
+"name_en": "Swedish Krona",
+"name_id": "Krona Swedia",
+"kind": "currency"
+},
+{
+"code": "SGD",
+"numeric": "702",
+"minor_unit": 2,
+"name_en": "Singapore Dollar",
+"name_id": "Dolar Singapura",
+"kind": "currency"
+},
+{
+"code": "SHP",
+"numeric": "654",
+"minor_unit": 2,
+"name_en": "Saint Helena Pound",
+"name_id": "Pound Saint Helena",
+"kind": "currency"
+},
+{
+"code": "SLE",
+"numeric": "925",
+"minor_unit": 2,
+"name_en": "Leone",
+"name_id": "Leone",
+"kind": "currency"
+},
+{
+"code": "SOS",
+"numeric": "706",
+"minor_unit": 2,
+"name_en": "Somali Shilling",
+"name_id": "Shilling Somalia",
+"kind": "currency"
+},
+{
+"code": "SRD",
+"numeric": "968",
+"minor_unit": 2,
+"name_en": "Surinam Dollar",
+"name_id": "Dolar Suriname",
+"kind": "currency"
+},
+{
+"code": "SSP",
+"numeric": "728",
+"minor_unit": 2,
+"name_en": "South Sudanese Pound",
+"name_id": "Pound Sudan Selatan",
+"kind": "currency"
+},
+{
+"code": "STN",
+"numeric": "930",
+"minor_unit": 2,
+"name_en": "Dobra",
+"name_id": "Dobra",
+"kind": "currency"
+},
+{
+"code": "SVC",
+"numeric": "222",
+"minor_unit": 2,
+"name_en": "El Salvador Colon",
+"name_id": "Colon El Savador",
+"kind": "currency"
+},
+{
+"code": "SYP",
+"numeric": "760",
+"minor_unit": 2,
+"name_en": "Syrian Pound",
+"name_id": "Pound Suriah",
+"kind": "currency"
+},
+{
+"code": "SZL",
+"numeric": "748",
+"minor_unit": 2,
+"name_en": "Lilangeni",
+"name_id": "Lilangeni Swaziland",
+"kind": "currency"
+},
+{
+"code": "THB",
+"numeric": "764",
+"minor_unit": 2,
+"name_en": "Baht",
+"name_id": "Baht Thailand",
+"kind": "currency"
+},
+{
+"code": "TJS",
+"numeric": "972",
+"minor_unit": 2,
+"name_en": "Somoni",
+"name_id": "Somoni Tajikistan",
+"kind": "currency"
+},
+{
+"code": "TMT",
+"numeric": "934",
+"minor_unit": 2,
+"name_en": "Turkmenistan New Manat",
+"name_id": "Manat Turkimenistan",
+"kind": "currency"
+},
+{
+"code": "TND",
+"numeric": "788",
+"minor_unit": 3,
+"name_en": "Tunisian Dinar",
+"name_id": "Dinar Tunisia",
+"kind": "currency"
+},
+{
+"code": "TOP",
+"numeric": "776",
+"minor_unit": 2,
+"name_en": "Pa’anga",
+"name_id": "Paʻanga Tonga",
+"kind": "currency"
+},
+{
+"code": "TRY",
+"numeric": "949",
+"minor_unit": 2,
+"name_en": "Turkish Lira",
+"name_id": "Lira Turki",
+"kind": "currency"
+},
+{
+"code": "TTD",
+"numeric": "780",
+"minor_unit": 2,
+"name_en": "Trinidad and Tobago Dollar",
+"name_id": "Dolar Trinidad dan Tobago",
+"kind": "currency"
+},
+{
+"code": "TWD",
+"numeric": "901",
+"minor_unit": 2,
+"name_en": "New Taiwan Dollar",
+"name_id": "Dolar Baru Taiwan",
+"kind": "currency"
+},
+{
+"code": "TZS",
+"numeric": "834",
+"minor_unit": 2,
+"name_en": "Tanzanian Shilling",
+"name_id": "Shilling Tanzania",
+"kind": "currency"
+},
+{
+"code": "UAH",
+"numeric": "980",
+"minor_unit": 2,
+"name_en": "Hryvnia",
+"name_id": "Hryvnia Ukraina",
+"kind": "currency"
+},
+{
+"code": "UGX",
+"numeric": "800",
+"minor_unit": 0,
+"name_en": "Uganda Shilling",
+"name_id": "Shilling Uganda",
+"kind": "currency"
+},
+{
+"code": "USD",
+"numeric": "840",
+"minor_unit": 2,
+"name_en": "US Dollar",
+"name_id": "Dolar Amerika Serikat",
+"kind": "currency"
+},
+{
+"code": "USN",
+"numeric": "997",
+"minor_unit": 2,
+"name_en": "US Dollar (Next day)",
+"name_id": "Dolar AS (Hari berikutnya)",
+"kind": "fund"
+},
+{
+"code": "UYI",
+"numeric": "940",
+"minor_unit": 0,
+"name_en": "Uruguay Peso en Unidades Indexadas (UI)",
+"name_id": "Peso Uruguay (Unit Diindeks)",
+"kind": "fund"
+},
+{
+"code": "UYU",
+"numeric": "858",
+"minor_unit": 2,
+"name_en": "Peso Uruguayo",
+"name_id": "Peso Uruguay",
+"kind": "currency"
+},
+{
+"code": "UYW",
+"numeric": "927",
+"minor_unit": 4,
+"name_en": "Unidad Previsional",
+"name_id": "Unidad Previsional",
+"kind": "fund"
+},
+{
+"code": "UZS",
+"numeric": "860",
+"minor_unit": 2,
+"name_en": "Uzbekistan Sum",
+"name_id": "Som Uzbekistan",
+"kind": "currency"
+},
+{
+"code": "VED",
+"numeric": "926",
+"minor_unit": 2,
+"name_en": "Bolívar Soberano",
+"name_id": "Bolívar Soberano",
+"kind": "currency"
+},
+{
+"code": "VES",
+"numeric": "928",
+"minor_unit": 2,
+"name_en": "Bolívar Soberano",
+"name_id": "Bolívar Soberano",
+"kind": "currency"
+},
+{
+"code": "VND",
+"numeric": "704",
+"minor_unit": 0,
+"name_en": "Dong",
+"name_id": "Dong Vietnam",
+"kind": "currency"
+},
+{
+"code": "VUV",
+"numeric": "548",
+"minor_unit": 0,
+"name_en": "Vatu",
+"name_id": "Vatu Vanuatu",
+"kind": "currency"
+},
+{
+"code": "WST",
+"numeric": "882",
+"minor_unit": 2,
+"name_en": "Tala",
+"name_id": "Tala Samoa",
+"kind": "currency"
+},
+{
+"code": "XAD",
+"numeric": "396",
+"minor_unit": 2,
+"name_en": "Arab Accounting Dinar",
+"name_id": "Arab Accounting Dinar",
+"kind": "special"
+},
+{
+"code": "XAF",
+"numeric": "950",
+"minor_unit": 0,
+"name_en": "CFA Franc BEAC",
+"name_id": "Franc CFA BEAC",
+"kind": "currency"
+},
+{
+"code": "XAG",
+"numeric": "961",
+"minor_unit": null,
+"name_en": "Silver",
+"name_id": "Silver",
+"kind": "metal"
+},
+{
+"code": "XAU",
+"numeric": "959",
+"minor_unit": null,
+"name_en": "Gold",
+"name_id": "Gold",
+"kind": "metal"
+},
+{
+"code": "XBA",
+"numeric": "955",
+"minor_unit": null,
+"name_en": "Bond Markets Unit European Composite Unit (EURCO)",
+"name_id": "Bond Markets Unit European Composite Unit (EURCO)",
+"kind": "special"
+},
+{
+"code": "XBB",
+"numeric": "956",
+"minor_unit": null,
+"name_en": "Bond Markets Unit European Monetary Unit (E.M.U.-6)",
+"name_id": "Bond Markets Unit European Monetary Unit (E.M.U.-6)",
+"kind": "special"
+},
+{
+"code": "XBC",
+"numeric": "957",
+"minor_unit": null,
+"name_en": "Bond Markets Unit European Unit of Account 9 (E.U.A.-9)",
+"name_id": "Bond Markets Unit European Unit of Account 9 (E.U.A.-9)",
+"kind": "special"
+},
+{
+"code": "XBD",
+"numeric": "958",
+"minor_unit": null,
+"name_en": "Bond Markets Unit European Unit of Account 17 (E.U.A.-17)",
+"name_id": "Bond Markets Unit European Unit of Account 17 (E.U.A.-17)",
+"kind": "special"
+},
+{
+"code": "XCD",
+"numeric": "951",
+"minor_unit": 2,
+"name_en": "East Caribbean Dollar",
+"name_id": "Dolar Karibia Timur",
+"kind": "currency"
+},
+{
+"code": "XCG",
+"numeric": "532",
+"minor_unit": 2,
+"name_en": "Caribbean Guilder",
+"name_id": "Caribbean Guilder",
+"kind": "currency"
+},
+{
+"code": "XDR",
+"numeric": "960",
+"minor_unit": null,
+"name_en": "SDR (Special Drawing Right)",
+"name_id": "SDR (Special Drawing Right)",
+"kind": "special"
+},
+{
+"code": "XOF",
+"numeric": "952",
+"minor_unit": 0,
+"name_en": "CFA Franc BCEAO",
+"name_id": "Franc CFA BCEAO",
+"kind": "currency"
+},
+{
+"code": "XPD",
+"numeric": "964",
+"minor_unit": null,
+"name_en": "Palladium",
+"name_id": "Palladium",
+"kind": "metal"
+},
+{
+"code": "XPF",
+"numeric": "953",
+"minor_unit": 0,
+"name_en": "CFP Franc",
+"name_id": "Franc CFP",
+"kind": "currency"
+},
+{
+"code": "XPT",
+"numeric": "962",
+"minor_unit": null,
+"name_en": "Platinum",
+"name_id": "Platinum",
+"kind": "metal"
+},
+{
+"code": "XSU",
+"numeric": "994",
+"minor_unit": null,
+"name_en": "Sucre",
+"name_id": "Sucre",
+"kind": "special"
+},
+{
+"code": "XTS",
+"numeric": "963",
+"minor_unit": null,
+"name_en": "Codes specifically reserved for testing purposes",
+"name_id": "Codes specifically reserved for testing purposes",
+"kind": "special"
+},
+{
+"code": "XUA",
+"numeric": "965",
+"minor_unit": null,
+"name_en": "ADB Unit of Account",
+"name_id": "ADB Unit of Account",
+"kind": "special"
+},
+{
+"code": "XXX",
+"numeric": "999",
+"minor_unit": null,
+"name_en": "The codes assigned for transactions where no currency is involved",
+"name_id": "The codes assigned for transactions where no currency is involved",
+"kind": "special"
+},
+{
+"code": "YER",
+"numeric": "886",
+"minor_unit": 2,
+"name_en": "Yemeni Rial",
+"name_id": "Rial Yaman",
+"kind": "currency"
+},
+{
+"code": "ZAR",
+"numeric": "710",
+"minor_unit": 2,
+"name_en": "Rand",
+"name_id": "Rand Afrika Selatan",
+"kind": "currency"
+},
+{
+"code": "ZMW",
+"numeric": "967",
+"minor_unit": 2,
+"name_en": "Zambian Kwacha",
+"name_id": "Kwacha Zambia",
+"kind": "currency"
+},
+{
+"code": "ZWG",
+"numeric": "924",
+"minor_unit": 2,
+"name_en": "Zimbabwe Gold",
+"name_id": "Zimbabwe Gold",
+"kind": "currency"
+}
+]

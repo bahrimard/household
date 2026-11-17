@@ -24,7 +24,7 @@
                 </form>
             @endif
             @if ($canManage)
-                <a href="{{ route('calendar.events.edit', $event->id) }}" class="inline-flex items-center rounded-lg px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Ubah</a>
+                <a href="{{ route('calendar.events.edit', $event->id) }}" class="btn btn-secondary">Ubah</a>
                 @if ($google)
                     <form method="POST" action="{{ route('calendar.events.google', $event->id) }}">@csrf<x-ui.button variant="secondary">Kirim ke Google Calendar</x-ui.button></form>
                 @endif
@@ -43,8 +43,8 @@
             </ul>
             @if ($myRsvp !== null)
                 <form method="POST" action="{{ route('calendar.events.rsvp', $event->id) }}" class="mt-3 flex gap-2">@csrf
-                    <button name="rsvp" value="accepted" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm text-white">Hadir</button>
-                    <button name="rsvp" value="declined" class="rounded-lg bg-red-600 px-3 py-1.5 text-sm text-white">Tidak hadir</button>
+                    <button name="rsvp" value="accepted" class="btn btn-primary">Hadir</button>
+                    <button name="rsvp" value="declined" class="btn btn-danger">Tidak hadir</button>
                 </form>
             @endif
         </x-ui.card>
@@ -56,7 +56,7 @@
                 @foreach ($next as $o)
                     <li class="flex items-center justify-between gap-2"><span>{{ $fmt($o->startsAt) }}</span>
                         @if ($canManage)
-                            <form method="POST" action="{{ route('calendar.events.exception', $event->id) }}">@csrf<input type="hidden" name="date" value="{{ $o->originalDate }}"><button class="text-xs text-red-600 hover:underline">Lewati kemunculan ini</button></form>
+                            <form method="POST" action="{{ route('calendar.events.exception', $event->id) }}">@csrf<input type="hidden" name="date" value="{{ $o->originalDate }}"><button class="text-xs text-red-700 hover:underline">Lewati kemunculan ini</button></form>
                         @endif
                     </li>
                 @endforeach
@@ -72,10 +72,10 @@
             @forelse ($reminders as $r)
                 <li class="flex items-center justify-between gap-2">
                     <span>{{ $r->offset_minutes }} menit sebelum · {{ $r->channel === 'email' ? 'email' : 'dalam aplikasi' }} · <x-ui.badge>{{ $r->status }}</x-ui.badge></span>
-                    <form method="POST" action="{{ route('calendar.reminders.destroy', $r->id) }}">@csrf @method('DELETE')<button class="text-xs text-red-600 hover:underline">Hapus</button></form>
+                    <form method="POST" action="{{ route('calendar.reminders.destroy', $r->id) }}">@csrf @method('DELETE')<button class="text-xs text-red-700 hover:underline">Hapus</button></form>
                 </li>
             @empty
-                <li class="text-slate-400">Belum ada pengingat.</li>
+                <li class="text-slate-600">Belum ada pengingat.</li>
             @endforelse
         </ul>
         <form method="POST" action="{{ route('calendar.events.reminders.store', $event->id) }}" class="mt-3 grid gap-2 sm:grid-cols-3">@csrf

@@ -2,8 +2,8 @@
     <x-ui.card :title="'Riwayat: '.($isSelf ? 'Anda' : $subjectName)" subtitle="Hanya titik yang direkam saat sesi berbagi dengan riwayat aktif, dan masih dalam masa simpan.">
         <form method="GET" action="{{ route('location.history') }}" class="mb-4 grid gap-3 sm:grid-cols-4">
             <div class="space-y-1">
-                <label for="subject" class="block text-sm font-medium text-slate-700">Anggota</label>
-                <select id="subject" name="subject" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                <label for="subject" class="field-label">Anggota</label>
+                <select id="subject" name="subject" class="block w-full rounded-lg border-slate-300 text-sm">
                     @foreach ($subjects as $uid => $name)<option value="{{ $uid }}" @selected($uid === $subject)>{{ $name }}</option>@endforeach
                 </select>
             </div>
@@ -14,7 +14,7 @@
 
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
-                <thead class="text-left text-slate-500"><tr><th class="py-2">Waktu</th><th>Akurasi</th><th>Baterai</th><th>Peta</th></tr></thead>
+                <thead class="text-left text-slate-500"><tr><th scope="col" class="py-2">Waktu</th><th scope="col">Akurasi</th><th scope="col">Baterai</th><th scope="col">Peta</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                 @forelse ($records as $r)
                     <tr>

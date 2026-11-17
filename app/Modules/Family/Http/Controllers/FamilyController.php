@@ -14,6 +14,7 @@ use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Contracts\MembershipLookup;
 use App\Modules\Family\Models\Person;
 use App\Modules\Family\Models\RelationshipType;
+use App\Modules\Reference\Contracts\ReferenceLookup;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -182,7 +183,7 @@ final class FamilyController
         return $request->validate([
             'full_name' => ['required', 'string', 'max:255'],
             'nickname' => ['nullable', 'string', 'max:80'],
-            'gender' => ['nullable', Rule::in(['male', 'female', 'other', 'undisclosed'])],
+            'gender' => ['nullable', Rule::in(array_keys(app(ReferenceLookup::class)->valueOptions(ReferenceLookup::SET_GENDER)))],
             'birth_date' => ['nullable', 'date'],
             'death_date' => ['nullable', 'date', 'after_or_equal:birth_date'],
             'is_deceased' => ['sometimes', 'boolean'],

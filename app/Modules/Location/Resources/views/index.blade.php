@@ -18,7 +18,7 @@
                         @if ($share->save_history) · riwayat disimpan @endif
                     </p>
                     <p class="text-sm text-slate-600" aria-live="polite">Status perangkat: <span x-text="status">menunggu</span> · terkirim <span x-text="sent">0</span> titik</p>
-                    <p class="text-sm text-red-600" x-show="error" x-text="error" x-cloak role="alert"></p>
+                    <p class="text-sm text-red-700" x-show="error" x-text="error" x-cloak role="alert"></p>
                     <form method="POST" action="{{ route('location.share.stop') }}">
                         @csrf @method('DELETE')
                         <x-ui.button variant="danger">Hentikan berbagi</x-ui.button>
@@ -68,7 +68,7 @@
     {{-- Lokasi anggota --}}
     <x-ui.card title="Lokasi anggota keluarga" subtitle="Hanya anggota yang memberi Anda izin dan sedang berbagi.">
         <div x-data="familyWatcher(@js(['url' => route('location.family'), 'initial' => array_map(fn ($l) => $l->toArray(), $locations)]))" class="space-y-3">
-            <p x-show="changed" x-cloak class="rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-800">
+            <p x-show="changed" x-cloak class="btn btn-ghost bg-sky-50 text-sky-800">
                 Ada pembaruan lokasi. <a href="{{ route('location.index') }}" class="font-medium underline">Muat ulang tampilan</a>
             </p>
             <ul class="divide-y divide-slate-100 text-sm">
@@ -190,9 +190,9 @@
                     @csrf @method('PUT')
                     <input type="hidden" name="subject_user_id" value="{{ $childId }}">
                     <div class="space-y-1">
-                        <label for="retention-{{ $childId }}" class="block text-sm font-medium text-slate-700">Masa simpan {{ $childName }} (hari)</label>
+                        <label for="retention-{{ $childId }}" class="field-label">Masa simpan {{ $childName }} (hari)</label>
                         <input id="retention-{{ $childId }}" name="retention_days" type="number" min="1" max="365" required
-                               class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                               class="block w-full rounded-lg border-slate-300 text-sm">
                     </div>
                     <x-ui.button variant="secondary">Simpan</x-ui.button>
                 </form>

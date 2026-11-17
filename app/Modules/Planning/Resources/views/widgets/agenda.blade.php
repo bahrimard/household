@@ -12,7 +12,7 @@
                     <span class="shrink-0 text-slate-500">{{ \App\Modules\Planning\Application\TimeFormat::when($o['startsAt'], $tz, $o['event']->all_day, $o['event']->timezone) }}</span>
                 </li>
             @empty
-                <li class="text-slate-400">Tidak ada agenda 7 hari ke depan.</li>
+                <li class="text-slate-600">Tidak ada agenda 7 hari ke depan.</li>
             @endforelse
         </ul>
         <a href="{{ route('calendar.index') }}" class="mt-2 inline-block text-sm text-brand-700 hover:underline">Buka kalender</a>

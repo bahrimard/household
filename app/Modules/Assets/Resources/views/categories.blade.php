@@ -4,7 +4,7 @@
     <x-ui.card subtitle="Kategori bawaan berlaku untuk semua rumah tangga; kategori sendiri dapat ditambahkan.">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-left text-slate-500"><th class="py-2">Kategori</th><th>Umur (bulan)</th><th>Metode</th><th class="text-right">Residu %</th><th class="text-right">Peluruhan pasar %/thn</th><th>Akun</th><th>Status</th><th></th></tr></thead>
+                <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Kategori</th><th scope="col">Umur (bulan)</th><th scope="col">Metode</th><th scope="col" class="text-right">Residu %</th><th scope="col" class="text-right">Peluruhan pasar %/thn</th><th scope="col">Akun</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
                 <tbody>
                     @foreach ($categories as $c)
                         <tr class="border-t border-slate-100">
@@ -29,10 +29,10 @@
                 @csrf
                 <x-ui.input name="name" label="Nama" maxlength="100" required />
                 <x-ui.input name="default_useful_life_months" type="number" label="Umur manfaat bawaan (bulan)" min="0" max="1200" />
-                <div class="space-y-1"><label for="default_method" class="block text-sm font-medium text-slate-700">Metode bawaan</label><select id="default_method" name="default_method" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($methods as $v => $l)<option value="{{ $v }}">{{ $l }}</option>@endforeach</select></div>
+                <div class="space-y-1"><label for="default_method" class="field-label">Metode bawaan</label><select id="default_method" name="default_method" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($methods as $v => $l)<option value="{{ $v }}">{{ $l }}</option>@endforeach</select></div>
                 <x-ui.input name="salvage_percent" label="Residu (% dari biaya)" inputmode="decimal" />
                 <x-ui.input name="market_decay_percent" label="Peluruhan nilai pasar (%/tahun)" inputmode="decimal" />
-                <div class="space-y-1"><label for="default_asset_account_code" class="block text-sm font-medium text-slate-700">Akun aset bawaan</label><select id="default_asset_account_code" name="default_asset_account_code" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($accountCodes as $code => $name)<option value="{{ $code }}">{{ $code }} {{ $name }}</option>@endforeach</select></div>
+                <div class="space-y-1"><label for="default_asset_account_code" class="field-label">Akun aset bawaan</label><select id="default_asset_account_code" name="default_asset_account_code" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($accountCodes as $code => $name)<option value="{{ $code }}">{{ $code }} {{ $name }}</option>@endforeach</select></div>
                 <label class="flex items-center gap-2 text-sm sm:col-span-3"><input type="hidden" name="is_depreciable" value="0"><input type="checkbox" name="is_depreciable" value="1" checked class="rounded border-slate-300"> Disusutkan (hilangkan centang untuk tanah, perhiasan, dsb.)</label>
                 <div class="sm:col-span-3"><x-ui.button>Tambah kategori</x-ui.button></div>
             </form>

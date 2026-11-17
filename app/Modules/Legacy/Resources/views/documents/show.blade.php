@@ -17,7 +17,7 @@
                         <span class="text-xs text-slate-500">· {{ number_format($v['size'] / 1024, 1) }} KB · {{ $v['created_at']?->diffForHumans() }}</span>
                         @if ($v['note'])<span class="block text-xs text-slate-500">{{ $v['note'] }}</span>@endif
                     </span>
-                    <a href="{{ route('documents.download', [$document->id, $v['id']]) }}" class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Unduh</a>
+                    <a href="{{ route('documents.download', [$document->id, $v['id']]) }}" class="btn btn-secondary">Unduh</a>
                 </li>
             @endforeach
         </ul>

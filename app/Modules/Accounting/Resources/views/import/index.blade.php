@@ -3,14 +3,14 @@
     <x-ui.card title="Unggah berkas" subtitle="XLSX atau CSV (maks. 5 MB, baris pertama = judul kolom). Hasil impor berupa transaksi DRAF yang dapat Anda tinjau sebelum diposting.">
         <form method="POST" action="{{ route('finance.import.upload') }}" enctype="multipart/form-data" class="flex flex-wrap items-end gap-3">
             @csrf
-            <div><label for="file" class="block text-sm text-slate-700">Berkas</label><input id="file" type="file" name="file" accept=".xlsx,.csv" required class="text-sm"></div>
+            <div><label for="file" class="field-label">Berkas</label><input id="file" type="file" name="file" accept=".xlsx,.csv" required class="text-sm"></div>
             <x-ui.button>Unggah &amp; lanjut ke pemetaan</x-ui.button>
         </form>
     </x-ui.card>
     <x-ui.card title="Riwayat impor">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-left text-slate-500"><th class="py-2">Waktu</th><th>Berkas</th><th>Status</th><th class="text-right">Baris</th><th class="text-right">Diimpor</th></tr></thead>
+                <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Waktu</th><th scope="col">Berkas</th><th scope="col">Status</th><th scope="col" class="text-right">Baris</th><th scope="col" class="text-right">Diimpor</th></tr></thead>
                 <tbody>
                     @forelse ($batches as $b)
                         <tr class="border-t border-slate-100">

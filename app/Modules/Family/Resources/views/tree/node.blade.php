@@ -23,7 +23,7 @@
         @if ($node['is_deceased'])<x-ui.badge>almarhum</x-ui.badge>@endif
         @if ($node['birth_date'])<span class="text-xs text-slate-500">{{ \App\Shared\Support\Format::date($node['birth_date'], 'Y') }}@if ($node['death_date']) – {{ \App\Shared\Support\Format::date($node['death_date'], 'Y') }}@endif</span>@endif
         @foreach (($households[$node['id']] ?? []) as $h)<x-ui.badge color="green">{{ $h }}</x-ui.badge>@endforeach
-        @if (! empty($node['relation']) && ! $node['detail'])<span class="text-xs text-slate-400">(detail dibatasi)</span>@endif
+        @if (! empty($node['relation']) && ! $node['detail'])<span class="text-xs text-slate-600">(detail dibatasi)</span>@endif
         @if (! empty($node['relation']) && $canEdit && ($node['relation']['verification'] ?? '') === 'unverified')
             <form method="POST" action="{{ route('family.relationships.confirm', $node['relation']['id']) }}" class="inline">@csrf
                 <button class="text-xs text-emerald-700 hover:underline">konfirmasi</button></form>
@@ -32,7 +32,7 @@
 
     @foreach ($node['spouses'] as $s)
         <div class="ml-9 flex flex-wrap items-center gap-2 py-0.5 text-sm">
-            <span class="text-slate-400">⚭</span>
+            <span class="text-slate-600">⚭</span>
             <a class="text-brand-700 hover:underline" href="{{ route('family.tree', $s['id']) }}">{{ $s['name'] }}</a>
             <x-ui.badge>{{ $s['relation']['label'] }}</x-ui.badge>
             @if ($s['relation']['status'] === 'ended')<x-ui.badge color="amber">berakhir {{ \App\Shared\Support\Format::date($s['relation']['end_date']) }}</x-ui.badge>@endif
@@ -47,7 +47,7 @@
     @endforeach
     @foreach ($node['others'] as $o)
         <div class="ml-9 flex flex-wrap items-center gap-2 py-0.5 text-sm">
-            <span class="text-slate-400">↔</span>
+            <span class="text-slate-600">↔</span>
             <a class="text-brand-700 hover:underline" href="{{ route('family.tree', $o['id']) }}">{{ $o['name'] }}</a>
             <x-ui.badge>{{ $o['relation']['label'] }}</x-ui.badge>
         </div>

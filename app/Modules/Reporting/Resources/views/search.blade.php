@@ -3,7 +3,7 @@
         <div class="flex-1">
             <label for="q" class="sr-only">Kata kunci</label>
             <input id="q" name="q" type="search" value="{{ $query }}" maxlength="200" autofocus placeholder="Cari transaksi, aset, acara, dokumen…"
-                   class="block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
+                   class="block w-full rounded-lg border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500">
         </div>
         <x-ui.button>Cari</x-ui.button>
     </form>

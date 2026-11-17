@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="text-sm text-slate-600">{{ $unread }} belum dibaca.</p>
         <div class="flex gap-2">
-            <a href="{{ route('notifications.index', $onlyUnread ? [] : ['unread' => 1]) }}" class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-100">{{ $onlyUnread ? 'Tampilkan semua' : 'Hanya belum dibaca' }}</a>
+            <a href="{{ route('notifications.index', $onlyUnread ? [] : ['unread' => 1]) }}" class="btn btn-secondary">{{ $onlyUnread ? 'Tampilkan semua' : 'Hanya belum dibaca' }}</a>
             @if ($unread > 0)
                 <form method="POST" action="{{ route('notifications.read-all') }}">@csrf<x-ui.button variant="secondary">Tandai semua dibaca</x-ui.button></form>
             @endif
@@ -16,7 +16,7 @@
                     <div class="min-w-0">
                         <p class="text-sm {{ $n->read_at ? 'text-slate-600' : 'font-semibold' }}">{{ $n->title }}</p>
                         <p class="text-sm text-slate-500">{{ $n->body }}</p>
-                        <p class="text-xs text-slate-400">{{ $n->created_at->diffForHumans() }}</p>
+                        <p class="text-xs text-slate-600">{{ $n->created_at->diffForHumans() }}</p>
                     </div>
                     <div class="flex shrink-0 gap-2">
                         @if ($n->safeUrl())

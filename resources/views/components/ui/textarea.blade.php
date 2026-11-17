@@ -1,7 +1,14 @@
-@props(['name', 'label' => null, 'value' => null, 'rows' => 3])
-<div class="space-y-1">
-    @if ($label)<label for="{{ $name }}" class="block text-sm font-medium text-slate-700">{{ $label }}</label>@endif
+@props(['name', 'label' => null, 'value' => null, 'rows' => 4, 'help' => null])
+@php
+    $hasError = $errors->has($name);
+    $describedBy = trim(($help ? $name.'-help ' : '').($hasError ? $name.'-error' : ''));
+@endphp
+<div>
+    @if ($label)<label for="{{ $name }}" class="field-label">{{ $label }}@if ($attributes->has('required'))<span class="text-red-700" aria-hidden="true"> *</span>@endif</label>@endif
     <textarea id="{{ $name }}" name="{{ $name }}" rows="{{ $rows }}"
-              {{ $attributes->class(['block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500']) }}>{{ old($name, $value) }}</textarea>
-    @error($name)<p class="text-sm text-red-600">{{ $message }}</p>@enderror
+              @if ($hasError) aria-invalid="true" @endif
+              @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif
+              {{ $attributes }}>{{ old($name, $value) }}</textarea>
+    @if ($help)<p id="{{ $name }}-help" class="field-help">{{ $help }}</p>@endif
+    @error($name)<p id="{{ $name }}-error" class="field-error">{{ $message }}</p>@enderror
 </div>

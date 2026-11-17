@@ -17,6 +17,10 @@ use App\Modules\Family\Models\HouseholdInvitation;
 use App\Modules\Family\Models\HouseholdMember;
 use App\Modules\Family\Models\Person;
 use App\Modules\Family\Models\RelationshipType;
+use App\Modules\Reference\Contracts\ReferenceLookup;
+use App\Modules\Reference\Contracts\RegionDirectory;
+use App\Modules\Reference\Data\RegionView;
+use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -30,11 +34,16 @@ final class HouseholdController
     public function __construct(
         private readonly CurrentHousehold $current,
         private readonly MembershipLookup $memberships,
+        private readonly ReferenceLookup $reference,
+        private readonly RegionDirectory $regions,
     ) {}
 
     public function create(): View
     {
-        return view('family::households.create');
+        return view('family::households.create', [
+            'countries' => $this->countryOptions(),
+            'currencies' => $this->currencyOptions(),
+        ]);
     }
 
     public function store(Request $request, HouseholdService $service): RedirectResponse
@@ -46,10 +55,10 @@ final class HouseholdController
             'postal_code' => ['nullable', 'string', 'max:16'],
             'regional' => ['nullable', 'string', 'max:100'],
             'state' => ['nullable', 'string', 'max:100'],
-            'country_code' => ['required', 'alpha', 'size:2'],
-            'base_currency' => ['required', 'alpha', 'size:3'],
-            'timezone' => ['required', 'timezone:all'],
-        ]);
+            'country_code' => ['required', 'alpha', 'size:2', $this->knownCountry()],
+            'base_currency' => ['required', 'alpha', 'size:3', $this->usableCurrency()],
+            'timezone' => ['required', 'timezone:all', $this->knownTimezone()],
+        ] + $this->regionRules());
 
         $household = $service->create((string) $request->user()->id, $data);
         $this->current->switchTo($household->id);
@@ -82,8 +91,12 @@ final class HouseholdController
             ? HouseholdInvitation::query()->where('household_id', $id)->whereIn('status', ['pending', 'awaiting_approval'])->latest()->get()
             : collect();
 
+        $deepest = $household->village_code ?? $household->district_code ?? $household->regency_code ?? $household->province_code;
+
         return view('family::households.show', [
             'household' => $household,
+            'countries' => $this->countryOptions(),
+            'regionLabel' => $deepest === null ? null : $this->regions->path($deepest)?->label(),
             'members' => $members,
             'roles' => $roles,
             'roleByMember' => $roleByMember,
@@ -103,6 +116,7 @@ final class HouseholdController
         $id = $this->current->requireId();
         $this->authorizeFor('household.manage', ResourceContext::household($id));
 
+        $current = Household::query()->findOrFail($id);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -110,10 +124,10 @@ final class HouseholdController
             'postal_code' => ['nullable', 'string', 'max:16'],
             'regional' => ['nullable', 'string', 'max:100'],
             'state' => ['nullable', 'string', 'max:100'],
-            'country_code' => ['required', 'alpha', 'size:2'],
-            'timezone' => ['required', 'timezone:all'],
-        ]);
-        $service->update(Household::query()->findOrFail($id), $data, (string) $request->user()->id);
+            'country_code' => ['required', 'alpha', 'size:2', $this->knownCountry($current->country_code)],
+            'timezone' => ['required', 'timezone:all', $this->knownTimezone($current->timezone)],
+        ] + $this->regionRules());
+        $service->update($current, $data, (string) $request->user()->id);
 
         return back()->with('status', 'Pengaturan rumah tangga disimpan.');
     }
@@ -162,9 +176,11 @@ final class HouseholdController
         }
 
         $userId = (string) $request->user()->id;
-        $service->invite($id, $userId, (string) $this->memberships->roleKeyFor($userId, $id), $data['email'], $data['role_key'], $relationship);
+        [, $token] = $service->invite($id, $userId, (string) $this->memberships->roleKeyFor($userId, $id), $data['email'], $data['role_key'], $relationship);
 
-        return back()->with('status', 'Undangan dikirim.');
+        // Tautan yang sama dengan isi email ditampilkan sekali agar bisa dibagikan lewat WhatsApp dsb. (disimpan hanya di flash sesi).
+        return back()->with('status', 'Undangan dikirim ke email. Tautannya juga bisa disalin dan dibagikan langsung.')
+            ->with('invitation_link', route('invitations.show', $token));
     }
 
     public function approveInvitation(Request $request, string $invitation, InvitationService $service): RedirectResponse
@@ -220,6 +236,76 @@ final class HouseholdController
                 $options[$t->id.'|from'] = "Undangan adalah {$t->label} dari saya";
                 $options[$t->id.'|to'] = "Undangan adalah {$t->inverse_label} dari saya";
             }
+        }
+
+        return $options;
+    }
+
+    /**
+     * Bentuk kode wilayah dicek di sini; keberadaan dan rantainya dicek HouseholdAddress (satu pintu untuk web dan jalur lain).
+     *
+     * @return array<string, list<string>>
+     */
+    private function regionRules(): array
+    {
+        $rule = ['nullable', 'string', 'regex:'.RegionView::CODE_PATTERN];
+
+        return ['province_code' => $rule, 'regency_code' => $rule, 'district_code' => $rule, 'village_code' => $rule];
+    }
+
+    /** Nilai yang sudah tersimpan tetap diterima walau kelak dinonaktifkan di data acuan. */
+    private function knownCountry(?string $current = null): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($current): void {
+            $v = strtoupper((string) $value);
+            if ($v !== strtoupper((string) $current) && $this->reference->country($v) === null) {
+                $fail('Negara tidak dikenal.');
+            }
+        };
+    }
+
+    private function usableCurrency(): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail): void {
+            $currency = $this->reference->currency((string) $value);
+            if ($currency === null || $currency->kind !== 'currency') {
+                $fail('Mata uang tidak dikenal (gunakan kode ISO 4217 yang masih berlaku).');
+            }
+        };
+    }
+
+    private function knownTimezone(?string $current = null): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($current): void {
+            if ($value !== $current && ! $this->reference->timezoneExists((string) $value)) {
+                $fail('Zona waktu tidak ada pada daftar zona waktu IANA.');
+            }
+        };
+    }
+
+    /** @return array<string, string> Indonesia di awal, sisanya urut nama */
+    private function countryOptions(): array
+    {
+        $options = [];
+        foreach ($this->reference->countries() as $country) {
+            $options[$country->alpha2] = $country->nameId;
+        }
+        if (isset($options['ID'])) {
+            $options = ['ID' => $options['ID']] + $options;
+        }
+
+        return $options;
+    }
+
+    /** @return array<string, string> */
+    private function currencyOptions(): array
+    {
+        $options = [];
+        foreach ($this->reference->currencies() as $currency) {
+            $options[$currency->code] = $currency->code.' · '.$currency->nameId;
+        }
+        if (isset($options['IDR'])) {
+            $options = ['IDR' => $options['IDR']] + $options;
         }
 
         return $options;

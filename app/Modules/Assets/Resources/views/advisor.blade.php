@@ -7,7 +7,7 @@
     @else
         <x-ui.card title="Parameter" subtitle="Nilai buku, estimasi nilai pasar, dan harga minimum dihitung terpisah.">
             <form method="GET" action="{{ route('assets.advisor', $asset->id) }}" class="grid gap-3 sm:grid-cols-3">
-                <div class="space-y-1"><label for="policy" class="block text-sm font-medium text-slate-700">Definisi "tidak rugi"</label>
+                <div class="space-y-1"><label for="policy" class="field-label">Definisi "tidak rugi"</label>
                     <select id="policy" name="policy" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($policies as $v => $l)<option value="{{ $v }}" @selected(($params['policy'] ?? 'book_value') === $v)>{{ $l }}</option>@endforeach</select></div>
                 <x-ui.input name="custom_target" label="Target kustom (bila dipilih)" :value="$params['custom_target'] ?? null" inputmode="decimal" />
                 <x-ui.input name="as_of" type="date" label="Tanggal acuan" :value="$params['as_of'] ?? ($householdToday ?? now()->format('Y-m-d'))" />
@@ -35,7 +35,7 @@
                 </dl>
                 <ul class="mt-3 list-inside list-disc space-y-1 text-sm text-slate-600">@foreach ($advice->notes as $n)<li>{{ $n }}</li>@endforeach</ul>
                 <p class="mt-3 text-xs text-slate-500">Rumus: harga minimum = (target + biaya jual tetap) / (1 - fee%); harga pasang = harga minimum / (1 - margin negosiasi%). Ini perkiraan, bukan jaminan harga pasar.</p>
-                <div class="mt-3 flex gap-2"><a href="{{ route('assets.show', $asset->id) }}" class="rounded-lg bg-white px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Kembali ke aset</a></div>
+                <div class="mt-3 flex gap-2"><a href="{{ route('assets.show', $asset->id) }}" class="btn btn-secondary">Kembali ke aset</a></div>
             </x-ui.card>
         @endif
     @endif

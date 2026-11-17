@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Http\Controllers;
 
 use App\Modules\Audit\Contracts\Auditor;
+use App\Modules\Family\Contracts\CurrentHousehold;
+use App\Modules\Family\Contracts\InvitationGateway;
 use App\Modules\Identity\Application\Credentials;
 use App\Modules\Identity\Application\Mfa\TwoFactorService;
 use App\Modules\Identity\Application\RegisterUser;
 use App\Modules\Identity\Models\User;
+use App\Shared\Domain\DomainRuleViolation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -23,6 +26,8 @@ final class AuthController
     public function __construct(
         private readonly Auditor $auditor,
         private readonly TwoFactorService $twoFactor,
+        private readonly InvitationGateway $invitations,
+        private readonly CurrentHousehold $currentHousehold,
     ) {}
 
     public function showRegister(): View
@@ -32,6 +37,11 @@ final class AuthController
 
     public function register(Request $request, RegisterUser $register): RedirectResponse
     {
+        $rawInvitation = $request->input('invitation');
+        if (is_string($rawInvitation) && $rawInvitation !== '') {
+            return $this->registerViaInvitation($request, $register, $rawInvitation);
+        }
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:190'],
@@ -79,13 +89,22 @@ final class AuthController
 
         RateLimiter::clear($throttleKey);
 
+        $invitation = $this->invitationToken($request);
+
         if ($user->hasTwoFactorEnabled()) {
-            $request->session()->put('2fa', ['user_id' => $user->id, 'remember' => $request->boolean('remember'), 'expires' => now()->addMinutes(5)->timestamp]);
+            $request->session()->put('2fa', [
+                'user_id' => $user->id, 'remember' => $request->boolean('remember'), 'expires' => now()->addMinutes(5)->timestamp,
+                'invitation' => $invitation === null ? null : ['token' => $invitation, 'confirm' => $request->boolean('confirm_relationship')],
+            ]);
 
             return redirect()->route('two-factor.challenge');
         }
 
         $this->loginUser($request, $user, $request->boolean('remember'));
+
+        if ($invitation !== null) {
+            return $this->joinInvitation($user, $invitation, $request->boolean('confirm_relationship'));
+        }
 
         return redirect()->intended(route('dashboard'));
     }
@@ -118,6 +137,10 @@ final class AuthController
         $request->session()->forget('2fa');
         $this->loginUser($request, $user, (bool) $pending['remember']);
 
+        if (is_array($pending['invitation'] ?? null)) {
+            return $this->joinInvitation($user, (string) $pending['invitation']['token'], (bool) ($pending['invitation']['confirm'] ?? false));
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
@@ -138,7 +161,60 @@ final class AuthController
         return app()->isProduction() ? $rule->uncompromised() : $rule;
     }
 
-    /** @return array{user_id: string, remember: bool, expires: int}|null */
+    /**
+     * Pendaftaran lewat tautan undangan: email berasal dari undangan (bukan dari formulir) dan sudah terbukti milik
+     * penerima karena tautan hanya dikirim ke email itu, sehingga langkah verifikasi email dilewati. Langsung
+     * masuk dan bergabung dalam satu langkah.
+     */
+    private function registerViaInvitation(Request $request, RegisterUser $register, string $token): RedirectResponse
+    {
+        $preview = preg_match('/^[A-Za-z0-9]{48}$/', $token) === 1 ? $this->invitations->preview($token) : null;
+        if ($preview === null || ! $preview->isPending()) {
+            throw ValidationException::withMessages(['invitation' => 'Undangan tidak berlaku lagi. Minta undangan baru kepada pengundang.']);
+        }
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'password' => ['required', 'confirmed', self::passwordRule()],
+        ]);
+
+        if (User::query()->whereRaw('lower(email) = ?', [$preview->email])->exists()) {
+            throw ValidationException::withMessages(['email' => 'Email ini sudah punya akun. Masuk dengan kata sandi Anda untuk bergabung.']);
+        }
+
+        $user = $register($data['name'], $preview->email, $data['password'], emailVerified: true);
+        $this->loginUser($request, $user, false);
+        $this->auditor->record('auth.registered_via_invitation', null, 'user', $user->id, [], $user->id);
+
+        return $this->joinInvitation($user, $token, $request->boolean('confirm_relationship'));
+    }
+
+    /** Menerima undangan atas nama pengguna yang baru masuk; kegagalan tidak menggagalkan login. */
+    private function joinInvitation(User $user, string $token, bool $confirmRelationship): RedirectResponse
+    {
+        try {
+            $result = $this->invitations->accept($token, (string) $user->id, $user->email, $confirmRelationship);
+        } catch (DomainRuleViolation $e) {
+            return redirect()->intended(route('dashboard'))->with('status', $e->getMessage());
+        }
+
+        if ($result['status'] === 'accepted') {
+            $this->currentHousehold->switchTo($result['household_id']);
+
+            return redirect()->route('dashboard')->with('status', 'Selamat datang! Anda sekarang anggota rumah tangga ini.');
+        }
+
+        return redirect()->route('dashboard')->with('status', 'Undangan diterima. Menunggu persetujuan pengelola rumah tangga.');
+    }
+
+    private function invitationToken(Request $request): ?string
+    {
+        $token = $request->input('invitation');
+
+        return is_string($token) && preg_match('/^[A-Za-z0-9]{48}$/', $token) === 1 ? $token : null;
+    }
+
+    /** @return array{user_id: string, remember: bool, expires: int, invitation?: array{token: string, confirm: bool}|null}|null */
     private function pendingTwoFactor(Request $request): ?array
     {
         $pending = $request->session()->get('2fa');

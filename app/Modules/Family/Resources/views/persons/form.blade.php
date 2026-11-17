@@ -6,7 +6,7 @@
             <x-ui.input name="full_name" label="Nama lengkap" :value="$person->full_name" required />
             <x-ui.input name="nickname" label="Nama panggilan" :value="$person->nickname" />
             <x-ui.select name="gender" label="Jenis kelamin" :value="$person->gender" placeholder="—"
-                         :options="['male' => 'Laki-laki', 'female' => 'Perempuan', 'other' => 'Lainnya', 'undisclosed' => 'Tidak disebutkan']" />
+                         :options="app(\App\Modules\Reference\Contracts\ReferenceLookup::class)->valueOptions('gender')" />
             <x-ui.input name="birth_date" type="date" label="Tanggal lahir" :value="$person->birth_date?->format('Y-m-d')" />
             <x-ui.input name="death_date" type="date" label="Tanggal wafat (bila ada)" :value="$person->death_date?->format('Y-m-d')" />
             <x-ui.textarea name="notes" label="Catatan" :value="$person->notes" />

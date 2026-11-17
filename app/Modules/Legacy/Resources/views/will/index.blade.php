@@ -5,7 +5,7 @@
     <x-ui.card title="Catatan wasiat">
         @if ($canCreate)
             <x-slot:actions>
-                <a href="{{ route('will.create') }}" class="rounded-lg bg-brand-600 px-3 py-1.5 text-sm text-white hover:bg-brand-700">Buat catatan wasiat</a>
+                <a href="{{ route('will.create') }}" class="btn btn-primary">Buat catatan wasiat</a>
             </x-slot:actions>
         @endif
         <ul class="divide-y divide-slate-100 text-sm">

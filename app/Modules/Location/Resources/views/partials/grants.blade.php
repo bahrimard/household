@@ -21,7 +21,7 @@
             @else
                 <form method="POST" action="{{ route('location.consents.revoke', $grant->id) }}">
                     @csrf @method('DELETE')
-                    <button class="text-red-600 hover:underline" aria-label="Cabut izin {{ $members[$grant->viewer_user_id] ?? 'anggota' }}">Cabut</button>
+                    <button class="text-red-700 hover:underline" aria-label="Cabut izin {{ $members[$grant->viewer_user_id] ?? 'anggota' }}">Cabut</button>
                 </form>
             @endif
         </li>

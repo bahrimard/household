@@ -2,7 +2,7 @@
     @include('assets::partials.nav')
     <x-ui.card :subtitle="'Aset aktif per '.\App\Shared\Support\Format::date($asOf)">
         <table class="w-full text-sm">
-            <thead><tr class="text-left text-slate-500"><th class="py-2">Kategori</th><th class="text-right">Jumlah</th><th class="text-right">Biaya</th><th class="text-right">Akumulasi</th><th class="text-right">Nilai buku</th></tr></thead>
+            <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Kategori</th><th scope="col" class="text-right">Jumlah</th><th scope="col" class="text-right">Biaya</th><th scope="col" class="text-right">Akumulasi</th><th scope="col" class="text-right">Nilai buku</th></tr></thead>
             <tbody>
                 @forelse ($groups as $g)
                     <tr class="border-t border-slate-100"><td class="py-1.5">{{ $g['category'] }}</td><td class="text-right">{{ $g['count'] }}</td><td class="text-right"><x-ui.money :amount="$g['cost']" :currency="$currency" /></td><td class="text-right"><x-ui.money :amount="$g['accumulated']" :currency="$currency" /></td><td class="text-right"><x-ui.money :amount="$g['book_value']" :currency="$currency" /></td></tr>

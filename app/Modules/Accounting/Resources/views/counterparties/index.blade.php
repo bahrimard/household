@@ -4,7 +4,7 @@
         <ul class="divide-y divide-slate-100 text-sm">
             @forelse ($counterparties as $c)
                 <li class="flex items-center justify-between gap-2 py-2">
-                    <span><span class="font-medium {{ $c->is_active ? '' : 'text-slate-400 line-through' }}">{{ $c->name }}</span> <x-ui.badge>{{ $types[$c->type] ?? $c->type }}</x-ui.badge></span>
+                    <span><span class="font-medium {{ $c->is_active ? '' : 'text-slate-600 line-through' }}">{{ $c->name }}</span> <x-ui.badge>{{ $types[$c->type] ?? $c->type }}</x-ui.badge></span>
                     @if ($canManage)<form method="POST" action="{{ route('finance.counterparties.toggle', $c->id) }}">@csrf<input type="hidden" name="active" value="{{ $c->is_active ? 0 : 1 }}"><button class="text-brand-700 hover:underline">{{ $c->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button></form>@endif
                 </li>
             @empty

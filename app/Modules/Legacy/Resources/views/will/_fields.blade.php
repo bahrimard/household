@@ -10,16 +10,16 @@
     @for ($i = 0; $i < 3; $i++)
         <div class="grid gap-2 md:grid-cols-3">
             <div class="space-y-1">
-                <label for="b{{ $i }}-name" class="block text-xs text-slate-600">Nama</label>
-                <input id="b{{ $i }}-name" name="beneficiaries[{{ $i }}][name]" maxlength="200" value="{{ old('beneficiaries.'.$i.'.name') }}" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                <label for="b{{ $i }}-name" class="field-label">Nama</label>
+                <input id="b{{ $i }}-name" name="beneficiaries[{{ $i }}][name]" maxlength="200" value="{{ old('beneficiaries.'.$i.'.name') }}" class="block w-full rounded-lg border-slate-300 text-sm">
             </div>
             <div class="space-y-1">
-                <label for="b{{ $i }}-pct" class="block text-xs text-slate-600">Bagian (%)</label>
-                <input id="b{{ $i }}-pct" name="beneficiaries[{{ $i }}][share_percent]" type="number" step="0.01" min="0" max="100" value="{{ old('beneficiaries.'.$i.'.share_percent') }}" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                <label for="b{{ $i }}-pct" class="field-label">Bagian (%)</label>
+                <input id="b{{ $i }}-pct" name="beneficiaries[{{ $i }}][share_percent]" type="number" step="0.01" min="0" max="100" value="{{ old('beneficiaries.'.$i.'.share_percent') }}" class="block w-full rounded-lg border-slate-300 text-sm">
             </div>
             <div class="space-y-1">
-                <label for="b{{ $i }}-desc" class="block text-xs text-slate-600">Keterangan</label>
-                <input id="b{{ $i }}-desc" name="beneficiaries[{{ $i }}][share_description]" maxlength="500" value="{{ old('beneficiaries.'.$i.'.share_description') }}" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+                <label for="b{{ $i }}-desc" class="field-label">Keterangan</label>
+                <input id="b{{ $i }}-desc" name="beneficiaries[{{ $i }}][share_description]" maxlength="500" value="{{ old('beneficiaries.'.$i.'.share_description') }}" class="block w-full rounded-lg border-slate-300 text-sm">
             </div>
         </div>
     @endfor

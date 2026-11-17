@@ -1,10 +1,10 @@
 <x-layouts.app title="Keluarga">
     <x-ui.card>
         <x-slot:actions>
-            <a href="{{ route('family.tree') }}" class="rounded-lg bg-white px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Pohon keluarga</a>
+            <a href="{{ route('family.tree') }}" class="btn btn-secondary">Pohon keluarga</a>
             @if ($canManage)
-                <a href="{{ route('family.persons.create') }}" class="rounded-lg bg-brand-600 px-3 py-1.5 text-sm text-white hover:bg-brand-700">Tambah person</a>
-                <a href="{{ route('family.relationships.create') }}" class="rounded-lg bg-white px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Tambah relasi</a>
+                <a href="{{ route('family.persons.create') }}" class="btn btn-primary">Tambah person</a>
+                <a href="{{ route('family.relationships.create') }}" class="btn btn-secondary">Tambah relasi</a>
             @endif
         </x-slot:actions>
         <form method="GET" class="mb-4"><x-ui.input name="q" :value="$search" placeholder="Cari nama…" /></form>

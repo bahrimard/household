@@ -212,7 +212,8 @@ final class CrossHouseholdIdorTest extends FeatureTestCase
     private function routes(): array
     {
         $out = [];
-        $skipPrefix = ['invitations/', 'email/', 'reset-password', 'auth/', 'api/v1/auth', 'storage', 'settings/', 'two-factor', 'sanctum'];
+        // reference/: data acuan global dan publik (bukan resource rumah tangga); aksesnya diuji di ReferenceAccessTest.
+        $skipPrefix = ['invitations/', 'email/', 'reset-password', 'auth/', 'api/v1/auth', 'storage', 'settings/', 'two-factor', 'sanctum', 'reference/', 'api/v1/reference/'];
         foreach (Route::getRoutes() as $route) {
             $uri = $route->uri();
             if (! str_contains($uri, '{')) {

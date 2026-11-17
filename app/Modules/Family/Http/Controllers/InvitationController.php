@@ -9,6 +9,7 @@ use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Models\Household;
 use App\Modules\Family\Models\Person;
 use App\Modules\Family\Models\RelationshipType;
+use App\Modules\Identity\Contracts\UserDirectory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -16,7 +17,7 @@ use Illuminate\View\View;
 /** Halaman publik tautan undangan: tamu diarahkan masuk/daftar dulu, lalu kembali ke tautan yang sama. */
 final class InvitationController
 {
-    public function show(Request $request, string $token, InvitationService $service): View
+    public function show(Request $request, string $token, InvitationService $service, UserDirectory $users): View
     {
         $invitation = $service->findByToken($token);
         if ($invitation === null) {
@@ -42,6 +43,7 @@ final class InvitationController
             'household' => Household::query()->find($invitation->household_id),
             'relationship' => $relationship,
             'token' => $token,
+            'accountExists' => $users->findByEmail($invitation->email) !== null,
             'emailMismatch' => $request->user() && mb_strtolower($request->user()->email) !== $invitation->email,
         ]);
     }

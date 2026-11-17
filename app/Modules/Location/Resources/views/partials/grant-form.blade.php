@@ -5,8 +5,8 @@
         @csrf
         @if ($subjectId !== null)<input type="hidden" name="subject_user_id" value="{{ $subjectId }}">@endif
         <div class="space-y-1">
-            <label for="viewer-{{ $suffix }}" class="block text-sm font-medium text-slate-700">Penerima</label>
-            <select id="viewer-{{ $suffix }}" name="viewer_user_id" required class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+            <label for="viewer-{{ $suffix }}" class="field-label">Penerima</label>
+            <select id="viewer-{{ $suffix }}" name="viewer_user_id" required class="block w-full rounded-lg border-slate-300 text-sm">
                 @foreach ($candidates as $uid => $name)<option value="{{ $uid }}">{{ $name }}</option>@endforeach
             </select>
         </div>
@@ -20,8 +20,8 @@
             @endforeach
         </fieldset>
         <div class="space-y-1">
-            <label for="duration-{{ $suffix }}" class="block text-sm font-medium text-slate-700">Masa berlaku</label>
-            <select id="duration-{{ $suffix }}" name="duration" class="block w-full rounded-lg border-slate-300 text-sm shadow-sm">
+            <label for="duration-{{ $suffix }}" class="field-label">Masa berlaku</label>
+            <select id="duration-{{ $suffix }}" name="duration" class="block w-full rounded-lg border-slate-300 text-sm">
                 @foreach ($consentDurations as $value => $label)<option value="{{ $value }}" @selected($value === '7')>{{ $label }}</option>@endforeach
             </select>
         </div>

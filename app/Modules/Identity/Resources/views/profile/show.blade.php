@@ -22,9 +22,9 @@
             <x-ui.input name="display_name" label="Nama tampilan" :value="$profile?->display_name" />
             <x-ui.input name="birth_date" type="date" label="Tanggal lahir (opsional)" :value="$profile?->birth_date?->format('Y-m-d')" />
             <x-ui.select name="gender" label="Jenis kelamin (opsional)" :value="$profile?->gender" placeholder="—"
-                         :options="['male' => 'Laki-laki', 'female' => 'Perempuan', 'other' => 'Lainnya', 'undisclosed' => 'Tidak disebutkan']" />
+                         :options="$genders" />
             <x-ui.select name="locale" label="Bahasa" :value="$user->locale" :options="$languages" />
-            <x-ui.input name="timezone" label="Zona waktu" :value="$user->timezone" help="Contoh: Asia/Jakarta" required />
+            @include('reference::partials.timezone-select', ['name' => 'timezone', 'label' => 'Zona waktu', 'value' => $user->timezone, 'required' => true])
             <fieldset class="md:col-span-2 space-y-2 text-sm">
                 <legend class="font-medium text-slate-700">Privasi: boleh dilihat anggota rumah tangga</legend>
                 <label class="flex items-center gap-2"><input type="checkbox" name="share_birth_date" value="1" @checked($profile?->privacy['birth_date'] ?? false)> Tanggal lahir</label>
@@ -61,7 +61,7 @@
                 <x-ui.input name="code" label="Kode 6 digit" required inputmode="numeric" />
                 <x-ui.button>Aktifkan</x-ui.button>
             </form>
-            @error('code')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
+            @error('code')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
         @else
             <form method="POST" action="{{ route('account.2fa.start') }}">@csrf
                 <x-ui.button variant="secondary">Siapkan MFA</x-ui.button>
@@ -93,7 +93,7 @@
                     <span>{{ $d->name }} <span class="text-slate-500">· terakhir aktif {{ $d->last_seen_at?->diffForHumans() ?? '—' }}</span>
                         @if ($d->id === $currentDevice)<x-ui.badge color="green">perangkat ini</x-ui.badge>@endif</span>
                     <form method="POST" action="{{ route('account.devices.revoke', $d->id) }}">@csrf @method('DELETE')
-                        <button class="text-red-600 hover:underline">Cabut</button>
+                        <button class="text-red-700 hover:underline">Cabut</button>
                     </form>
                 </li>
             @endforeach
@@ -103,7 +103,7 @@
     <x-ui.card title="Data & penghapusan akun">
         <p class="mb-3 text-sm text-slate-600">Unduh salinan data pribadi Anda, atau minta penghapusan akun. Data keuangan bersama tetap tersimpan demi integritas pembukuan; identitas Anda dianonimkan setelah masa tenggang {{ \App\Modules\Identity\Application\AccountLifecycle::GRACE_DAYS }} hari.</p>
         <div class="flex flex-wrap items-end gap-4">
-            <a href="{{ route('account.export') }}" class="rounded-lg bg-white px-4 py-2 text-sm font-medium ring-1 ring-slate-300 hover:bg-slate-50">Unduh data saya (JSON)</a>
+            <a href="{{ route('account.export') }}" class="btn btn-secondary">Unduh data saya (JSON)</a>
             @unless ($user->deletion_scheduled_at)
                 <form method="POST" action="{{ route('account.delete') }}" class="flex items-end gap-3">@csrf
                     <x-ui.input name="password" type="password" label="Konfirmasi kata sandi" required />

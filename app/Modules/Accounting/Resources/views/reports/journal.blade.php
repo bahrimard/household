@@ -5,7 +5,7 @@
         <div class="mb-4">@include('accounting::partials.period-picker', ['period' => $period, 'action' => route('finance.reports.journal')])</div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-left text-slate-500"><th class="py-2">Tanggal</th><th>Transaksi</th><th>Akun</th><th class="text-right">Debit</th><th class="text-right">Kredit</th></tr></thead>
+                <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Tanggal</th><th scope="col">Transaksi</th><th scope="col">Akun</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Kredit</th></tr></thead>
                 <tbody>
                     @foreach ($rows as $r)
                         <tr class="border-t border-slate-100"><td class="py-1.5 whitespace-nowrap">{{ \App\Shared\Support\Format::date($r['date']) }}</td>

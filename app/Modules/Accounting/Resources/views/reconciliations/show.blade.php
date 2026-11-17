@@ -3,7 +3,7 @@
     <div class="grid gap-3 sm:grid-cols-4">
         <x-ui.card><p class="text-sm text-slate-500">Saldo rekening koran</p><p class="text-lg font-semibold"><x-ui.money :amount="$summary['statement_balance']" :currency="$currency" :signed="true" /></p></x-ui.card>
         <x-ui.card><p class="text-sm text-slate-500">Saldo ter-clear</p><p class="text-lg font-semibold"><x-ui.money :amount="$summary['cleared_balance']" :currency="$currency" :signed="true" /></p></x-ui.card>
-        <x-ui.card><p class="text-sm text-slate-500">Selisih</p><p class="text-lg font-semibold {{ bccomp($summary['difference'], '0', 4) === 0 ? 'text-emerald-700' : 'text-red-600' }}"><x-ui.money :amount="$summary['difference']" :currency="$currency" :signed="true" /></p></x-ui.card>
+        <x-ui.card><p class="text-sm text-slate-500">Selisih</p><p class="text-lg font-semibold {{ bccomp($summary['difference'], '0', 4) === 0 ? 'text-emerald-700' : 'text-red-700' }}"><x-ui.money :amount="$summary['difference']" :currency="$currency" :signed="true" /></p></x-ui.card>
         <x-ui.card><p class="text-sm text-slate-500">Saldo buku</p><p class="text-lg font-semibold"><x-ui.money :amount="$summary['book_balance']" :currency="$currency" :signed="true" /></p></x-ui.card>
     </div>
 
@@ -15,7 +15,7 @@
             @endif
         </x-slot:actions>
         <table class="w-full text-sm">
-            <thead><tr class="text-left text-slate-500"><th class="py-2">Cleared</th><th>Tanggal</th><th>Deskripsi</th><th class="text-right">Debit</th><th class="text-right">Kredit</th></tr></thead>
+            <thead><tr class="text-left text-slate-500"><th scope="col" class="py-2">Cleared</th><th scope="col">Tanggal</th><th scope="col">Deskripsi</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Kredit</th></tr></thead>
             <tbody>
                 @foreach ($candidates as $c)
                     <tr class="border-t border-slate-100">

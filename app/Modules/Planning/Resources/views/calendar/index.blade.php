@@ -11,37 +11,37 @@
 <x-layouts.app title="Kalender" :wide="true">
     <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-            <a href="{{ $q(['date' => $prev]) }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-100" aria-label="Sebelumnya">&larr;</a>
-            <a href="{{ $q(['date' => now($tz)->format('Y-m-d')]) }}" class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-100">Hari ini</a>
-            <a href="{{ $q(['date' => $next]) }}" class="rounded-lg px-3 py-1.5 ring-1 ring-slate-300 hover:bg-slate-100" aria-label="Berikutnya">&rarr;</a>
+            <a href="{{ $q(['date' => $prev]) }}" class="btn btn-secondary" aria-label="Sebelumnya">&larr;</a>
+            <a href="{{ $q(['date' => now($tz)->format('Y-m-d')]) }}" class="btn btn-secondary">Hari ini</a>
+            <a href="{{ $q(['date' => $next]) }}" class="btn btn-secondary" aria-label="Berikutnya">&rarr;</a>
             <h2 class="ml-2 text-lg font-semibold">{{ $titleMap[$view] }}</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            <nav class="flex overflow-hidden rounded-lg ring-1 ring-slate-300 text-sm" aria-label="Tampilan kalender">
+            <nav class="flex flex-wrap gap-2" aria-label="Tampilan kalender">
                 @foreach (['month' => 'Bulan', 'week' => 'Minggu', 'list' => 'Agenda'] as $key => $label)
-                    <a href="{{ route('calendar.index', ['view' => $key, 'date' => $date->format('Y-m-d')]) }}" @class(['px-3 py-1.5', 'bg-brand-600 text-white' => $view === $key, 'hover:bg-slate-100' => $view !== $key]) @if ($view === $key) aria-current="page" @endif>{{ $label }}</a>
+                    <a href="{{ route('calendar.index', ['view' => $key, 'date' => $date->format('Y-m-d')]) }}" class="tab" @if ($view === $key) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            <a href="{{ route('notifications.index') }}" class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-100">Notifikasi</a>
+            <a href="{{ route('notifications.index') }}" class="btn btn-secondary">Notifikasi</a>
             @if ($canManage)
-                <a href="{{ route('calendar.events.create', ['kind' => 'task']) }}" class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-300 hover:bg-slate-100">+ Tugas</a>
-                <a href="{{ route('calendar.events.create') }}" class="rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700">+ Acara</a>
+                <a href="{{ route('calendar.events.create', ['kind' => 'task']) }}" class="btn btn-secondary">+ Tugas</a>
+                <a href="{{ route('calendar.events.create') }}" class="btn btn-primary">+ Acara</a>
             @endif
         </div>
     </div>
 
-    <div class="grid gap-4 lg:grid-cols-4">
-        <div class="lg:col-span-3">
+    <div class="grid gap-4 xl:grid-cols-4">
+        <div class="xl:col-span-3">
             @if ($view === 'month')
-                <div class="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                <div class="overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200">
                     <div class="grid min-w-[40rem] grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-medium text-slate-500">
                         @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $d)<div class="py-2">{{ $d }}</div>@endforeach
                     </div>
                     <div class="grid min-w-[40rem] grid-cols-7">
                         @for ($day = $gridStart; $day->lessThan($gridEnd); $day = $day->addDay())
                             @php($key = $day->format('Y-m-d'))
-                            <div @class(['min-h-24 border-b border-r border-slate-100 p-1 text-xs', 'bg-slate-50 text-slate-400' => $day->month !== $date->month])>
-                                <a href="{{ route('calendar.index', ['view' => 'week', 'date' => $key]) }}" @class(['inline-flex h-6 w-6 items-center justify-center rounded-full', 'bg-brand-600 text-white' => $key === $today])>{{ $day->day }}</a>
+                            <div @class(['min-h-24 border-b border-r border-slate-100 p-1 text-xs', 'bg-slate-50 text-slate-600' => $day->month !== $date->month])>
+                                <a href="{{ route('calendar.index', ['view' => 'week', 'date' => $key]) }}" @class(['inline-flex h-6 w-6 items-center justify-center rounded-full', 'bg-brand-600 text-white' => $key === $today]) @if ($key === $today) aria-current="date" @endif>{{ $day->day }}</a>
                                 @foreach (array_slice($byDay[$key] ?? [], 0, 3) as $item)
                                     <a href="{{ route('calendar.events.show', $item['event']->id) }}" class="mt-0.5 block truncate rounded px-1 py-0.5 text-white {{ $item['done'] || $item['event']->status === 'cancelled' ? 'line-through opacity-60' : '' }}" style="background-color: {{ $item['event']->calendar->color }}">{{ $item['event']->title }}</a>
                                 @endforeach
@@ -64,14 +64,14 @@
                                     <div class="flex items-start gap-3 border-b border-slate-100 py-2 last:border-0">
                                         <span class="mt-1 h-3 w-3 shrink-0 rounded-full" style="background-color: {{ $e->calendar->color }}"></span>
                                         <div class="min-w-0 flex-1">
-                                            <a href="{{ route('calendar.events.show', $e->id) }}" class="font-medium hover:underline {{ $item['done'] || $e->status === 'cancelled' ? 'line-through text-slate-400' : '' }}">{{ $e->title }}</a>
+                                            <a href="{{ route('calendar.events.show', $e->id) }}" class="font-medium hover:underline {{ $item['done'] || $e->status === 'cancelled' ? 'line-through text-slate-600' : '' }}">{{ $e->title }}</a>
                                             @if ($e->kind === 'task')<x-ui.badge color="amber">Tugas</x-ui.badge>@endif
                                             @if ($e->recurrence_rule)<x-ui.badge color="blue">Berulang</x-ui.badge>@endif
                                             <p class="text-xs text-slate-500">{{ $itemLine($item) }}@if ($e->location) · {{ $e->location }}@endif · {{ $e->calendar->name }}</p>
                                         </div>
                                     </div>
                                 @empty
-                                    <p class="text-sm text-slate-400">Tidak ada acara.</p>
+                                    <p class="text-sm text-slate-600">Tidak ada acara.</p>
                                 @endforelse
                             </x-ui.card>
                         @endif
@@ -80,7 +80,7 @@
                     @endforelse
                 </div>
             @endif
-            <p class="mt-2 text-xs text-slate-400">Waktu ditampilkan pada zona waktu {{ $tz }}. Halaman kalender tetap dapat dibuka tanpa koneksi (salinan terakhir).</p>
+            <p class="mt-2 text-xs text-slate-600">Waktu ditampilkan pada zona waktu {{ $tz }}. Halaman kalender tetap dapat dibuka tanpa koneksi (salinan terakhir).</p>
         </div>
 
         <aside class="space-y-4">
@@ -92,7 +92,7 @@
                                 <x-ui.badge>{{ $c->owner_user_id ? 'pribadi' : 'keluarga' }}</x-ui.badge></span>
                             @if (! $c->is_default && $canManage && ($c->owner_user_id === auth()->id() || ($c->owner_user_id === null && $canAdmin)))
                                 <form method="POST" action="{{ route('calendar.calendars.destroy', $c->id) }}" onsubmit="return confirm('Hapus kalender dan seluruh acaranya?')">@csrf @method('DELETE')
-                                    <button class="text-xs text-red-600 hover:underline">Hapus</button></form>
+                                    <button class="text-xs text-red-700 hover:underline">Hapus</button></form>
                             @endif
                         </li>
                     @endforeach
@@ -100,7 +100,7 @@
                 @if ($canManage)
                     <form method="POST" action="{{ route('calendar.calendars.store') }}" class="mt-3 space-y-2 border-t border-slate-100 pt-3">@csrf
                         <x-ui.input name="name" label="Kalender baru" required maxlength="120" />
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-[1fr_auto] gap-3">
                             <x-ui.select name="scope" label="Jenis" :options="$canAdmin ? ['personal' => 'Pribadi', 'household' => 'Keluarga'] : ['personal' => 'Pribadi']" />
                             <x-ui.input name="color" type="color" label="Warna" value="#0f766e" />
                         </div>

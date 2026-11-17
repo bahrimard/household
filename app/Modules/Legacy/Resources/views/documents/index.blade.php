@@ -5,7 +5,7 @@
     <x-ui.card title="Dokumen yang dapat Anda lihat">
         @if ($canUpload)
             <x-slot:actions>
-                <a href="{{ route('documents.create') }}" class="rounded-lg bg-brand-600 px-3 py-1.5 text-sm text-white hover:bg-brand-700">Unggah dokumen</a>
+                <a href="{{ route('documents.create') }}" class="btn btn-primary">Unggah dokumen</a>
             </x-slot:actions>
         @endif
         <ul class="divide-y divide-slate-100 text-sm">

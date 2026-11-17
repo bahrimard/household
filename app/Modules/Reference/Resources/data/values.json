@@ -1,0 +1,48 @@
+{
+  "gender": [
+    {"code": "male", "label_id": "Laki-laki", "label_en": "Male", "sort_order": 10, "attributes": {"iso5218": "1"}},
+    {"code": "female", "label_id": "Perempuan", "label_en": "Female", "sort_order": 20, "attributes": {"iso5218": "2"}},
+    {"code": "other", "label_id": "Lainnya", "label_en": "Other", "sort_order": 30},
+    {"code": "undisclosed", "label_id": "Tidak disebutkan", "label_en": "Prefer not to say", "sort_order": 40}
+  ],
+  "religion": [
+    {"code": "islam", "label_id": "Islam", "label_en": "Islam", "sort_order": 10},
+    {"code": "kristen", "label_id": "Kristen (Protestan)", "label_en": "Protestant Christianity", "sort_order": 20},
+    {"code": "katolik", "label_id": "Katolik", "label_en": "Catholicism", "sort_order": 30},
+    {"code": "hindu", "label_id": "Hindu", "label_en": "Hinduism", "sort_order": 40},
+    {"code": "buddha", "label_id": "Buddha", "label_en": "Buddhism", "sort_order": 50},
+    {"code": "khonghucu", "label_id": "Khonghucu", "label_en": "Confucianism", "sort_order": 60},
+    {"code": "kepercayaan", "label_id": "Kepercayaan terhadap Tuhan Yang Maha Esa", "label_en": "Indigenous belief in One Almighty God", "sort_order": 70},
+    {"code": "other", "label_id": "Lainnya", "label_en": "Other", "sort_order": 80},
+    {"code": "undisclosed", "label_id": "Tidak disebutkan", "label_en": "Prefer not to say", "sort_order": 90}
+  ],
+  "marital_status": [
+    {"code": "belum_kawin", "label_id": "Belum kawin", "label_en": "Single (never married)", "sort_order": 10},
+    {"code": "kawin", "label_id": "Kawin", "label_en": "Married", "sort_order": 20},
+    {"code": "cerai_hidup", "label_id": "Cerai hidup", "label_en": "Divorced", "sort_order": 30},
+    {"code": "cerai_mati", "label_id": "Cerai mati", "label_en": "Widowed", "sort_order": 40}
+  ],
+  "blood_type": [
+    {"code": "a+", "label_id": "A positif", "label_en": "A positive", "sort_order": 10},
+    {"code": "a-", "label_id": "A negatif", "label_en": "A negative", "sort_order": 20},
+    {"code": "b+", "label_id": "B positif", "label_en": "B positive", "sort_order": 30},
+    {"code": "b-", "label_id": "B negatif", "label_en": "B negative", "sort_order": 40},
+    {"code": "ab+", "label_id": "AB positif", "label_en": "AB positive", "sort_order": 50},
+    {"code": "ab-", "label_id": "AB negatif", "label_en": "AB negative", "sort_order": 60},
+    {"code": "o+", "label_id": "O positif", "label_en": "O positive", "sort_order": 70},
+    {"code": "o-", "label_id": "O negatif", "label_en": "O negative", "sort_order": 80},
+    {"code": "unknown", "label_id": "Tidak tahu", "label_en": "Unknown", "sort_order": 90}
+  ],
+  "education_level": [
+    {"code": "tidak_sekolah", "label_id": "Tidak/belum sekolah", "label_en": "No schooling", "sort_order": 10},
+    {"code": "belum_tamat_sd", "label_id": "Belum tamat SD/sederajat", "label_en": "Primary school not completed", "sort_order": 20},
+    {"code": "sd", "label_id": "Tamat SD/sederajat", "label_en": "Primary school", "sort_order": 30},
+    {"code": "sltp", "label_id": "SLTP/sederajat", "label_en": "Junior high school", "sort_order": 40},
+    {"code": "slta", "label_id": "SLTA/sederajat", "label_en": "Senior high school", "sort_order": 50},
+    {"code": "d1_d2", "label_id": "Diploma I/II", "label_en": "Diploma I/II", "sort_order": 60},
+    {"code": "d3", "label_id": "Akademi/Diploma III/sarjana muda", "label_en": "Diploma III", "sort_order": 70},
+    {"code": "s1_d4", "label_id": "Diploma IV/Strata I", "label_en": "Bachelor / Diploma IV", "sort_order": 80},
+    {"code": "s2", "label_id": "Strata II", "label_en": "Master", "sort_order": 90},
+    {"code": "s3", "label_id": "Strata III", "label_en": "Doctorate", "sort_order": 100}
+  ]
+}

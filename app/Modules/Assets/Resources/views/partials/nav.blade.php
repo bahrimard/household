@@ -8,8 +8,8 @@
         ['assets.reports.by-category', 'Per kategori', 'assets.reports.by-category'],
     ];
 @endphp
-<nav class="-mx-1 flex gap-1 overflow-x-auto pb-1 text-sm" aria-label="Menu aset">
+<nav class="flex flex-wrap gap-2" aria-label="Menu aset">
     @foreach ($links as [$route, $label, $match])
-        <a href="{{ route($route) }}" @class(['whitespace-nowrap rounded-lg px-3 py-1.5', 'bg-brand-600 text-white' => request()->routeIs($match), 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50' => ! request()->routeIs($match)])>{{ $label }}</a>
+        <a href="{{ route($route) }}" class="tab" @if (request()->routeIs($match)) aria-current="page" @endif>{{ $label }}</a>
     @endforeach
 </nav>
