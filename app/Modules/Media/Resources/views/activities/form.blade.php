@@ -8,7 +8,7 @@
                 <div class="md:col-span-2"><x-ui.input name="title" label="Judul" :value="$activity?->title" required maxlength="255" /></div>
                 <x-ui.select name="kind" label="Jenis" :options="\App\Modules\Media\Models\ActivityRecord::KINDS" :value="$activity?->kind ?? 'vacation'" />
                 <x-ui.select name="status" label="Status" :options="\App\Modules\Media\Models\ActivityRecord::STATUSES" :value="$activity?->status ?? 'planned'" />
-                <x-ui.input name="starts_on" type="date" label="Mulai" :value="$activity?->starts_on?->format('Y-m-d') ?? now()->format('Y-m-d')" required />
+                <x-ui.input name="starts_on" type="date" label="Mulai" :value="$activity?->starts_on?->format('Y-m-d') ?? ($householdToday ?? now()->format('Y-m-d'))" required />
                 <x-ui.input name="ends_on" type="date" label="Selesai" :value="$activity?->ends_on?->format('Y-m-d')" />
                 <div class="md:col-span-2"><x-ui.textarea name="description" label="Deskripsi" :value="$activity?->description" /></div>
             </div>

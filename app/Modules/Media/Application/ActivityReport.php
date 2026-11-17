@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Media\Application;
 
+use App\Modules\Access\Contracts\Authorizer;
+use App\Modules\Access\Data\ResourceContext;
 use App\Modules\Accounting\Contracts\ActivityExpenseReader;
 use App\Modules\Accounting\Data\ActivityExpense;
 use App\Modules\Family\Contracts\PersonDirectory;
@@ -25,12 +27,13 @@ final class ActivityReport
     public function __construct(
         private readonly MediaAccess $mediaAccess,
         private readonly PersonDirectory $people,
+        private readonly Authorizer $authorizer,
     ) {}
 
     /**
      * @return array{
      *   activity: ActivityRecord, participants: list<string>, event: EventSummary|null,
-     *   expenses: list<ActivityExpense>, expenseTotals: array<string, string>, expensesAvailable: bool,
+     *   expenses: list<ActivityExpense>, expenseTotals: array<string, string>, expensesAvailable: bool, expensesRestricted: bool,
      *   media: list<MediaAsset>, mediaCounts: array<string, int>, hiddenMedia: int,
      *   places: list<array{name: string, lat: string|null, lng: string|null}>, links: list<array{title: string, url: string|null, provider: string}>,
      *   timeline: list<array{date: string, label: string}>, generatedAt: CarbonImmutable
@@ -42,7 +45,7 @@ final class ActivityReport
         $names = array_values(array_map(fn ($p) => $p->fullName, $this->people->findMany($participantIds)));
         sort($names);
 
-        [$expenses, $available] = $this->expenses($activity);
+        [$expenses, $available] = $this->expenses($userId, $activity);
         $totals = [];
         foreach ($expenses as $expense) {
             $totals[$expense->currency] = Decimal::add($totals[$expense->currency] ?? '0', $expense->amount);
@@ -75,15 +78,24 @@ final class ActivityReport
         return [
             'activity' => $activity, 'participants' => $names, 'event' => $event,
             'expenses' => $expenses, 'expenseTotals' => $totals, 'expensesAvailable' => $available,
+            'expensesRestricted' => ! $this->authorizer->allows($userId, 'finance.view', ResourceContext::household($activity->household_id)),
             'media' => $media->all(), 'mediaCounts' => $counts, 'hiddenMedia' => $all->count() - $media->count(),
             'places' => $places, 'links' => $links, 'timeline' => $timeline, 'generatedAt' => CarbonImmutable::now('UTC'),
         ];
     }
 
-    /** @return array{0: list<ActivityExpense>, 1: bool} */
-    private function expenses(ActivityRecord $activity): array
+    /**
+     * Pengeluaran hanya untuk pemohon yang berizin keuangan (finance.view): peserta aktivitas (mis. anak) tidak otomatis
+     * boleh membaca catatan keuangan rumah tangga lewat laporan aktivitas.
+     *
+     * @return array{0: list<ActivityExpense>, 1: bool}
+     */
+    private function expenses(string $userId, ActivityRecord $activity): array
     {
         if (! app()->bound(ActivityExpenseReader::class)) {
+            return [[], false];
+        }
+        if (! $this->authorizer->allows($userId, 'finance.view', ResourceContext::household($activity->household_id))) {
             return [[], false];
         }
         try {

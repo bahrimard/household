@@ -17,7 +17,9 @@
     @if ($participants === [])<p>Belum ada peserta.</p>@else<ul>@foreach ($participants as $name)<li>{{ $name }}</li>@endforeach</ul>@endif
 
     <h2>Pengeluaran</h2>
-    @if (! $expensesAvailable)
+    @if ($expensesRestricted)
+        <p>Rincian pengeluaran hanya terlihat bagi anggota yang berizin melihat keuangan rumah tangga.</p>
+    @elseif (! $expensesAvailable)
         <p>Integrasi pengeluaran belum aktif.</p>
     @elseif ($expenses === [])
         <p>Belum ada pengeluaran yang ditautkan.</p>

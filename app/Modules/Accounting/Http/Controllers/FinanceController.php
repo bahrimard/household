@@ -10,6 +10,7 @@ use App\Modules\Accounting\Application\ChartSeeder;
 use App\Modules\Accounting\Domain\ReportPeriod;
 use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Contracts\HouseholdDirectory;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -27,8 +28,17 @@ abstract class FinanceController
         $id = $this->current->requireId();
         $this->authorizeFor($permission, ResourceContext::household($id));
         view()->share('currency', $this->current->view()->baseCurrency ?? 'IDR');
+        view()->share('householdToday', $this->today());
 
         return $id;
+    }
+
+    /** Tanggal hari ini (Y-m-d) di zona waktu rumah tangga aktif, bukan zona waktu server (UTC). */
+    protected function today(): string
+    {
+        $tz = $this->current->view()->timezone ?? 'UTC';
+
+        return CarbonImmutable::now($tz)->format('Y-m-d');
     }
 
     protected function userId(): string
@@ -60,7 +70,7 @@ abstract class FinanceController
             'to' => ['nullable', 'date_format:Y-m-d'],
         ]);
         try {
-            return ReportPeriod::resolve((string) $request->query('view', $default), $request->query('date'), $request->query('from'), $request->query('to'));
+            return ReportPeriod::resolve((string) $request->query('view', $default), $request->query('date'), $request->query('from'), $request->query('to'), $this->today());
         } catch (\InvalidArgumentException $e) {
             throw ValidationException::withMessages(['to' => $e->getMessage()]);
         }

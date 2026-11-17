@@ -30,7 +30,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <x-ui.input name="occurred_on" type="date" label="Tanggal" :value="$val('occurred_on', now()->format('Y-m-d'))" required />
+                    <x-ui.input name="occurred_on" type="date" label="Tanggal" :value="$val('occurred_on', ($householdToday ?? now()->format('Y-m-d')))" required />
                     <div class="sm:col-span-2"><x-ui.input name="description" label="Deskripsi" :value="$val('description')" maxlength="500" required /></div>
 
                     {{-- Mode sederhana --}}

@@ -17,7 +17,7 @@ final class AccountController extends FinanceController
     {
         $h = $this->household('finance.view');
         $this->ensureChart($h);
-        $asOf = $request->validate(['as_of' => ['nullable', 'date_format:Y-m-d']])['as_of'] ?? date('Y-m-d');
+        $asOf = $request->validate(['as_of' => ['nullable', 'date_format:Y-m-d']])['as_of'] ?? $this->today();
         $withBalance = $request->boolean('with_balance');
         $accounts = $reports->accounts($h);
         $balances = $withBalance ? collect($reports->tree($accounts, $reports->sums($h, null, $asOf)))->keyBy('id') : collect();

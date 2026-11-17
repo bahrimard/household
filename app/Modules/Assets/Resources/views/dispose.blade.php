@@ -6,7 +6,7 @@
     @else
         <x-ui.card title="Data pelepasan" subtitle="Isi lalu klik Pratinjau untuk melihat jurnal sebelum diposting.">
             <form method="GET" action="{{ route('assets.dispose.create', $asset->id) }}" class="grid gap-3 sm:grid-cols-3">
-                <x-ui.input name="disposed_on" type="date" label="Tanggal pelepasan" :value="$input['disposed_on'] ?? now()->format('Y-m-d')" required />
+                <x-ui.input name="disposed_on" type="date" label="Tanggal pelepasan" :value="$input['disposed_on'] ?? ($householdToday ?? now()->format('Y-m-d'))" required />
                 <div class="space-y-1"><label for="disposal_type" class="block text-sm font-medium text-slate-700">Jenis</label>
                     <select id="disposal_type" name="disposal_type" class="block w-full rounded-lg border-slate-300 text-sm">@foreach (['sold' => 'Dijual', 'disposed' => 'Dilepas (tanpa hasil)', 'written_off' => 'Dihapuskan'] as $v => $l)<option value="{{ $v }}" @selected(($input['disposal_type'] ?? 'sold') === $v)>{{ $l }}</option>@endforeach</select></div>
                 <x-ui.input name="counterparty" label="Pembeli" :value="$input['counterparty'] ?? null" maxlength="150" />

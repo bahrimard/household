@@ -10,6 +10,7 @@ use App\Modules\Assets\Application\AssetAccess;
 use App\Modules\Assets\Application\AssetService;
 use App\Modules\Assets\Models\Asset;
 use App\Modules\Family\Contracts\CurrentHousehold;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 
 /**
@@ -33,6 +34,7 @@ abstract class AssetsController
         $id = $this->current->requireId();
         $this->authorizeFor($permission, ResourceContext::household($id));
         view()->share('currency', $this->current->view()->baseCurrency ?? 'IDR');
+        view()->share('householdToday', CarbonImmutable::now($this->current->view()->timezone ?? 'UTC')->format('Y-m-d'));
 
         return $id;
     }

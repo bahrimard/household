@@ -10,7 +10,7 @@
                 <div class="space-y-1"><label for="policy" class="block text-sm font-medium text-slate-700">Definisi "tidak rugi"</label>
                     <select id="policy" name="policy" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($policies as $v => $l)<option value="{{ $v }}" @selected(($params['policy'] ?? 'book_value') === $v)>{{ $l }}</option>@endforeach</select></div>
                 <x-ui.input name="custom_target" label="Target kustom (bila dipilih)" :value="$params['custom_target'] ?? null" inputmode="decimal" />
-                <x-ui.input name="as_of" type="date" label="Tanggal acuan" :value="$params['as_of'] ?? now()->format('Y-m-d')" />
+                <x-ui.input name="as_of" type="date" label="Tanggal acuan" :value="$params['as_of'] ?? ($householdToday ?? now()->format('Y-m-d'))" />
                 <x-ui.input name="selling_fee_percent" label="Fee penjualan (%)" :value="$params['selling_fee_percent'] ?? null" inputmode="decimal" />
                 <x-ui.input name="fixed_selling_costs" label="Biaya jual tetap" :value="$params['fixed_selling_costs'] ?? null" inputmode="decimal" />
                 <x-ui.input name="negotiation_margin_percent" label="Margin negosiasi (%)" :value="$params['negotiation_margin_percent'] ?? null" inputmode="decimal" />

@@ -12,7 +12,7 @@
                 @csrf
                 <input type="hidden" name="idempotency_key" value="{{ \Illuminate\Support\Str::uuid() }}">
                 <div class="grid gap-3 sm:grid-cols-3">
-                    <x-ui.input name="acquisition_date" type="date" label="Tanggal perolehan" :value="now()->format('Y-m-d')" required />
+                    <x-ui.input name="acquisition_date" type="date" label="Tanggal perolehan" :value="($householdToday ?? now()->format('Y-m-d'))" required />
                     <x-ui.input name="acquisition_cost" label="Biaya perolehan" inputmode="decimal" required />
                     <div class="space-y-1">
                         <label for="payment_account_id" class="block text-sm font-medium text-slate-700">Dibayar dari</label>

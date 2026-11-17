@@ -38,12 +38,13 @@ final class LegacyListeners
                 $this->storage->delete((string) $path);
             }
             $this->sharing->revokeAllFor('document', $d->id);
+            $d->forceFill(['title' => 'Dokumen (akun dihapus)'])->save();   // judul dapat memuat data pribadi; baris dipertahankan sebagai catatan
             $d->delete();
         });
 
         Will::query()->where('created_by_user_id', $event->userId)->each(function (Will $w) {
             $this->sharing->revokeAllFor('will', $w->id);
-            $w->forceFill(['status' => 'revoked'])->save();
+            $w->forceFill(['status' => 'revoked', 'title' => 'Wasiat (akun dihapus)'])->save();
             $w->delete();
         });
     }

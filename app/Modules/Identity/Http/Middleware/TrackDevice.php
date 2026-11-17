@@ -23,6 +23,15 @@ final class TrackDevice
             return $next($request);
         }
 
+        // Akun yang sudah dihapus atau ditangguhkan tidak boleh melanjutkan sesi web yang masih terbuka.
+        if (isset($user->status) && in_array($user->status, ['deleted', 'suspended'], true)) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors(['email' => 'Akun ini tidak lagi aktif.']);
+        }
+
         $device = $this->devices->touch($user, $request);
         if ($device === null) {
             Auth::guard('web')->logout();

@@ -215,6 +215,11 @@ final class TransactionService
         if ($transaction->status !== Transaction::POSTED) {
             throw new DomainRuleViolation('Hanya transaksi yang sudah diposting yang dapat di-void.');
         }
+        // Jurnal buatan modul Aset (perolehan, penyusutan, pelepasan) dan pembelian yang sudah didaftarkan sebagai aset
+        // dibukukan bersama registri aset; membatalkannya dari sini membuat buku besar menyimpang dari register.
+        if ($transaction->source_type === 'asset' || $transaction->asset_id !== null) {
+            throw new DomainRuleViolation('Transaksi ini terkait aset dan tidak dapat di-void dari Keuangan. Catat pelepasan atau penghapusan aset di menu Aset.');
+        }
         $entryId = JournalEntry::query()->where('transaction_id', $transaction->id)->whereNull('reversal_of_id')->value('id')
             ?? throw new DomainRuleViolation('Jurnal transaksi tidak ditemukan.');
 

@@ -85,10 +85,13 @@ final class AccountLifecycle
 
     public function anonymize(User $user): void
     {
-        DB::transaction(function () use ($user) {
+        $formerEmail = $user->email;
+
+        DB::transaction(function () use ($user, $formerEmail) {
             $user->tokens()->delete();
             $user->devices()->delete();
             DB::table('oauth_identities')->where('user_id', $user->id)->delete();
+            DB::table('password_reset_tokens')->where('email', $formerEmail)->delete();
             UserProfile::query()->whereKey($user->id)->update([
                 'display_name' => null, 'avatar_path' => null, 'birth_date' => null, 'gender' => null, 'privacy' => null,
             ]);
@@ -103,7 +106,7 @@ final class AccountLifecycle
             ])->save();
 
             $this->auditor->record('account.anonymized', null, 'user', $user->id, [], $user->id);
-            event(new UserAnonymized($user->id));
+            event(new UserAnonymized($user->id, $formerEmail));
         });
     }
 }

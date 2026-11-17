@@ -18,6 +18,7 @@ use App\Modules\Media\Models\MediaAsset;
 use App\Modules\Media\Models\MediaExternalLink;
 use App\Modules\Planning\Contracts\EventDirectory;
 use App\Shared\Support\PdfReport;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -60,7 +61,7 @@ final class ActivityController
         $householdId = $this->current->requireId();
         $this->authorizeFor('activities.manage', ResourceContext::household($householdId));
 
-        return view('media::activities.form', ['activity' => null, 'members' => $this->members($householdId), 'selected' => [$this->people->personIdForUser((string) $request->user()->id)]]);
+        return view('media::activities.form', ['activity' => null, 'members' => $this->members($householdId), 'selected' => [$this->people->personIdForUser((string) $request->user()->id)], 'householdToday' => $this->today()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -240,6 +241,12 @@ final class ActivityController
         $live->end($userId, $model, $linkModel);
 
         return back()->with('status', 'Siaran diakhiri.');
+    }
+
+    /** Tanggal hari ini di zona waktu rumah tangga aktif (bawaan formulir). */
+    private function today(): string
+    {
+        return CarbonImmutable::now($this->current->view()->timezone ?? 'UTC')->format('Y-m-d');
     }
 
     private function find(string $userId, string $householdId, string $id): ActivityRecord

@@ -126,7 +126,7 @@ final class ReportController extends FinanceController
         $format = $this->format($request, ['xlsx', 'csv']);
         $range = $request->validate(['from' => ['nullable', 'date_format:Y-m-d'], 'to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:from']]);
         $from = $range['from'] ?? '1970-01-01';
-        $to = $range['to'] ?? date('Y-m-d');
+        $to = $range['to'] ?? $this->today();
         $t = $this->exports->ledger($h, $account, $from, $to);
         $this->auditor->record('finance.export', $h, 'report', null, ['report' => 'ledger', 'format' => $format], $this->userId());
 
@@ -135,7 +135,7 @@ final class ReportController extends FinanceController
 
     private function asOf(Request $request): string
     {
-        return $request->validate(['as_of' => ['nullable', 'date_format:Y-m-d']])['as_of'] ?? date('Y-m-d');
+        return $request->validate(['as_of' => ['nullable', 'date_format:Y-m-d']])['as_of'] ?? $this->today();
     }
 
     /** @param  list<string>  $allowed */

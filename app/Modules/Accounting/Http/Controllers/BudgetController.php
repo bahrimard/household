@@ -17,7 +17,7 @@ final class BudgetController extends FinanceController
         $h = $this->household('finance.view');
         $q = $request->validate(['period_type' => ['nullable', 'in:monthly,yearly'], 'date' => ['nullable', 'date_format:Y-m-d']]);
         $type = $q['period_type'] ?? 'monthly';
-        $date = $q['date'] ?? date('Y-m-d');
+        $date = $q['date'] ?? $this->today();
 
         return view('accounting::budgets.index', [
             'report' => $budgets->report($h, $type, $date), 'periodType' => $type, 'date' => $date,
