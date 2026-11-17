@@ -1,0 +1,227 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Family\Http\Controllers;
+
+use App\Modules\Access\Contracts\AuthorizesResources;
+use App\Modules\Access\Data\ResourceContext;
+use App\Modules\Family\Application\HouseholdService;
+use App\Modules\Family\Application\InvitationService;
+use App\Modules\Family\Application\ManagedAccountService;
+use App\Modules\Family\Application\MemberService;
+use App\Modules\Family\Contracts\CurrentHousehold;
+use App\Modules\Family\Contracts\MembershipLookup;
+use App\Modules\Family\Models\Household;
+use App\Modules\Family\Models\HouseholdInvitation;
+use App\Modules\Family\Models\HouseholdMember;
+use App\Modules\Family\Models\Person;
+use App\Modules\Family\Models\RelationshipType;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+final class HouseholdController
+{
+    use AuthorizesResources;
+
+    public function __construct(
+        private readonly CurrentHousehold $current,
+        private readonly MembershipLookup $memberships,
+    ) {}
+
+    public function create(): View
+    {
+        return view('family::households.create');
+    }
+
+    public function store(Request $request, HouseholdService $service): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'postal_code' => ['nullable', 'string', 'max:16'],
+            'regional' => ['nullable', 'string', 'max:100'],
+            'state' => ['nullable', 'string', 'max:100'],
+            'country_code' => ['required', 'alpha', 'size:2'],
+            'base_currency' => ['required', 'alpha', 'size:3'],
+            'timezone' => ['required', 'timezone:all'],
+        ]);
+
+        $household = $service->create((string) $request->user()->id, $data);
+        $this->current->switchTo($household->id);
+
+        return redirect()->route('dashboard')->with('status', 'Rumah tangga dibuat.');
+    }
+
+    public function switch(Request $request): RedirectResponse
+    {
+        $request->validate(['household_id' => ['required', 'uuid']]);
+        $this->current->switchTo((string) $request->input('household_id'));
+
+        return back();
+    }
+
+    public function show(): View
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('household.view', ResourceContext::household($id));
+
+        $household = Household::query()->findOrFail($id);
+        $members = HouseholdMember::query()->with('person')->where('household_id', $id)->where('status', 'active')->get();
+        $roles = DB::table('roles')->pluck('name', 'key')->all();
+        $roleByMember = DB::table('household_members as hm')->join('roles as r', 'r.id', '=', 'hm.role_id')
+            ->where('hm.household_id', $id)->pluck('r.key', 'hm.id')->all();
+        $userId = (string) auth()->id();
+
+        $canInvite = $this->can('members.invite', ResourceContext::household($id));
+        $invitations = $canInvite
+            ? HouseholdInvitation::query()->where('household_id', $id)->whereIn('status', ['pending', 'awaiting_approval'])->latest()->get()
+            : collect();
+
+        return view('family::households.show', [
+            'household' => $household,
+            'members' => $members,
+            'roles' => $roles,
+            'roleByMember' => $roleByMember,
+            'myRole' => $this->memberships->roleKeyFor($userId, $id),
+            'myPersonId' => $this->memberships->personIdForUser($userId),
+            'canManage' => $this->can('household.manage', ResourceContext::household($id)),
+            'canInvite' => $canInvite,
+            'canManageMembers' => $this->can('members.manage', ResourceContext::household($id)),
+            'invitations' => $invitations,
+            'relationshipOptions' => $this->relationshipOptions(),
+            'people' => Person::query()->whereIn('id', $members->pluck('person_id'))->orderBy('full_name')->pluck('full_name', 'id')->all(),
+        ]);
+    }
+
+    public function update(Request $request, HouseholdService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('household.manage', ResourceContext::household($id));
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'postal_code' => ['nullable', 'string', 'max:16'],
+            'regional' => ['nullable', 'string', 'max:100'],
+            'state' => ['nullable', 'string', 'max:100'],
+            'country_code' => ['required', 'alpha', 'size:2'],
+            'timezone' => ['required', 'timezone:all'],
+        ]);
+        $service->update(Household::query()->findOrFail($id), $data, (string) $request->user()->id);
+
+        return back()->with('status', 'Pengaturan rumah tangga disimpan.');
+    }
+
+    public function changeRole(Request $request, string $member, MemberService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('members.manage', ResourceContext::household($id));
+        $data = $request->validate(['role_key' => ['required', Rule::in(MemberService::ASSIGNABLE_ROLES)]]);
+
+        $service->changeRole($id, $member, $data['role_key'], (string) $request->user()->id, (string) $this->memberships->roleKeyFor((string) $request->user()->id, $id));
+
+        return back()->with('status', 'Peran diperbarui.');
+    }
+
+    public function removeMember(Request $request, string $member, MemberService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $userId = (string) $request->user()->id;
+        $row = HouseholdMember::query()->where('household_id', $id)->findOrFail($member);
+        $self = $row->person_id === $this->memberships->personIdForUser($userId);
+
+        if (! $self) {
+            $this->authorizeFor('members.manage', ResourceContext::household($id));
+        }
+        $service->remove($id, $member, $userId, (string) $this->memberships->roleKeyFor($userId, $id), $self);
+
+        return $self ? redirect()->route('dashboard')->with('status', 'Anda telah keluar dari rumah tangga.') : back()->with('status', 'Anggota dikeluarkan.');
+    }
+
+    public function invite(Request $request, InvitationService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('members.invite', ResourceContext::household($id));
+        $data = $request->validate([
+            'email' => ['required', 'email:rfc', 'max:190'],
+            'role_key' => ['required', Rule::in(MemberService::ASSIGNABLE_ROLES)],
+            'relationship' => ['nullable', 'string', 'max:120'],
+            'relationship_person_id' => ['nullable', 'uuid'],
+        ]);
+
+        $relationship = [];
+        if (! empty($data['relationship']) && ! empty($data['relationship_person_id'])) {
+            [$typeId, $as] = array_pad(explode('|', $data['relationship']), 2, null);
+            $relationship = ['relationship_type_id' => $typeId, 'relationship_person_id' => $data['relationship_person_id'], 'relationship_as' => $as];
+        }
+
+        $userId = (string) $request->user()->id;
+        $service->invite($id, $userId, (string) $this->memberships->roleKeyFor($userId, $id), $data['email'], $data['role_key'], $relationship);
+
+        return back()->with('status', 'Undangan dikirim.');
+    }
+
+    public function approveInvitation(Request $request, string $invitation, InvitationService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('members.manage', ResourceContext::household($id));
+        $service->approve($id, $invitation, (string) $request->user()->id);
+
+        return back()->with('status', 'Keanggotaan disetujui.');
+    }
+
+    public function rejectInvitation(Request $request, string $invitation, InvitationService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('members.manage', ResourceContext::household($id));
+        $service->reject($id, $invitation, (string) $request->user()->id);
+
+        return back()->with('status', 'Permintaan ditolak.');
+    }
+
+    public function revokeInvitation(Request $request, string $invitation, InvitationService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('members.invite', ResourceContext::household($id));
+        $service->revoke($id, $invitation, (string) $request->user()->id);
+
+        return back()->with('status', 'Undangan dicabut.');
+    }
+
+    public function createChild(Request $request, ManagedAccountService $service): RedirectResponse
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('family.manage', ResourceContext::household($id));
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email:rfc', 'max:190', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:10'],
+            'birth_date' => ['required', 'date', 'before:today'],
+        ]);
+        $service->createChildAccount($id, (string) $request->user()->id, $data['name'], $data['email'], $data['password'], $data['birth_date']);
+
+        return back()->with('status', 'Akun anak dibuat dan dikelola oleh Anda sebagai wali.');
+    }
+
+    /** @return array<string, string> "typeId|from|to" => label */
+    private function relationshipOptions(): array
+    {
+        $options = [];
+        foreach (RelationshipType::query()->whereNull('household_id')->orderBy('sort_order')->get() as $t) {
+            if ($t->is_symmetric) {
+                $options[$t->id.'|from'] = "Undangan adalah {$t->label} saya";
+            } else {
+                $options[$t->id.'|from'] = "Undangan adalah {$t->label} dari saya";
+                $options[$t->id.'|to'] = "Undangan adalah {$t->inverse_label} dari saya";
+            }
+        }
+
+        return $options;
+    }
+}

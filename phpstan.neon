@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+    level: 5
+    excludePaths:
+        - app/Modules/*/Database/migrations/*
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # Kolom Eloquent dibaca dari skema database, bukan docblock; properti model tidak dipantau di level ini.
+        -
+            identifier: property.notFound
+            message: '#Models.+::\$#'

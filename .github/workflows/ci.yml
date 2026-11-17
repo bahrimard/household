@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: household
+          POSTGRES_PASSWORD: household
+          POSTGRES_DB: household_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U household" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DB_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, bcmath, gd, intl, zip, exif, sodium
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/pint --test
+      - run: vendor/bin/phpstan analyse --no-progress
+      - name: Tes (DB host diganti ke 127.0.0.1 untuk runner)
+        run: |
+          sed -i 's|name="DB_HOST" value="postgres"|name="DB_HOST" value="127.0.0.1"|' phpunit.xml
+          vendor/bin/phpunit --display-warnings --fail-on-warning
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npm run build

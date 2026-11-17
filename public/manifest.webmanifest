@@ -1,0 +1,13 @@
+{
+    "name": "Family Household",
+    "short_name": "Household",
+    "description": "Kelola keuangan, aset, dan kehidupan keluarga dalam satu tempat.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#0f766e",
+    "lang": "id",
+    "icons": [
+        { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    ]
+}
