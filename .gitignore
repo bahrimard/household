@@ -30,3 +30,7 @@ phpunit.*.xml
 
 # Salinan PRD dan catatan kerja lokal (bukan bagian repo)
 docs/prd/
+
+# Deploy: rahasia produksi dan cadangan
+deploy/.env
+deploy/backups/

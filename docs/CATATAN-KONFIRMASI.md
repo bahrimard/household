@@ -56,7 +56,7 @@ Repo kerja: `portfolio\household` kini linked worktree dari repo di `_repos`. `.
 - **Lokasi latar belakang** tidak mungkin dari PWA (tracking berjalan saat tab terbuka). Aplikasi native baru dipertimbangkan bila itu kebutuhan inti.
 - JavaScript antrean offline (draf transaksi, unggahan media) hanya diuji dari sisi server, belum di browser/ponsel.
 - Belum ada: drag-and-drop pemindahan akun COA, ICS import/export, thumbnail video, reaksi/pencarian pesan chat, pembalikan pelepasan aset lewat UI, unit-produksi dan penyesuaian manual penyusutan, UI laporan kustom.
-- Belum dikerjakan karena di luar kode: uji beban (target p95 < 500 ms PRD §17.1), backup/pemulihan otomatis, monitoring, TLS dan hardening produksi (CSP belum dipasang karena ada skrip inline kecil), tinjauan hukum UU PDP dan wasiat.
+- Belum dikerjakan: uji beban (target p95 < 500 ms PRD §17.1), monitoring eksternal, CSP (ada skrip inline kecil), tinjauan hukum UU PDP dan wasiat. Folder `deploy/` (Caddy HTTPS, Compose produksi, backup/restore terenkripsi) sudah ada dan dicoba di mesin lokal, **belum di server nyata dengan domain publik**.
 - Pencarian teks memakai `ILIKE` tanpa indeks khusus; perlu indeks trigram bila data besar.
 
 ## 6. Hal yang saya lakukan di luar yang diminta secara eksplisit

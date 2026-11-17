@@ -1,0 +1,38 @@
+# Caddy mengurus sertifikat HTTPS (Let's Encrypt) otomatis untuk APP_DOMAIN.
+# Untuk uji lokal biarkan APP_DOMAIN=localhost (sertifikat internal Caddy).
+{$APP_DOMAIN:localhost} {
+	root * /var/www/html/public
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+		-Server
+		-X-Powered-By
+	}
+
+	# Berkas tersembunyi (kecuali .well-known) dan berkas PHP selain index.php tidak boleh diakses langsung.
+	@hidden {
+		path_regexp ^/\.
+		not path /.well-known/*
+	}
+	respond @hidden 404
+
+	request_body {
+		max_size 72MB
+	}
+
+	php_fastcgi app:9000 {
+		# Hanya index.php yang boleh dieksekusi.
+		try_files {path} {path}/index.php /index.php
+	}
+	file_server
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -30,4 +30,6 @@ docker compose run --rm app vendor/bin/phpstan analyse
 
 `app/Modules/<Modul>` berisi `Contracts`, `Events`, `Data` (publik) serta `Domain`, `Application`, `Infrastructure`, `Http`, `Database/migrations`, `Resources/views`, `routes`. Aturan batas modul dijaga `tests/Architecture`.
 
+Deploy produksi: [deploy/README.md](deploy/README.md).
+
 Panduan kontributor dan konvensi: [CLAUDE.md](CLAUDE.md).
