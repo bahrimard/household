@@ -7,6 +7,7 @@ namespace App\Modules\Family;
 use App\Modules\Access\Contracts\Authorizer;
 use App\Modules\Access\Data\ResourceContext;
 use App\Modules\Family\Application\PersonLifecycleListeners;
+use App\Modules\Family\Console\BackfillHouseholdRegions;
 use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Contracts\GuardianLookup;
 use App\Modules\Family\Contracts\HouseholdDirectory;
@@ -56,6 +57,10 @@ final class FamilyServiceProvider extends ModuleProvider
     {
         Event::listen(UserRegistered::class, [PersonLifecycleListeners::class, 'onUserRegistered']);
         Event::listen(UserAnonymized::class, [PersonLifecycleListeners::class, 'onUserAnonymized']);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([BackfillHouseholdRegions::class]);
+        }
 
         $nav = $this->app->make(NavRegistry::class);
         $nav->add('dashboard', 'Dashboard', 'dashboard', 10);

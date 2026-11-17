@@ -22,9 +22,9 @@
             <x-ui.input name="display_name" label="Nama tampilan" :value="$profile?->display_name" />
             <x-ui.input name="birth_date" type="date" label="Tanggal lahir (opsional)" :value="$profile?->birth_date?->format('Y-m-d')" />
             <x-ui.select name="gender" label="Jenis kelamin (opsional)" :value="$profile?->gender" placeholder="—"
-                         :options="['male' => 'Laki-laki', 'female' => 'Perempuan', 'other' => 'Lainnya', 'undisclosed' => 'Tidak disebutkan']" />
+                         :options="$genders" />
             <x-ui.select name="locale" label="Bahasa" :value="$user->locale" :options="$languages" />
-            <x-ui.input name="timezone" label="Zona waktu" :value="$user->timezone" help="Contoh: Asia/Jakarta" required />
+            @include('reference::partials.timezone-select', ['name' => 'timezone', 'label' => 'Zona waktu', 'value' => $user->timezone, 'required' => true])
             <fieldset class="md:col-span-2 space-y-2 text-sm">
                 <legend class="font-medium text-slate-700">Privasi: boleh dilihat anggota rumah tangga</legend>
                 <label class="flex items-center gap-2"><input type="checkbox" name="share_birth_date" value="1" @checked($profile?->privacy['birth_date'] ?? false)> Tanggal lahir</label>

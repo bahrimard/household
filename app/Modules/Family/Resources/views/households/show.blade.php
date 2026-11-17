@@ -81,16 +81,30 @@
 
     @if ($canManage)
         <x-ui.card title="Pengaturan">
-            <form method="POST" action="{{ route('household.update') }}" class="grid gap-4 md:grid-cols-2">
+            <form method="POST" action="{{ route('household.update') }}" class="grid gap-4 md:grid-cols-2"
+                  x-data="{ country: @js(old('country_code', $household->country_code)) }">
                 @csrf @method('PUT')
                 <x-ui.input name="name" label="Nama" :value="$household->name" required />
-                <x-ui.input name="timezone" label="Zona waktu" :value="$household->timezone" required />
+                @include('reference::partials.timezone-select', ['name' => 'timezone', 'label' => 'Zona waktu', 'value' => $household->timezone, 'required' => true])
                 <x-ui.textarea name="description" label="Deskripsi" :value="$household->description" />
-                <x-ui.textarea name="address" label="Alamat" :value="$household->address" />
-                <x-ui.input name="regional" label="Kota/Kabupaten" :value="$household->regional" />
-                <x-ui.input name="state" label="Provinsi" :value="$household->state" />
-                <x-ui.input name="postal_code" label="Kode pos" :value="$household->postal_code" />
-                <x-ui.input name="country_code" label="Negara" :value="$household->country_code" required />
+                <x-ui.select name="country_code" label="Negara" :value="$household->country_code" required :options="$countries" x-model="country" />
+                <x-ui.textarea name="address" label="Alamat" :value="$household->address" help="Jalan, nomor, RT/RW." />
+                <x-ui.input name="postal_code" label="Kode pos" :value="$household->postal_code" inputmode="numeric" autocomplete="postal-code" />
+
+                @if ($regionLabel)
+                    <p class="text-sm text-slate-600 md:col-span-2">Wilayah tersimpan: <strong>{{ $regionLabel }}</strong></p>
+                @elseif ($household->country_code === 'ID' && ($household->state || $household->regional))
+                    <p class="text-sm text-slate-600 md:col-span-2">Tercatat sebelumnya sebagai teks: <strong>{{ collect([$household->regional, $household->state])->filter()->implode(', ') }}</strong>. Pilih wilayah di bawah agar alamat terstruktur.</p>
+                @endif
+
+                <div class="contents" x-show="country === 'ID'" x-cloak>
+                    @include('reference::partials.region-picker', ['value' => ['province' => $household->province_code, 'regency' => $household->regency_code, 'district' => $household->district_code, 'village' => $household->village_code]])
+                </div>
+                <div class="contents" x-show="country !== 'ID'" x-cloak>
+                    <x-ui.input name="state" label="Provinsi / negara bagian" :value="$household->state" />
+                    <x-ui.input name="regional" label="Kota / kabupaten" :value="$household->regional" />
+                </div>
+
                 <p class="text-sm text-slate-500 md:col-span-2">Mata uang dasar: <strong>{{ $household->base_currency }}</strong> (tidak dapat diubah).</p>
                 <div class="md:col-span-2"><x-ui.button>Simpan</x-ui.button></div>
             </form>

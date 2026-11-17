@@ -41,6 +41,10 @@ $COMPOSE up -d postgres redis
 echo "==> migrasi database"
 $COMPOSE --profile tools run --rm migrate
 
+echo "==> data acuan wilayah (dilewati bila snapshot tidak berubah) dan pengisian alamat lama"
+$COMPOSE --profile tools run --rm migrate php artisan reference:import-regions --if-changed
+$COMPOSE --profile tools run --rm migrate php artisan family:backfill-household-regions
+
 echo "==> naikkan seluruh layanan"
 $COMPOSE up -d --remove-orphans
 

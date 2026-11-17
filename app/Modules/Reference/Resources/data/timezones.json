@@ -1,0 +1,2516 @@
+[
+{
+"identifier": "UTC",
+"country_alpha2": null,
+"comment": "Waktu universal terkoordinasi",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Andorra",
+"country_alpha2": "AD",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Dubai",
+"country_alpha2": "AE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kabul",
+"country_alpha2": "AF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Antigua",
+"country_alpha2": "AG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Anguilla",
+"country_alpha2": "AI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Tirane",
+"country_alpha2": "AL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Yerevan",
+"country_alpha2": "AM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Luanda",
+"country_alpha2": "AO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/McMurdo",
+"country_alpha2": "AQ",
+"comment": "New Zealand time - McMurdo, South Pole",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Casey",
+"country_alpha2": "AQ",
+"comment": "Casey",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Davis",
+"country_alpha2": "AQ",
+"comment": "Davis",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/DumontDUrville",
+"country_alpha2": "AQ",
+"comment": "Dumont-d'Urville",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Mawson",
+"country_alpha2": "AQ",
+"comment": "Mawson",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Palmer",
+"country_alpha2": "AQ",
+"comment": "Palmer",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Rothera",
+"country_alpha2": "AQ",
+"comment": "Rothera",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Syowa",
+"country_alpha2": "AQ",
+"comment": "Syowa",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Troll",
+"country_alpha2": "AQ",
+"comment": "Troll",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Vostok",
+"country_alpha2": "AQ",
+"comment": "Vostok",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Buenos_Aires",
+"country_alpha2": "AR",
+"comment": "Buenos Aires (BA, CF)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Cordoba",
+"country_alpha2": "AR",
+"comment": "Argentina (most areas: CB, CC, CN, ER, FM, MN, SE, SF)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Salta",
+"country_alpha2": "AR",
+"comment": "Salta (SA, LP, NQ, RN)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Jujuy",
+"country_alpha2": "AR",
+"comment": "Jujuy (JY)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Tucuman",
+"country_alpha2": "AR",
+"comment": "Tucuman (TM)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Catamarca",
+"country_alpha2": "AR",
+"comment": "Catamarca (CT), Chubut (CH)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/La_Rioja",
+"country_alpha2": "AR",
+"comment": "La Rioja (LR)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/San_Juan",
+"country_alpha2": "AR",
+"comment": "San Juan (SJ)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Mendoza",
+"country_alpha2": "AR",
+"comment": "Mendoza (MZ)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/San_Luis",
+"country_alpha2": "AR",
+"comment": "San Luis (SL)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Rio_Gallegos",
+"country_alpha2": "AR",
+"comment": "Santa Cruz (SC)",
+"abbreviation": null
+},
+{
+"identifier": "America/Argentina/Ushuaia",
+"country_alpha2": "AR",
+"comment": "Tierra del Fuego (TF)",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Pago_Pago",
+"country_alpha2": "AS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Vienna",
+"country_alpha2": "AT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Australia/Lord_Howe",
+"country_alpha2": "AU",
+"comment": "Lord Howe Island",
+"abbreviation": null
+},
+{
+"identifier": "Antarctica/Macquarie",
+"country_alpha2": "AU",
+"comment": "Macquarie Island",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Hobart",
+"country_alpha2": "AU",
+"comment": "Tasmania",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Melbourne",
+"country_alpha2": "AU",
+"comment": "Victoria",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Sydney",
+"country_alpha2": "AU",
+"comment": "New South Wales (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Broken_Hill",
+"country_alpha2": "AU",
+"comment": "New South Wales (Yancowinna)",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Brisbane",
+"country_alpha2": "AU",
+"comment": "Queensland (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Lindeman",
+"country_alpha2": "AU",
+"comment": "Queensland (Whitsunday Islands)",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Adelaide",
+"country_alpha2": "AU",
+"comment": "South Australia",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Darwin",
+"country_alpha2": "AU",
+"comment": "Northern Territory",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Perth",
+"country_alpha2": "AU",
+"comment": "Western Australia (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "Australia/Eucla",
+"country_alpha2": "AU",
+"comment": "Western Australia (Eucla)",
+"abbreviation": null
+},
+{
+"identifier": "America/Aruba",
+"country_alpha2": "AW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Mariehamn",
+"country_alpha2": "AX",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Baku",
+"country_alpha2": "AZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Sarajevo",
+"country_alpha2": "BA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Barbados",
+"country_alpha2": "BB",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Dhaka",
+"country_alpha2": "BD",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Brussels",
+"country_alpha2": "BE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Ouagadougou",
+"country_alpha2": "BF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Sofia",
+"country_alpha2": "BG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Bahrain",
+"country_alpha2": "BH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Bujumbura",
+"country_alpha2": "BI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Porto-Novo",
+"country_alpha2": "BJ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/St_Barthelemy",
+"country_alpha2": "BL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Bermuda",
+"country_alpha2": "BM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Brunei",
+"country_alpha2": "BN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/La_Paz",
+"country_alpha2": "BO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Kralendijk",
+"country_alpha2": "BQ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Noronha",
+"country_alpha2": "BR",
+"comment": "Atlantic islands",
+"abbreviation": null
+},
+{
+"identifier": "America/Belem",
+"country_alpha2": "BR",
+"comment": "Para (east), Amapa",
+"abbreviation": null
+},
+{
+"identifier": "America/Fortaleza",
+"country_alpha2": "BR",
+"comment": "Brazil (northeast: MA, PI, CE, RN, PB)",
+"abbreviation": null
+},
+{
+"identifier": "America/Recife",
+"country_alpha2": "BR",
+"comment": "Pernambuco",
+"abbreviation": null
+},
+{
+"identifier": "America/Araguaina",
+"country_alpha2": "BR",
+"comment": "Tocantins",
+"abbreviation": null
+},
+{
+"identifier": "America/Maceio",
+"country_alpha2": "BR",
+"comment": "Alagoas, Sergipe",
+"abbreviation": null
+},
+{
+"identifier": "America/Bahia",
+"country_alpha2": "BR",
+"comment": "Bahia",
+"abbreviation": null
+},
+{
+"identifier": "America/Sao_Paulo",
+"country_alpha2": "BR",
+"comment": "Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)",
+"abbreviation": null
+},
+{
+"identifier": "America/Campo_Grande",
+"country_alpha2": "BR",
+"comment": "Mato Grosso do Sul",
+"abbreviation": null
+},
+{
+"identifier": "America/Cuiaba",
+"country_alpha2": "BR",
+"comment": "Mato Grosso",
+"abbreviation": null
+},
+{
+"identifier": "America/Santarem",
+"country_alpha2": "BR",
+"comment": "Para (west)",
+"abbreviation": null
+},
+{
+"identifier": "America/Porto_Velho",
+"country_alpha2": "BR",
+"comment": "Rondonia",
+"abbreviation": null
+},
+{
+"identifier": "America/Boa_Vista",
+"country_alpha2": "BR",
+"comment": "Roraima",
+"abbreviation": null
+},
+{
+"identifier": "America/Manaus",
+"country_alpha2": "BR",
+"comment": "Amazonas (east)",
+"abbreviation": null
+},
+{
+"identifier": "America/Eirunepe",
+"country_alpha2": "BR",
+"comment": "Amazonas (west)",
+"abbreviation": null
+},
+{
+"identifier": "America/Rio_Branco",
+"country_alpha2": "BR",
+"comment": "Acre",
+"abbreviation": null
+},
+{
+"identifier": "America/Nassau",
+"country_alpha2": "BS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Thimphu",
+"country_alpha2": "BT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Gaborone",
+"country_alpha2": "BW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Minsk",
+"country_alpha2": "BY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Belize",
+"country_alpha2": "BZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/St_Johns",
+"country_alpha2": "CA",
+"comment": "Newfoundland, Labrador (SE)",
+"abbreviation": null
+},
+{
+"identifier": "America/Halifax",
+"country_alpha2": "CA",
+"comment": "Atlantic - NS (most areas), PE",
+"abbreviation": null
+},
+{
+"identifier": "America/Glace_Bay",
+"country_alpha2": "CA",
+"comment": "Atlantic - NS (Cape Breton)",
+"abbreviation": null
+},
+{
+"identifier": "America/Moncton",
+"country_alpha2": "CA",
+"comment": "Atlantic - New Brunswick",
+"abbreviation": null
+},
+{
+"identifier": "America/Goose_Bay",
+"country_alpha2": "CA",
+"comment": "Atlantic - Labrador (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Blanc-Sablon",
+"country_alpha2": "CA",
+"comment": "AST - QC (Lower North Shore)",
+"abbreviation": null
+},
+{
+"identifier": "America/Toronto",
+"country_alpha2": "CA",
+"comment": "Eastern - ON & QC (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Iqaluit",
+"country_alpha2": "CA",
+"comment": "Eastern - NU (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Atikokan",
+"country_alpha2": "CA",
+"comment": "EST - ON (Atikokan), NU (Coral H)",
+"abbreviation": null
+},
+{
+"identifier": "America/Winnipeg",
+"country_alpha2": "CA",
+"comment": "EST - Manitoba, ON (northwest)",
+"abbreviation": null
+},
+{
+"identifier": "America/Resolute",
+"country_alpha2": "CA",
+"comment": "Central - NU (Resolute)",
+"abbreviation": null
+},
+{
+"identifier": "America/Rankin_Inlet",
+"country_alpha2": "CA",
+"comment": "Central - NU (central)",
+"abbreviation": null
+},
+{
+"identifier": "America/Regina",
+"country_alpha2": "CA",
+"comment": "CST - SK (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Swift_Current",
+"country_alpha2": "CA",
+"comment": "CST - SK (midwest)",
+"abbreviation": null
+},
+{
+"identifier": "America/Edmonton",
+"country_alpha2": "CA",
+"comment": "CST - AB, BC(E), NT(E), SK(W)",
+"abbreviation": null
+},
+{
+"identifier": "America/Cambridge_Bay",
+"country_alpha2": "CA",
+"comment": "Mountain - NU (west)",
+"abbreviation": null
+},
+{
+"identifier": "America/Inuvik",
+"country_alpha2": "CA",
+"comment": "CST - NT (west)",
+"abbreviation": null
+},
+{
+"identifier": "America/Vancouver",
+"country_alpha2": "CA",
+"comment": "MST - BC (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Creston",
+"country_alpha2": "CA",
+"comment": "MST - BC (Creston)",
+"abbreviation": null
+},
+{
+"identifier": "America/Dawson_Creek",
+"country_alpha2": "CA",
+"comment": "MST - BC (Dawson Cr, Ft St John)",
+"abbreviation": null
+},
+{
+"identifier": "America/Fort_Nelson",
+"country_alpha2": "CA",
+"comment": "MST - BC (Ft Nelson)",
+"abbreviation": null
+},
+{
+"identifier": "America/Whitehorse",
+"country_alpha2": "CA",
+"comment": "MST - Yukon (east)",
+"abbreviation": null
+},
+{
+"identifier": "America/Dawson",
+"country_alpha2": "CA",
+"comment": "MST - Yukon (west)",
+"abbreviation": null
+},
+{
+"identifier": "Indian/Cocos",
+"country_alpha2": "CC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Kinshasa",
+"country_alpha2": "CD",
+"comment": "Dem. Rep. of Congo (west)",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Lubumbashi",
+"country_alpha2": "CD",
+"comment": "Dem. Rep. of Congo (east)",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Bangui",
+"country_alpha2": "CF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Brazzaville",
+"country_alpha2": "CG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Zurich",
+"country_alpha2": "CH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Abidjan",
+"country_alpha2": "CI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Rarotonga",
+"country_alpha2": "CK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Santiago",
+"country_alpha2": "CL",
+"comment": "most of Chile",
+"abbreviation": null
+},
+{
+"identifier": "America/Coyhaique",
+"country_alpha2": "CL",
+"comment": "Aysen Region",
+"abbreviation": null
+},
+{
+"identifier": "America/Punta_Arenas",
+"country_alpha2": "CL",
+"comment": "Magallanes Region",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Easter",
+"country_alpha2": "CL",
+"comment": "Easter Island",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Douala",
+"country_alpha2": "CM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Shanghai",
+"country_alpha2": "CN",
+"comment": "Beijing Time",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Urumqi",
+"country_alpha2": "CN",
+"comment": "Xinjiang Time",
+"abbreviation": null
+},
+{
+"identifier": "America/Bogota",
+"country_alpha2": "CO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Costa_Rica",
+"country_alpha2": "CR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Havana",
+"country_alpha2": "CU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Cape_Verde",
+"country_alpha2": "CV",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Curacao",
+"country_alpha2": "CW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Christmas",
+"country_alpha2": "CX",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Nicosia",
+"country_alpha2": "CY",
+"comment": "most of Cyprus",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Famagusta",
+"country_alpha2": "CY",
+"comment": "Northern Cyprus",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Prague",
+"country_alpha2": "CZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Berlin",
+"country_alpha2": "DE",
+"comment": "most of Germany",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Busingen",
+"country_alpha2": "DE",
+"comment": "Busingen",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Djibouti",
+"country_alpha2": "DJ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Copenhagen",
+"country_alpha2": "DK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Dominica",
+"country_alpha2": "DM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Santo_Domingo",
+"country_alpha2": "DO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Algiers",
+"country_alpha2": "DZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Guayaquil",
+"country_alpha2": "EC",
+"comment": "Ecuador (mainland)",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Galapagos",
+"country_alpha2": "EC",
+"comment": "Galapagos Islands",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Tallinn",
+"country_alpha2": "EE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Cairo",
+"country_alpha2": "EG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/El_Aaiun",
+"country_alpha2": "EH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Asmara",
+"country_alpha2": "ER",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Madrid",
+"country_alpha2": "ES",
+"comment": "Spain (mainland)",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Ceuta",
+"country_alpha2": "ES",
+"comment": "Ceuta, Melilla",
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Canary",
+"country_alpha2": "ES",
+"comment": "Canary Islands",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Addis_Ababa",
+"country_alpha2": "ET",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Helsinki",
+"country_alpha2": "FI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Fiji",
+"country_alpha2": "FJ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Stanley",
+"country_alpha2": "FK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Chuuk",
+"country_alpha2": "FM",
+"comment": "Chuuk/Truk, Yap",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Pohnpei",
+"country_alpha2": "FM",
+"comment": "Pohnpei/Ponape",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Kosrae",
+"country_alpha2": "FM",
+"comment": "Kosrae",
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Faroe",
+"country_alpha2": "FO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Paris",
+"country_alpha2": "FR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Libreville",
+"country_alpha2": "GA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/London",
+"country_alpha2": "GB",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Grenada",
+"country_alpha2": "GD",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Tbilisi",
+"country_alpha2": "GE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Cayenne",
+"country_alpha2": "GF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Guernsey",
+"country_alpha2": "GG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Accra",
+"country_alpha2": "GH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Gibraltar",
+"country_alpha2": "GI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Nuuk",
+"country_alpha2": "GL",
+"comment": "most of Greenland",
+"abbreviation": null
+},
+{
+"identifier": "America/Danmarkshavn",
+"country_alpha2": "GL",
+"comment": "National Park (east coast)",
+"abbreviation": null
+},
+{
+"identifier": "America/Scoresbysund",
+"country_alpha2": "GL",
+"comment": "Scoresbysund/Ittoqqortoormiit",
+"abbreviation": null
+},
+{
+"identifier": "America/Thule",
+"country_alpha2": "GL",
+"comment": "Thule/Pituffik",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Banjul",
+"country_alpha2": "GM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Conakry",
+"country_alpha2": "GN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Guadeloupe",
+"country_alpha2": "GP",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Malabo",
+"country_alpha2": "GQ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Athens",
+"country_alpha2": "GR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/South_Georgia",
+"country_alpha2": "GS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Guatemala",
+"country_alpha2": "GT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Guam",
+"country_alpha2": "GU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Bissau",
+"country_alpha2": "GW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Guyana",
+"country_alpha2": "GY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Hong_Kong",
+"country_alpha2": "HK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Tegucigalpa",
+"country_alpha2": "HN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Zagreb",
+"country_alpha2": "HR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Port-au-Prince",
+"country_alpha2": "HT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Budapest",
+"country_alpha2": "HU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Jakarta",
+"country_alpha2": "ID",
+"comment": "Java, Sumatra",
+"abbreviation": "WIB"
+},
+{
+"identifier": "Asia/Pontianak",
+"country_alpha2": "ID",
+"comment": "Borneo (west, central)",
+"abbreviation": "WIB"
+},
+{
+"identifier": "Asia/Makassar",
+"country_alpha2": "ID",
+"comment": "Borneo (east, south), Sulawesi/Celebes, Bali, Nusa Tengarra, Timor (west)",
+"abbreviation": "WITA"
+},
+{
+"identifier": "Asia/Jayapura",
+"country_alpha2": "ID",
+"comment": "New Guinea (West Papua / Irian Jaya), Malukus/Moluccas",
+"abbreviation": "WIT"
+},
+{
+"identifier": "Europe/Dublin",
+"country_alpha2": "IE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Jerusalem",
+"country_alpha2": "IL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Isle_of_Man",
+"country_alpha2": "IM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kolkata",
+"country_alpha2": "IN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Chagos",
+"country_alpha2": "IO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Baghdad",
+"country_alpha2": "IQ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Tehran",
+"country_alpha2": "IR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Reykjavik",
+"country_alpha2": "IS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Rome",
+"country_alpha2": "IT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Jersey",
+"country_alpha2": "JE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Jamaica",
+"country_alpha2": "JM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Amman",
+"country_alpha2": "JO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Tokyo",
+"country_alpha2": "JP",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Nairobi",
+"country_alpha2": "KE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Bishkek",
+"country_alpha2": "KG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Phnom_Penh",
+"country_alpha2": "KH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Tarawa",
+"country_alpha2": "KI",
+"comment": "Gilbert Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Kanton",
+"country_alpha2": "KI",
+"comment": "Phoenix Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Kiritimati",
+"country_alpha2": "KI",
+"comment": "Line Islands",
+"abbreviation": null
+},
+{
+"identifier": "Indian/Comoro",
+"country_alpha2": "KM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/St_Kitts",
+"country_alpha2": "KN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Pyongyang",
+"country_alpha2": "KP",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Seoul",
+"country_alpha2": "KR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kuwait",
+"country_alpha2": "KW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Cayman",
+"country_alpha2": "KY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Almaty",
+"country_alpha2": "KZ",
+"comment": "most of Kazakhstan",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Qyzylorda",
+"country_alpha2": "KZ",
+"comment": "Qyzylorda/Kyzylorda/Kzyl-Orda",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Qostanay",
+"country_alpha2": "KZ",
+"comment": "Qostanay/Kostanay/Kustanay",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Aqtobe",
+"country_alpha2": "KZ",
+"comment": "Aqtobe/Aktobe",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Aqtau",
+"country_alpha2": "KZ",
+"comment": "Mangghystau/Mankistau",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Atyrau",
+"country_alpha2": "KZ",
+"comment": "Atyrau/Atirau/Gur'yev",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Oral",
+"country_alpha2": "KZ",
+"comment": "West Kazakhstan",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Vientiane",
+"country_alpha2": "LA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Beirut",
+"country_alpha2": "LB",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/St_Lucia",
+"country_alpha2": "LC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Vaduz",
+"country_alpha2": "LI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Colombo",
+"country_alpha2": "LK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Monrovia",
+"country_alpha2": "LR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Maseru",
+"country_alpha2": "LS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Vilnius",
+"country_alpha2": "LT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Luxembourg",
+"country_alpha2": "LU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Riga",
+"country_alpha2": "LV",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Tripoli",
+"country_alpha2": "LY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Casablanca",
+"country_alpha2": "MA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Monaco",
+"country_alpha2": "MC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Chisinau",
+"country_alpha2": "MD",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Podgorica",
+"country_alpha2": "ME",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Marigot",
+"country_alpha2": "MF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Antananarivo",
+"country_alpha2": "MG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Majuro",
+"country_alpha2": "MH",
+"comment": "most of Marshall Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Kwajalein",
+"country_alpha2": "MH",
+"comment": "Kwajalein",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Skopje",
+"country_alpha2": "MK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Bamako",
+"country_alpha2": "ML",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Yangon",
+"country_alpha2": "MM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Ulaanbaatar",
+"country_alpha2": "MN",
+"comment": "most of Mongolia",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Hovd",
+"country_alpha2": "MN",
+"comment": "Bayan-Olgii, Hovd, Uvs",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Macau",
+"country_alpha2": "MO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Saipan",
+"country_alpha2": "MP",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Martinique",
+"country_alpha2": "MQ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Nouakchott",
+"country_alpha2": "MR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Montserrat",
+"country_alpha2": "MS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Malta",
+"country_alpha2": "MT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Mauritius",
+"country_alpha2": "MU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Maldives",
+"country_alpha2": "MV",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Blantyre",
+"country_alpha2": "MW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Mexico_City",
+"country_alpha2": "MX",
+"comment": "Central Mexico",
+"abbreviation": null
+},
+{
+"identifier": "America/Cancun",
+"country_alpha2": "MX",
+"comment": "Quintana Roo",
+"abbreviation": null
+},
+{
+"identifier": "America/Merida",
+"country_alpha2": "MX",
+"comment": "Campeche, Yucatan",
+"abbreviation": null
+},
+{
+"identifier": "America/Monterrey",
+"country_alpha2": "MX",
+"comment": "Durango; Coahuila, Nuevo Leon, Tamaulipas (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Matamoros",
+"country_alpha2": "MX",
+"comment": "Coahuila, Nuevo Leon, Tamaulipas (US border)",
+"abbreviation": null
+},
+{
+"identifier": "America/Chihuahua",
+"country_alpha2": "MX",
+"comment": "Chihuahua (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Ciudad_Juarez",
+"country_alpha2": "MX",
+"comment": "Chihuahua (US border - west)",
+"abbreviation": null
+},
+{
+"identifier": "America/Ojinaga",
+"country_alpha2": "MX",
+"comment": "Chihuahua (US border - east)",
+"abbreviation": null
+},
+{
+"identifier": "America/Mazatlan",
+"country_alpha2": "MX",
+"comment": "Baja California Sur, Nayarit (most areas), Sinaloa",
+"abbreviation": null
+},
+{
+"identifier": "America/Bahia_Banderas",
+"country_alpha2": "MX",
+"comment": "Bahia de Banderas",
+"abbreviation": null
+},
+{
+"identifier": "America/Hermosillo",
+"country_alpha2": "MX",
+"comment": "Sonora",
+"abbreviation": null
+},
+{
+"identifier": "America/Tijuana",
+"country_alpha2": "MX",
+"comment": "Baja California",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kuala_Lumpur",
+"country_alpha2": "MY",
+"comment": "Malaysia (peninsula)",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kuching",
+"country_alpha2": "MY",
+"comment": "Sabah, Sarawak",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Maputo",
+"country_alpha2": "MZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Windhoek",
+"country_alpha2": "NA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Noumea",
+"country_alpha2": "NC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Niamey",
+"country_alpha2": "NE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Norfolk",
+"country_alpha2": "NF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Lagos",
+"country_alpha2": "NG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Managua",
+"country_alpha2": "NI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Amsterdam",
+"country_alpha2": "NL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Oslo",
+"country_alpha2": "NO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kathmandu",
+"country_alpha2": "NP",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Nauru",
+"country_alpha2": "NR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Niue",
+"country_alpha2": "NU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Auckland",
+"country_alpha2": "NZ",
+"comment": "most of New Zealand",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Chatham",
+"country_alpha2": "NZ",
+"comment": "Chatham Islands",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Muscat",
+"country_alpha2": "OM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Panama",
+"country_alpha2": "PA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Lima",
+"country_alpha2": "PE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Tahiti",
+"country_alpha2": "PF",
+"comment": "Society Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Marquesas",
+"country_alpha2": "PF",
+"comment": "Marquesas Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Gambier",
+"country_alpha2": "PF",
+"comment": "Gambier Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Port_Moresby",
+"country_alpha2": "PG",
+"comment": "most of Papua New Guinea",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Bougainville",
+"country_alpha2": "PG",
+"comment": "Bougainville",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Manila",
+"country_alpha2": "PH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Karachi",
+"country_alpha2": "PK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Warsaw",
+"country_alpha2": "PL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Miquelon",
+"country_alpha2": "PM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Pitcairn",
+"country_alpha2": "PN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Puerto_Rico",
+"country_alpha2": "PR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Gaza",
+"country_alpha2": "PS",
+"comment": "Gaza Strip",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Hebron",
+"country_alpha2": "PS",
+"comment": "West Bank",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Lisbon",
+"country_alpha2": "PT",
+"comment": "Portugal (mainland)",
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Madeira",
+"country_alpha2": "PT",
+"comment": "Madeira Islands",
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/Azores",
+"country_alpha2": "PT",
+"comment": "Azores",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Palau",
+"country_alpha2": "PW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Asuncion",
+"country_alpha2": "PY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Qatar",
+"country_alpha2": "QA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Reunion",
+"country_alpha2": "RE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Bucharest",
+"country_alpha2": "RO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Belgrade",
+"country_alpha2": "RS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Kaliningrad",
+"country_alpha2": "RU",
+"comment": "MSK-01 - Kaliningrad",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Moscow",
+"country_alpha2": "RU",
+"comment": "MSK+00 - Moscow area",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Simferopol",
+"country_alpha2": "UA",
+"comment": "Crimea",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Kirov",
+"country_alpha2": "RU",
+"comment": "MSK+00 - Kirov",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Volgograd",
+"country_alpha2": "RU",
+"comment": "MSK+00 - Volgograd",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Astrakhan",
+"country_alpha2": "RU",
+"comment": "MSK+01 - Astrakhan",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Saratov",
+"country_alpha2": "RU",
+"comment": "MSK+01 - Saratov",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Ulyanovsk",
+"country_alpha2": "RU",
+"comment": "MSK+01 - Ulyanovsk",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Samara",
+"country_alpha2": "RU",
+"comment": "MSK+01 - Samara, Udmurtia",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Yekaterinburg",
+"country_alpha2": "RU",
+"comment": "MSK+02 - Urals",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Omsk",
+"country_alpha2": "RU",
+"comment": "MSK+03 - Omsk",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Novosibirsk",
+"country_alpha2": "RU",
+"comment": "MSK+04 - Novosibirsk",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Barnaul",
+"country_alpha2": "RU",
+"comment": "MSK+04 - Altai",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Tomsk",
+"country_alpha2": "RU",
+"comment": "MSK+04 - Tomsk",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Novokuznetsk",
+"country_alpha2": "RU",
+"comment": "MSK+04 - Kemerovo",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Krasnoyarsk",
+"country_alpha2": "RU",
+"comment": "MSK+04 - Krasnoyarsk area",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Irkutsk",
+"country_alpha2": "RU",
+"comment": "MSK+05 - Irkutsk, Buryatia",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Chita",
+"country_alpha2": "RU",
+"comment": "MSK+06 - Zabaykalsky",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Yakutsk",
+"country_alpha2": "RU",
+"comment": "MSK+06 - Lena River",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Khandyga",
+"country_alpha2": "RU",
+"comment": "MSK+06 - Tomponsky, Ust-Maysky",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Vladivostok",
+"country_alpha2": "RU",
+"comment": "MSK+07 - Amur River",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Ust-Nera",
+"country_alpha2": "RU",
+"comment": "MSK+07 - Oymyakonsky",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Magadan",
+"country_alpha2": "RU",
+"comment": "MSK+08 - Magadan",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Sakhalin",
+"country_alpha2": "RU",
+"comment": "MSK+08 - Sakhalin Island",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Srednekolymsk",
+"country_alpha2": "RU",
+"comment": "MSK+08 - Sakha (E), N Kuril Is",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Kamchatka",
+"country_alpha2": "RU",
+"comment": "MSK+09 - Kamchatka",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Anadyr",
+"country_alpha2": "RU",
+"comment": "MSK+09 - Bering Sea",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Kigali",
+"country_alpha2": "RW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Riyadh",
+"country_alpha2": "SA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Guadalcanal",
+"country_alpha2": "SB",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Mahe",
+"country_alpha2": "SC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Khartoum",
+"country_alpha2": "SD",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Stockholm",
+"country_alpha2": "SE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Singapore",
+"country_alpha2": "SG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Atlantic/St_Helena",
+"country_alpha2": "SH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Ljubljana",
+"country_alpha2": "SI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Arctic/Longyearbyen",
+"country_alpha2": "SJ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Bratislava",
+"country_alpha2": "SK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Freetown",
+"country_alpha2": "SL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/San_Marino",
+"country_alpha2": "SM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Dakar",
+"country_alpha2": "SN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Mogadishu",
+"country_alpha2": "SO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Paramaribo",
+"country_alpha2": "SR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Juba",
+"country_alpha2": "SS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Sao_Tome",
+"country_alpha2": "ST",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/El_Salvador",
+"country_alpha2": "SV",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Lower_Princes",
+"country_alpha2": "SX",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Damascus",
+"country_alpha2": "SY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Mbabane",
+"country_alpha2": "SZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Grand_Turk",
+"country_alpha2": "TC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Ndjamena",
+"country_alpha2": "TD",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Kerguelen",
+"country_alpha2": "TF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Lome",
+"country_alpha2": "TG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Bangkok",
+"country_alpha2": "TH",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Dushanbe",
+"country_alpha2": "TJ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Fakaofo",
+"country_alpha2": "TK",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Dili",
+"country_alpha2": "TL",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Ashgabat",
+"country_alpha2": "TM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Tunis",
+"country_alpha2": "TN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Tongatapu",
+"country_alpha2": "TO",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Istanbul",
+"country_alpha2": "TR",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Port_of_Spain",
+"country_alpha2": "TT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Funafuti",
+"country_alpha2": "TV",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Taipei",
+"country_alpha2": "TW",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Dar_es_Salaam",
+"country_alpha2": "TZ",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Europe/Kyiv",
+"country_alpha2": "UA",
+"comment": "most of Ukraine",
+"abbreviation": null
+},
+{
+"identifier": "Africa/Kampala",
+"country_alpha2": "UG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Midway",
+"country_alpha2": "UM",
+"comment": "Midway Islands",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Wake",
+"country_alpha2": "UM",
+"comment": "Wake Island",
+"abbreviation": null
+},
+{
+"identifier": "America/New_York",
+"country_alpha2": "US",
+"comment": "Eastern (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Detroit",
+"country_alpha2": "US",
+"comment": "Eastern - MI (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Kentucky/Louisville",
+"country_alpha2": "US",
+"comment": "Eastern - KY (Louisville area)",
+"abbreviation": null
+},
+{
+"identifier": "America/Kentucky/Monticello",
+"country_alpha2": "US",
+"comment": "Eastern - KY (Wayne)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Indianapolis",
+"country_alpha2": "US",
+"comment": "Eastern - IN (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Vincennes",
+"country_alpha2": "US",
+"comment": "Eastern - IN (Da, Du, K, Mn)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Winamac",
+"country_alpha2": "US",
+"comment": "Eastern - IN (Pulaski)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Marengo",
+"country_alpha2": "US",
+"comment": "Eastern - IN (Crawford)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Petersburg",
+"country_alpha2": "US",
+"comment": "Eastern - IN (Pike)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Vevay",
+"country_alpha2": "US",
+"comment": "Eastern - IN (Switzerland)",
+"abbreviation": null
+},
+{
+"identifier": "America/Chicago",
+"country_alpha2": "US",
+"comment": "Central (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Tell_City",
+"country_alpha2": "US",
+"comment": "Central - IN (Perry)",
+"abbreviation": null
+},
+{
+"identifier": "America/Indiana/Knox",
+"country_alpha2": "US",
+"comment": "Central - IN (Starke)",
+"abbreviation": null
+},
+{
+"identifier": "America/Menominee",
+"country_alpha2": "US",
+"comment": "Central - MI (Wisconsin border)",
+"abbreviation": null
+},
+{
+"identifier": "America/North_Dakota/Center",
+"country_alpha2": "US",
+"comment": "Central - ND (Oliver)",
+"abbreviation": null
+},
+{
+"identifier": "America/North_Dakota/New_Salem",
+"country_alpha2": "US",
+"comment": "Central - ND (Morton rural)",
+"abbreviation": null
+},
+{
+"identifier": "America/North_Dakota/Beulah",
+"country_alpha2": "US",
+"comment": "Central - ND (Mercer)",
+"abbreviation": null
+},
+{
+"identifier": "America/Denver",
+"country_alpha2": "US",
+"comment": "Mountain (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Boise",
+"country_alpha2": "US",
+"comment": "Mountain - ID (south), OR (east)",
+"abbreviation": null
+},
+{
+"identifier": "America/Phoenix",
+"country_alpha2": "US",
+"comment": "MST - AZ (except Navajo)",
+"abbreviation": null
+},
+{
+"identifier": "America/Los_Angeles",
+"country_alpha2": "US",
+"comment": "Pacific",
+"abbreviation": null
+},
+{
+"identifier": "America/Anchorage",
+"country_alpha2": "US",
+"comment": "Alaska (most areas)",
+"abbreviation": null
+},
+{
+"identifier": "America/Juneau",
+"country_alpha2": "US",
+"comment": "Alaska - Juneau area",
+"abbreviation": null
+},
+{
+"identifier": "America/Sitka",
+"country_alpha2": "US",
+"comment": "Alaska - Sitka area",
+"abbreviation": null
+},
+{
+"identifier": "America/Metlakatla",
+"country_alpha2": "US",
+"comment": "Alaska - Annette Island",
+"abbreviation": null
+},
+{
+"identifier": "America/Yakutat",
+"country_alpha2": "US",
+"comment": "Alaska - Yakutat",
+"abbreviation": null
+},
+{
+"identifier": "America/Nome",
+"country_alpha2": "US",
+"comment": "Alaska (west)",
+"abbreviation": null
+},
+{
+"identifier": "America/Adak",
+"country_alpha2": "US",
+"comment": "Alaska - western Aleutians",
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Honolulu",
+"country_alpha2": "US",
+"comment": "Hawaii",
+"abbreviation": null
+},
+{
+"identifier": "America/Montevideo",
+"country_alpha2": "UY",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Samarkand",
+"country_alpha2": "UZ",
+"comment": "Uzbekistan (west)",
+"abbreviation": null
+},
+{
+"identifier": "Asia/Tashkent",
+"country_alpha2": "UZ",
+"comment": "Uzbekistan (east)",
+"abbreviation": null
+},
+{
+"identifier": "Europe/Vatican",
+"country_alpha2": "VA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/St_Vincent",
+"country_alpha2": "VC",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Caracas",
+"country_alpha2": "VE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/Tortola",
+"country_alpha2": "VG",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "America/St_Thomas",
+"country_alpha2": "VI",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Ho_Chi_Minh",
+"country_alpha2": "VN",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Efate",
+"country_alpha2": "VU",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Wallis",
+"country_alpha2": "WF",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Pacific/Apia",
+"country_alpha2": "WS",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Asia/Aden",
+"country_alpha2": "YE",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Indian/Mayotte",
+"country_alpha2": "YT",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Johannesburg",
+"country_alpha2": "ZA",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Lusaka",
+"country_alpha2": "ZM",
+"comment": null,
+"abbreviation": null
+},
+{
+"identifier": "Africa/Harare",
+"country_alpha2": "ZW",
+"comment": null,
+"abbreviation": null
+}
+]

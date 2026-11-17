@@ -1,0 +1,29 @@
+{
+ "retrieved": "2026-11-17",
+ "regions": {
+  "rows": 91599,
+  "levels": {
+   "1": 38,
+   "2": 514,
+   "3": 7285,
+   "4": 83762
+  }
+ },
+ "sets": {
+  "countries": 249,
+  "currencies": 178,
+  "languages": 183,
+  "timezones": 419
+ },
+ "sha256": {
+  "country-codes.csv": "bb199ebc9636b9872705e8216f1f849359f136a7668ebfa23a3c58048462ab92",
+  "currency-codes.csv": "c4b6829a966f0564e77dc6c2d100d268cce61b30f7637bf3d5ec626b0393407f",
+  "language-codes.csv": "34e9dde2efbb37abd8c24d47a8693063579f706836fbe694557ecdbf1bfc53f2",
+  "country-id.json": "39ae80a4170a130ff79e2b696abca920421c5e33e82916d39b44661e8cf77e30",
+  "currency-id.json": "06a6c1d47349660b6ed1b3753891ba26ddc0bd2c7bba9e674e3f9d547de1ec82",
+  "language-id.json": "f4005e62f688f43c24806f448e7c4e5c7927cd8146b6f3477012591b7f28eb43",
+  "zone.tab": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593",
+  "iso3166.tab": "837c80785080c8433fd9d4ea87e78f161ac7a40389301c5153d4f90198baeb2a",
+  "wilayah.sql": "c4c3396d9380d4edee072af1d9dff83573b574d7cd00a6562cf82e200e954031"
+ }
+}

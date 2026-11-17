@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 final class HouseholdService
 {
-    public function __construct(private readonly Auditor $auditor) {}
+    public function __construct(private readonly Auditor $auditor, private readonly HouseholdAddress $address) {}
 
     /** @param  array<string, mixed>  $data */
     public function create(string $creatorUserId, array $data): Household
@@ -23,8 +23,10 @@ final class HouseholdService
             throw new DomainRuleViolation('Akun Anda belum memiliki identitas person.');
         }
 
-        return DB::transaction(function () use ($creatorUserId, $data, $personId) {
-            $household = Household::query()->create([
+        $regionColumns = $this->address->normalize($data);
+
+        return DB::transaction(function () use ($creatorUserId, $data, $personId, $regionColumns) {
+            $household = Household::query()->create($regionColumns + [
                 'name' => $data['name'],
                 'description' => $data['description'] ?? null,
                 'address' => $data['address'] ?? null,
@@ -56,7 +58,8 @@ final class HouseholdService
     public function update(Household $household, array $data, string $actorUserId): Household
     {
         // Mata uang dasar tidak boleh berubah setelah ada transaksi (dikunci oleh modul Accounting lewat constraint/aturan).
-        $household->fill(array_intersect_key($data, array_flip([
+        $regionColumns = $this->address->normalize($data, strtoupper((string) $household->country_code));
+        $household->fill($regionColumns + array_intersect_key($data, array_flip([
             'name', 'description', 'address', 'postal_code', 'regional', 'state', 'country_code', 'timezone', 'latitude', 'longitude',
         ])))->save();
         $this->auditor->record('household.updated', $household->id, 'household', $household->id, [], $actorUserId);

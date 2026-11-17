@@ -1,0 +1,112 @@
+[
+  {
+    "key": "regions",
+    "name": "Wilayah administrasi Indonesia",
+    "description": "Provinsi, kabupaten/kota, kecamatan, dan kelurahan/desa dengan kode hierarkis Kemendagri (2/5/8/13 karakter, dipisah titik). Dipakai untuk alamat.",
+    "source_name": "Kepmendagri No. 300.2.2-2430 Tahun 2025 (mengubah No. 300.2.2-2138 Tahun 2025), lewat redistribusi cahyadsn/wilayah db/wilayah.sql (commit d68e8d5, 2026-02-13)",
+    "source_url": "https://github.com/cahyadsn/wilayah",
+    "license": "MIT (redistribusi); data asal dokumen resmi Kemendagri",
+    "version": "Kepmendagri 300.2.2-2430/2025; snapshot diambil 2026-11-17",
+    "verification": "secondary",
+    "notes": "Sumber sekunder: dicocokkan dengan total dan rekap per provinsi yang diumumkan repositori (38 provinsi, 416 kabupaten, 98 kota, 7.285 kecamatan, 8.496 kelurahan, 75.266 desa; kode sudah hierarkis tanpa yatim) tetapi belum dibandingkan dengan lampiran PDF resmi. Header berkas sumber masih menyebut 2138 padahal isinya cocok dengan rekap 2430."
+  },
+  {
+    "key": "countries",
+    "name": "Negara",
+    "description": "Negara dan wilayah menurut ISO 3166-1 (alpha-2, alpha-3, numerik), nama Indonesia dan Inggris, kode telepon, mata uang utama.",
+    "source_name": "datasets/country-codes (ISO 3166-1), nama Indonesia dari CLDR via umpirsky/country-list, dicocokkan dengan IANA iso3166.tab",
+    "source_url": "https://github.com/datasets/country-codes",
+    "license": "ODC-PDDL-1.0 (seleksi dan format); nama Indonesia MIT/CLDR (Unicode License)",
+    "version": "snapshot 2026-11-17 (249 entri)",
+    "verification": "secondary",
+    "notes": "249 kode alpha-2 identik pada tiga sumber (country-codes, umpirsky, IANA iso3166.tab). Daftar kode ISO 3166-1 asli dikelola ISO; ketentuan penggunaan data dasarnya tidak dinyatakan jelas oleh repositori perantara."
+  },
+  {
+    "key": "currencies",
+    "name": "Mata uang",
+    "description": "Kode mata uang ISO 4217 yang masih berlaku, dengan jumlah desimal resmi (minor unit). Dana, logam, dan kode khusus ditandai dan tidak ditawarkan sebagai mata uang dasar.",
+    "source_name": "datasets/currency-codes (daftar SIX Group, agen pemelihara ISO 4217); nama Indonesia dari umpirsky/currency-list (CLDR)",
+    "source_url": "https://github.com/datasets/currency-codes",
+    "license": "ODC-PDDL-1.0 (seleksi dan format); nama Indonesia MIT/CLDR",
+    "version": "snapshot 2026-11-17 (178 kode aktif)",
+    "verification": "secondary",
+    "notes": "Hanya kode tanpa tanggal penarikan. Nama Indonesia kosong untuk beberapa kode baru, diganti nama Inggris. Jumlah desimal harus dibaca dari tabel ini, jangan ditanam di kode."
+  },
+  {
+    "key": "timezones",
+    "name": "Zona waktu",
+    "description": "Identifier zona waktu IANA (zone.tab) per negara, ditambah UTC. Zona Indonesia diberi singkatan WIB/WITA/WIT.",
+    "source_name": "IANA Time Zone Database, berkas zone.tab (domain publik)",
+    "source_url": "https://github.com/eggert/tz",
+    "license": "Domain publik (IANA tzdb)",
+    "version": "snapshot 2026-11-17; hanya identifier yang dikenal tzdata PHP runtime yang dimuat",
+    "verification": "secondary",
+    "notes": "Offset UTC tidak disimpan (berubah menurut aturan DST); hitung saat dipakai lewat DateTimeZone."
+  },
+  {
+    "key": "languages",
+    "name": "Bahasa",
+    "description": "Kode bahasa ISO 639-1 (dua huruf). Kolom is_supported menandai bahasa antarmuka aplikasi (id, en).",
+    "source_name": "datasets/language-codes (ISO 639-1); nama Indonesia dari umpirsky/language-list (CLDR)",
+    "source_url": "https://github.com/datasets/language-codes",
+    "license": "ODC-PDDL-1.0 (seleksi dan format); Unicode License untuk CLDR; ketentuan daftar Library of Congress ISO 639 tidak jelas",
+    "version": "snapshot 2026-11-17 (183 kode)",
+    "verification": "secondary",
+    "notes": "Aplikasi baru menyediakan antarmuka id dan en."
+  },
+  {
+    "key": "gender",
+    "name": "Jenis kelamin",
+    "description": "Pilihan jenis kelamin pada profil dan data person. Kunci lama dipertahankan agar data tidak berubah.",
+    "source_name": "Keputusan produk (PRD §5.1 menyebut gender opsional); rujukan konsep ISO/IEC 5218 untuk laki-laki dan perempuan",
+    "source_url": "https://www.iso.org/standard/36266.html",
+    "license": "Daftar nilai internal",
+    "version": "1",
+    "verification": "unverified",
+    "notes": "Bukan salinan ISO 5218; hanya dua nilai yang sepadan. Opsi lainnya dan tidak disebutkan ditambahkan produk agar isian tetap opsional."
+  },
+  {
+    "key": "religion",
+    "name": "Agama dan kepercayaan",
+    "description": "Daftar agama dan kepercayaan terhadap Tuhan Yang Maha Esa seperti pada dokumen kependudukan. Disediakan, belum dipakai form mana pun.",
+    "source_name": "Kategori kolom agama pada e-KTP/KK (UU 24/2013 tentang Administrasi Kependudukan; Putusan MK 97/PUU-XIV/2016 tentang penghayat kepercayaan)",
+    "source_url": "https://peraturan.bpk.go.id/",
+    "license": "Daftar nilai dari peraturan publik",
+    "version": "1",
+    "verification": "unverified",
+    "notes": "Daftar disusun dari kategori yang lazim pada dokumen kependudukan dan tidak dicocokkan dengan naskah peraturan di sesi ini. Kode numerik Dukcapil sengaja tidak disimpan karena tidak terverifikasi. Jadikan isian opsional dan privat bila nanti dipakai."
+  },
+  {
+    "key": "marital_status",
+    "name": "Status perkawinan",
+    "description": "Status perkawinan seperti pada e-KTP. Hubungan hukum perkawinan antar person tetap dimodelkan sebagai relasi (PRD §5.3), bukan atribut ini.",
+    "source_name": "Kategori status perkawinan pada e-KTP (empat nilai); KK memerinci tercatat/belum tercatat",
+    "source_url": "https://dukcapil.kemendagri.go.id/",
+    "license": "Daftar nilai dari praktik administrasi publik",
+    "version": "1",
+    "verification": "unverified",
+    "notes": "Rincian tercatat/belum tercatat pada KK belum dimodelkan. Disediakan, belum dipakai form mana pun."
+  },
+  {
+    "key": "blood_type",
+    "name": "Golongan darah",
+    "description": "Golongan darah sistem ABO dengan rhesus, ditambah tidak diketahui. Data kesehatan: klasifikasikan sebagai sangat sensitif bila dipakai.",
+    "source_name": "Sistem golongan darah ABO dan Rh (praktik klinis baku)",
+    "source_url": "https://www.who.int/",
+    "license": "Daftar nilai baku medis",
+    "version": "1",
+    "verification": "unverified",
+    "notes": "Disediakan, belum dipakai form mana pun."
+  },
+  {
+    "key": "education_level",
+    "name": "Pendidikan terakhir",
+    "description": "Jenjang pendidikan seperti pada dokumen kependudukan (sepuluh tingkat).",
+    "source_name": "Kategori pendidikan terakhir pada e-KTP/KK (Ditjen Dukcapil Kemendagri)",
+    "source_url": "https://dukcapil.kemendagri.go.id/",
+    "license": "Daftar nilai dari praktik administrasi publik",
+    "version": "1",
+    "verification": "unverified",
+    "notes": "Disusun dari kategori yang lazim; naskah resmi belum dibaca. Disediakan, belum dipakai form mana pun."
+  }
+]
