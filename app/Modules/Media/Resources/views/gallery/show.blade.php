@@ -4,8 +4,13 @@
     $jobLabels = ['queued' => 'Antre', 'processing' => 'Diproses', 'done' => 'Selesai', 'failed' => 'Gagal'];
     $kb = fn (int $b) => $b >= 1048576 ? number_format($b / 1048576, 1, ',', '.').' MB' : number_format(max(1, $b / 1024), 0, ',', '.').' KB';
 @endphp
-<x-layouts.app :title="$asset->original_name">
+<x-layouts.app :title="$asset->original_name" :back="route('gallery.index')" back-label="Galeri">
     <x-ui.card>
+        @if ($canManage)
+            <x-slot:actions>
+                <button type="button" class="btn btn-primary" command="show-modal" commandfor="dlg-media-edit"><x-ui.icon name="pencil" size="h-4 w-4" /> Ubah data</button>
+            </x-slot:actions>
+        @endif
         @if ($asset->status === 'ready')
             @if ($asset->type === 'photo' && in_array($asset->mime, ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true))
                 <img src="{{ route('gallery.file', $asset->id) }}" alt="{{ $asset->caption ?: $asset->original_name }}" class="mx-auto max-h-[70vh] rounded-lg">
@@ -48,17 +53,18 @@
     </x-ui.card>
 
     @if ($canManage)
-        <x-ui.card title="Ubah">
+        <x-ui.dialog id="dlg-media-edit" title="Ubah data media" subtitle="{{ $asset->original_name }}" class="ui-dialog-wide" :open="$errors->any() && old('_dialog') === 'media-edit'">
             <form method="POST" action="{{ route('gallery.update', $asset->id) }}" class="space-y-3">@csrf @method('PUT')
+                <input type="hidden" name="_dialog" value="media-edit">
                 <x-ui.textarea name="caption" label="Keterangan" :value="$asset->caption" />
                 <x-ui.select name="classification" label="Privasi" :options="['shared' => $classLabels['shared'], 'private' => $classLabels['private'], 'highly_sensitive' => $classLabels['highly_sensitive']]" :value="$asset->classification" />
-                <x-ui.button>Simpan</x-ui.button>
+                <div class="ui-dialog__foot"><button type="submit" formmethod="dialog" formnovalidate class="btn btn-secondary">Batal</button><x-ui.button><x-ui.icon name="check" size="h-4 w-4" /> Simpan</x-ui.button></div>
             </form>
             <form method="POST" action="{{ route('gallery.activity', $asset->id) }}" class="mt-4 flex flex-wrap items-end gap-2">@csrf @method('PUT')
                 <x-ui.select name="activity_id" label="Tautkan ke aktivitas" placeholder="— tidak ada —" :options="$activities->pluck('title', 'id')->all()" :value="$asset->activity_id" />
                 <x-ui.button variant="secondary">Simpan tautan</x-ui.button>
             </form>
-        </x-ui.card>
+        </x-ui.dialog>
 
         <x-ui.card title="Berbagi" subtitle="Berbagi hanya memberi hak lihat. Owner/admin tidak otomatis dapat melihat media pribadi.">
             <ul class="space-y-1 text-sm">
