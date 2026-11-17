@@ -8,6 +8,7 @@
 
     <x-ui.card>
         <x-slot:actions>
+            @if ($canManage)<button type="button" class="btn btn-primary" command="show-modal" commandfor="dlg-asset-edit"><x-ui.icon name="pencil" size="h-4 w-4" /> Ubah data</button>@endif
             <a href="{{ route('assets.advisor', $asset->id) }}" class="btn btn-secondary">Asisten harga jual</a>
             @if ($canDispose)<a href="{{ route('assets.dispose.create', $asset->id) }}" class="btn btn-danger">Jual / lepas aset</a>@endif
             <a href="{{ route('assets.schedule.export', [$asset->id, 'format' => 'xlsx']) }}" class="btn btn-secondary">Ekspor jadwal</a>
@@ -51,20 +52,21 @@
     @endif
 
     @if ($canManage)
-        <x-ui.card title="Ubah data aset">
-            <form method="POST" action="{{ route('assets.update', $asset->id) }}" class="grid gap-3 sm:grid-cols-3">
-                @csrf @method('PUT')
-                <x-ui.input name="name" label="Nama" :value="$asset->name" maxlength="150" required />
-                <x-ui.input name="serial_number" label="Nomor seri" :value="$asset->serial_number" maxlength="100" />
-                <x-ui.input name="location" label="Lokasi" :value="$asset->location" maxlength="150" />
-                <div class="space-y-1"><label for="condition" class="field-label">Kondisi</label><select id="condition" name="condition" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($conditions as $v => $l)<option value="{{ $v }}" @selected($asset->condition === $v)>{{ $l }}</option>@endforeach</select></div>
-                <x-ui.input name="warranty_until" type="date" label="Garansi sampai" :value="$asset->warranty_until?->format('Y-m-d')" />
-                <div class="space-y-1"><label for="classification" class="field-label">Visibilitas</label><select id="classification" name="classification" class="block w-full rounded-lg border-slate-300 text-sm"><option value="shared" @selected($asset->classification === 'shared')>Dibagikan</option><option value="private" @selected($asset->classification === 'private')>Privat</option></select></div>
-                <div class="sm:col-span-3"><x-ui.textarea name="description" label="Deskripsi" :value="$asset->description" :rows="2" /></div>
-                <div class="sm:col-span-3"><x-ui.textarea name="notes" label="Catatan" :value="$asset->notes" :rows="2" /></div>
-                <div class="sm:col-span-3"><x-ui.button>Simpan perubahan</x-ui.button></div>
-            </form>
-        </x-ui.card>
+        <x-ui.dialog id="dlg-asset-edit" title="Ubah data aset" subtitle="{{ $asset->name }}" class="ui-dialog-wide" :open="$errors->any() && old('_dialog') === 'asset-edit'">
+        <form method="POST" action="{{ route('assets.update', $asset->id) }}" class="form-grid">
+            @csrf @method('PUT')
+            <input type="hidden" name="_dialog" value="asset-edit">
+            <x-ui.input name="name" label="Nama" :value="$asset->name" maxlength="150" required />
+            <x-ui.input name="serial_number" label="Nomor seri" :value="$asset->serial_number" maxlength="100" />
+            <x-ui.input name="location" label="Lokasi" :value="$asset->location" maxlength="150" />
+            <div class="space-y-1"><label for="condition" class="field-label">Kondisi</label><select id="condition" name="condition" class="block w-full rounded-lg border-slate-300 text-sm">@foreach ($conditions as $v => $l)<option value="{{ $v }}" @selected($asset->condition === $v)>{{ $l }}</option>@endforeach</select></div>
+            <x-ui.input name="warranty_until" type="date" label="Garansi sampai" :value="$asset->warranty_until?->format('Y-m-d')" />
+            <div class="space-y-1"><label for="classification" class="field-label">Visibilitas</label><select id="classification" name="classification" class="block w-full rounded-lg border-slate-300 text-sm"><option value="shared" @selected($asset->classification === 'shared')>Dibagikan</option><option value="private" @selected($asset->classification === 'private')>Privat</option></select></div>
+            <div class="span-all"><x-ui.textarea name="description" label="Deskripsi" :value="$asset->description" :rows="2" /></div>
+            <div class="span-all"><x-ui.textarea name="notes" label="Catatan" :value="$asset->notes" :rows="2" /></div>
+            <div class="span-all"><div class="ui-dialog__foot"><button type="submit" formmethod="dialog" formnovalidate class="btn btn-secondary">Batal</button><x-ui.button><x-ui.icon name="check" size="h-4 w-4" /> Simpan perubahan</x-ui.button></div></div>
+        </form>
+        </x-ui.dialog>
     @endif
 
     <x-ui.card title="Kepemilikan" subtitle="Terpisah dari keanggotaan rumah tangga. Tanpa pemilik = milik bersama.">

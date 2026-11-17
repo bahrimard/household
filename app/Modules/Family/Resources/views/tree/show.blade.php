@@ -16,7 +16,8 @@
                     </div>
                 </form>
                 @if ($canEdit)
-                    <a href="{{ route('family.persons.edit', $personId) }}" class="btn btn-secondary">Ubah person</a>
+                    <a href="{{ route('family.persons.show', $personId) }}" class="btn btn-secondary">Lihat profil</a>
+                    <a href="{{ route('family.persons.edit', $personId) }}" class="btn btn-secondary">Ubah data</a>
                     <a href="{{ route('family.relationships.create', ['from' => $personId]) }}" class="btn btn-primary">Tambah relasi</a>
                 @endif
             </div>

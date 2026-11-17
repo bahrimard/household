@@ -1,6 +1,15 @@
 <x-layouts.app :title="$document->title">
     @include('legacy::partials.tabs')
     <x-ui.card>
+        @if ($canManage)
+            <x-slot:actions>
+                <button type="button" class="btn btn-secondary" command="show-modal" commandfor="dlg-doc-edit"><x-ui.icon name="pencil" size="h-4 w-4" /> Ubah data</button>
+                <form method="POST" action="{{ route('documents.destroy', $document->id) }}" data-confirm="Dokumen dan berkas terenkripsinya dihapus dan tidak bisa dipulihkan.">
+                    @csrf @method('DELETE')
+                    <x-ui.button variant="danger"><x-ui.icon name="trash" size="h-4 w-4" /> Hapus dokumen</x-ui.button>
+                </form>
+            </x-slot:actions>
+        @endif
         <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <x-ui.badge>{{ $document->category }}</x-ui.badge>
             @if ($document->classification === 'highly_sensitive')<x-ui.badge color="red">sangat sensitif</x-ui.badge>@endif
@@ -33,21 +42,18 @@
             </form>
         </x-ui.card>
 
-        <x-ui.card title="Pengaturan">
-            <form method="POST" action="{{ route('documents.update', $document->id) }}" class="grid gap-3 md:grid-cols-2">
+        <x-ui.dialog id="dlg-doc-edit" title="Ubah data dokumen" subtitle="{{ $document->title }}" class="ui-dialog-wide" :open="$errors->any() && old('_dialog') === 'doc-edit'">
+            <form method="POST" action="{{ route('documents.update', $document->id) }}" class="form-grid">
                 @csrf @method('PUT')
+                <input type="hidden" name="_dialog" value="doc-edit">
                 <x-ui.input name="title" label="Judul" :value="$document->title" maxlength="200" required />
                 <x-ui.select name="category" label="Kategori" :value="$document->category" :options="array_combine($categories, $categories)" />
                 <x-ui.select name="classification" label="Klasifikasi" :value="$document->classification"
                              :options="['highly_sensitive' => 'Sangat sensitif', 'private' => 'Pribadi', 'restricted' => 'Terbatas', 'shared' => 'Bersama rumah tangga']" />
-                <label class="flex items-center gap-2 self-end text-sm"><input type="checkbox" name="legacy_shareable" value="1" @checked($document->legacy_shareable)> Arsip warisan</label>
-                <div class="flex gap-2"><x-ui.button>Simpan</x-ui.button></div>
+                <label class="span-all flex items-center gap-3 text-sm"><input type="checkbox" name="legacy_shareable" value="1" @checked($document->legacy_shareable)> Arsip warisan</label>
+                <div class="ui-dialog__foot span-all"><button type="submit" formmethod="dialog" formnovalidate class="btn btn-secondary">Batal</button><x-ui.button><x-ui.icon name="check" size="h-4 w-4" /> Simpan</x-ui.button></div>
             </form>
-            <form method="POST" action="{{ route('documents.destroy', $document->id) }}" class="mt-3" onsubmit="return confirm('Hapus dokumen dan berkas terenkripsinya?')">
-                @csrf @method('DELETE')
-                <x-ui.button variant="danger">Hapus dokumen</x-ui.button>
-            </form>
-        </x-ui.card>
+        </x-ui.dialog>
     @endif
 
     @if ($isOwner)

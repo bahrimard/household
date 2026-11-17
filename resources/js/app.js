@@ -1,6 +1,9 @@
 import Alpine from 'alpinejs';
 import './offline';
 import regionPicker from './region-picker';
+import './table-scroll';
+import './dialog';
+import './confirm';
 
 window.Alpine = Alpine;
 Alpine.data('regionPicker', regionPicker);

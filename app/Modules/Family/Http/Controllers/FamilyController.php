@@ -12,7 +12,9 @@ use App\Modules\Family\Application\PersonService;
 use App\Modules\Family\Application\RelationshipService;
 use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Contracts\MembershipLookup;
+use App\Modules\Family\Models\Household;
 use App\Modules\Family\Models\Person;
+use App\Modules\Family\Models\Relationship;
 use App\Modules\Family\Models\RelationshipType;
 use App\Modules\Reference\Contracts\ReferenceLookup;
 use Illuminate\Http\RedirectResponse;
@@ -44,11 +46,62 @@ final class FamilyController
             ->when($search !== '', fn ($q) => $q->where('full_name', 'ilike', '%'.str_replace(['%', '_'], ['\%', '\_'], $search).'%'))
             ->orderBy('full_name')->limit(200)->get();
 
+        // Ringkasan: hanya angka dan anggota rumah tangga aktif (data yang memang boleh dilihat peserta rumah tangga).
+        $roleByPerson = DB::table('household_members as hm')->join('roles as r', 'r.id', '=', 'hm.role_id')
+            ->where('hm.household_id', $id)->where('hm.status', 'active')->pluck('r.name', 'hm.person_id')->all();
+        $rank = array_flip(['Pemilik Rumah Tangga', 'Administrator', 'Anggota', 'Anak/Tanggungan', 'Keluarga Besar/Eksternal']);
+        $members = Person::query()->whereIn('id', $memberIds)->get()
+            ->sortBy([
+                fn ($a, $b) => ($rank[$roleByPerson[$a->id] ?? ''] ?? 9) <=> ($rank[$roleByPerson[$b->id] ?? ''] ?? 9),
+                fn ($a, $b) => strcasecmp((string) data_get($a, 'full_name'), (string) data_get($b, 'full_name')),
+            ])->values();
+        $allIds = Person::query()
+            ->where(fn ($q) => $q->whereIn('id', $memberIds)->orWhere('created_by_user_id', $request->user()->id))
+            ->pluck('id');
+
         return view('family::persons.index', [
             'people' => $people,
             'search' => $search,
             'memberIds' => $memberIds->all(),
             'canManage' => $this->can('family.manage', ResourceContext::household($id)),
+            'household' => Household::query()->find($id),
+            'members' => $members,
+            'roleByPerson' => $roleByPerson,
+            'stats' => [
+                'members' => $members->count(),
+                'people' => $allIds->count(),
+                'relationships' => Relationship::query()->whereIn('from_person_id', $allIds)->whereIn('to_person_id', $allIds)->where('status', 'active')->count(),
+                'deceased' => $members->where('is_deceased', true)->count() + Person::query()->whereIn('id', $allIds->diff($memberIds))->where('is_deceased', true)->count(),
+            ],
+        ]);
+    }
+
+    /** Profil person (hanya baca). Detail pribadi hanya untuk diri sendiri, pembuat, atau satu rumah tangga. */
+    public function show(Request $request, FamilyTreeBuilder $builder, string $person): View
+    {
+        $this->current->requireId();
+        $userId = (string) $request->user()->id;
+        abort_unless($this->access->canViewDetails($userId, $person), 403);
+
+        $model = Person::query()->findOrFail($person);
+        $tree = $builder->build($userId, $person, 1, 1);
+        $root = $tree['descendants'] ?? ['spouses' => [], 'children' => [], 'others' => []];
+
+        $households = DB::table('household_members as hm')->join('households as h', 'h.id', '=', 'hm.household_id')->join('roles as r', 'r.id', '=', 'hm.role_id')
+            ->where('hm.person_id', $person)->where('hm.status', 'active')
+            ->whereIn('hm.household_id', $this->memberships->activeHouseholdIdsForUser($userId))
+            ->get(['h.name as household', 'r.name as role']);
+
+        return view('family::persons.show', [
+            'person' => $model,
+            'parents' => $tree['ancestors'][1] ?? [],
+            'spouses' => $root['spouses'],
+            'children' => $root['children'],
+            'others' => $root['others'],
+            'households' => $households,
+            'genderLabel' => $model->gender ? (app(ReferenceLookup::class)->valueOptions(ReferenceLookup::SET_GENDER)[$model->gender] ?? $model->gender) : null,
+            'canEdit' => $this->access->canEdit($userId, $person),
+            'canManage' => $this->can('family.manage', ResourceContext::household($this->current->requireId())),
         ]);
     }
 
@@ -67,7 +120,7 @@ final class FamilyController
 
         $person = $service->create((string) $request->user()->id, $data, $request->boolean('add_to_household') ? $id : null, (string) $request->input('role_key', 'member'));
 
-        return redirect()->route('family.tree', $person->id)->with('status', 'Person ditambahkan.');
+        return redirect()->route('family.persons.show', $person->id)->with('status', 'Orang ditambahkan.');
     }
 
     public function edit(Request $request, string $person): View
@@ -81,7 +134,7 @@ final class FamilyController
     {
         $service->update((string) $request->user()->id, $person, $this->validatedPerson($request));
 
-        return redirect()->route('family.tree', $person)->with('status', 'Person diperbarui.');
+        return redirect()->route('family.persons.show', $person)->with('status', 'Data orang diperbarui.');
     }
 
     public function tree(Request $request, FamilyTreeBuilder $builder, ?string $person = null): View

@@ -21,6 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::middleware('household')->group(function () {
     Route::get('/household', [HouseholdController::class, 'show'])->name('household.show');
+    Route::get('/household/edit', [HouseholdController::class, 'edit'])->name('household.edit');
     Route::put('/household', [HouseholdController::class, 'update'])->name('household.update');
     Route::put('/household/members/{member}/role', [HouseholdController::class, 'changeRole'])->name('household.members.role');
     Route::delete('/household/members/{member}', [HouseholdController::class, 'removeMember'])->name('household.members.remove');
@@ -33,6 +34,7 @@ Route::middleware('household')->group(function () {
     Route::get('/family', [FamilyController::class, 'index'])->name('family.index');
     Route::get('/family/persons/create', [FamilyController::class, 'create'])->name('family.persons.create');
     Route::post('/family/persons', [FamilyController::class, 'store'])->name('family.persons.store');
+    Route::get('/family/persons/{person}', [FamilyController::class, 'show'])->name('family.persons.show')->whereUuid('person');
     Route::get('/family/persons/{person}/edit', [FamilyController::class, 'edit'])->name('family.persons.edit');
     Route::put('/family/persons/{person}', [FamilyController::class, 'update'])->name('family.persons.update');
     Route::get('/family/tree/{person?}', [FamilyController::class, 'tree'])->name('family.tree');
