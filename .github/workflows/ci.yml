@@ -33,7 +33,7 @@ jobs:
       - name: Tes (DB host diganti ke 127.0.0.1 untuk runner)
         run: |
           sed -i 's|name="DB_HOST" value="postgres"|name="DB_HOST" value="127.0.0.1"|' phpunit.xml
-          vendor/bin/phpunit --display-warnings --stop-on-warning
+          vendor/bin/phpunit --display-warnings --fail-on-warning
       - uses: actions/setup-node@v4
         with:
           node-version: 22
