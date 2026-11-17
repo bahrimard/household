@@ -20,7 +20,7 @@
         'village' => ['Kelurahan/Desa', 'Pilih kelurahan atau desa'],
     ];
 @endphp
-<fieldset class="grid gap-4 md:col-span-2 md:grid-cols-2"
+<fieldset class="span-all grid gap-4 md:grid-cols-2"
           x-data="regionPicker({ endpoint: @js(route('reference.regions.index')), province: @js($initial['province']), regency: @js($initial['regency']), district: @js($initial['district']), village: @js($initial['village']) })">
     <legend class="field-label md:col-span-2">Wilayah (alamat di Indonesia)</legend>
 

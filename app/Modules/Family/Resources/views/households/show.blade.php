@@ -1,124 +1,221 @@
+@php
+    // Penjelasan peran bersifat ringkasan untuk membantu memilih; aturan sebenarnya ada di izin per peran (server).
+    $roleMeta = [
+        'owner' => ['icon' => 'crown', 'color' => 'amber', 'help' => 'Kendali penuh atas rumah tangga, termasuk mengatur pemilik lain.'],
+        'admin' => ['icon' => 'shield', 'color' => 'blue', 'help' => 'Mengelola anggota, undangan, dan pengaturan rumah tangga.'],
+        'member' => ['icon' => 'user', 'color' => 'green', 'help' => 'Anggota biasa yang memakai fitur rumah tangga.'],
+        'child' => ['icon' => 'smile', 'color' => 'slate', 'help' => 'Anak atau tanggungan, aksesnya dibatasi.'],
+        'external' => ['icon' => 'users', 'color' => 'slate', 'help' => 'Keluarga besar atau pihak luar, akses paling terbatas.'],
+    ];
+    $assignable = collect(array_keys($roleMeta))->filter(fn ($k) => isset($roles[$k]));
+    $isOwnerViewer = ($myRole ?? null) === 'owner';
+    $regionText = $regionLabel ?: ($household->country_code === 'ID' ? null : ($countries[$household->country_code] ?? $household->country_code));
+@endphp
 <x-layouts.app title="Rumah tangga: {{ $household->name }}" :wide="true">
-    <x-ui.card title="Anggota" subtitle="Keanggotaan terpisah dari relasi keluarga dan kepemilikan aset.">
-        <div class="overflow-x-auto">
-            <table class="min-w-full text-sm">
-                <thead class="text-left text-slate-500"><tr><th scope="col" class="py-2">Nama</th><th scope="col">Peran</th><th scope="col">Bergabung</th><th scope="col"></th></tr></thead>
-                <tbody class="divide-y divide-slate-100">
-                @foreach ($members as $m)
-                    @php($role = $roleByMember[$m->id] ?? 'member')
-                    <tr>
-                        <td class="py-2">{{ $m->person->full_name }}@if ($m->person_id === $myPersonId) <x-ui.badge color="blue">Anda</x-ui.badge>@endif</td>
-                        <td>
-                            @if ($canManageMembers)
-                                <form method="POST" action="{{ route('household.members.role', $m->id) }}" class="flex gap-2">
-                                    @csrf @method('PUT')
-                                    <select name="role_key" class="rounded-lg border-slate-300 py-1 text-sm">
-                                        @foreach ($roles as $key => $label)<option value="{{ $key }}" @selected($role === $key)>{{ $label }}</option>@endforeach
-                                    </select>
-                                    <x-ui.button variant="secondary" class="!py-1">Simpan</x-ui.button>
-                                </form>
-                            @else {{ $roles[$role] ?? $role }} @endif
-                        </td>
-                        <td>{{ $m->joined_at->translatedFormat('d M Y') }}</td>
-                        <td class="text-right">
-                            @if ($canManageMembers || $m->person_id === $myPersonId)
-                                <form method="POST" action="{{ route('household.members.remove', $m->id) }}" onsubmit="return confirm('Yakin?')">
-                                    @csrf @method('DELETE')
-                                    <button class="text-red-700 hover:underline">{{ $m->person_id === $myPersonId ? 'Keluar' : 'Keluarkan' }}</button>
-                                </form>
-                            @endif
-                        </td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
+    {{-- Ringkasan --}}
+    <section class="hh-hero" aria-label="Ringkasan rumah tangga">
+        <span class="hh-mark" aria-hidden="true"><x-ui.icon name="home" size="h-6 w-6" /></span>
+        <div class="min-w-0 flex-1">
+            @if ($household->description)<p class="text-sm text-zinc-600">{{ $household->description }}</p>@endif
+            <ul class="mt-2 flex flex-wrap gap-2" aria-label="Rincian">
+                <li class="chip"><x-ui.icon name="users" size="h-4 w-4" /> {{ $members->count() }} anggota</li>
+                <li class="chip"><x-ui.icon name="wallet" size="h-4 w-4" /> {{ $household->base_currency }}</li>
+                <li class="chip"><x-ui.icon name="clock" size="h-4 w-4" /> {{ $household->timezone }}</li>
+                @if ($regionText)<li class="chip"><x-ui.icon name="map-pin" size="h-4 w-4" /> {{ $regionText }}</li>@endif
+            </ul>
         </div>
-    </x-ui.card>
+    </section>
 
-    @if ($canInvite)
-        <x-ui.card title="Undang anggota">
-            <form method="POST" action="{{ route('household.invitations.store') }}" class="grid gap-4 md:grid-cols-4">
-                @csrf
-                <x-ui.input name="email" type="email" label="Email" required />
-                <x-ui.select name="role_key" label="Peran" :options="$roles" value="member" />
-                <x-ui.select name="relationship" label="Relasi yang diusulkan (opsional)" :options="$relationshipOptions" placeholder="— tanpa relasi —" />
-                <x-ui.select name="relationship_person_id" label="Dengan" :options="$people" placeholder="—" />
-                <div class="md:col-span-4"><x-ui.button>Kirim undangan</x-ui.button></div>
-            </form>
-
-            @if (session('invitation_link'))
-                <div class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950" x-data="{ copied: false, async copy() { try { await navigator.clipboard.writeText(this.$refs.link.value); this.copied = true; setTimeout(() => this.copied = false, 2500); } catch (e) { this.$refs.link.select(); } } }">
-                    <label for="invitation-link" class="font-medium">Tautan undangan (berlaku {{ \App\Modules\Family\Application\InvitationService::TTL_DAYS }} hari, hanya bisa dipakai pemilik email)</label>
-                    <div class="mt-2 flex flex-wrap gap-2">
-                        <input id="invitation-link" x-ref="link" type="text" readonly value="{{ session('invitation_link') }}" class="min-w-0 flex-1" @focus="$el.select()">
-                        <button type="button" class="btn btn-secondary btn-sm" @click="copy()">Salin tautan</button>
-                    </div>
-                    <p class="mt-2 text-xs" role="status" aria-live="polite"><span x-show="copied" x-cloak>Tautan disalin.</span></p>
-                </div>
-            @endif
-
-            @if ($invitations->isNotEmpty())
-                <h3 class="mt-5 text-sm font-semibold">Undangan aktif</h3>
-                <ul class="mt-2 divide-y divide-slate-100 text-sm">
-                    @foreach ($invitations as $inv)
-                        <li class="flex flex-wrap items-center justify-between gap-2 py-2">
-                            <span>{{ $inv->email }} · {{ $roles[$inv->role_key] ?? $inv->role_key }}
-                                <x-ui.badge :color="$inv->status === 'pending' ? 'amber' : 'blue'">{{ $inv->status === 'pending' ? 'menunggu penerima' : 'menunggu persetujuan' }}</x-ui.badge>
-                                <span class="text-slate-500">berlaku s.d. {{ $inv->expires_at->translatedFormat('d M') }}</span></span>
-                            <span class="flex gap-3">
-                                @if ($inv->status === 'awaiting_approval' && $canManageMembers)
-                                    <form method="POST" action="{{ route('household.invitations.approve', $inv->id) }}">@csrf<button class="text-emerald-700 hover:underline">Setujui</button></form>
-                                    <form method="POST" action="{{ route('household.invitations.reject', $inv->id) }}">@csrf<button class="text-red-700 hover:underline">Tolak</button></form>
-                                @endif
-                                <form method="POST" action="{{ route('household.invitations.revoke', $inv->id) }}">@csrf @method('DELETE')<button class="text-slate-500 hover:underline">Cabut</button></form>
-                            </span>
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
-        </x-ui.card>
-
-        <x-ui.card title="Akun anak (dikelola wali)" subtitle="Untuk anak di bawah 18 tahun. Anda menjadi wali dan mengelola aksesnya.">
-            <form method="POST" action="{{ route('household.children.store') }}" class="grid gap-4 md:grid-cols-4">
-                @csrf
-                <x-ui.input name="name" label="Nama anak" required />
-                <x-ui.input name="email" type="email" label="Email anak" required />
-                <x-ui.input name="password" type="password" label="Kata sandi awal" required />
-                <x-ui.input name="birth_date" type="date" label="Tanggal lahir" required />
-                <div class="md:col-span-4"><x-ui.button variant="secondary">Buat akun anak</x-ui.button></div>
-            </form>
-        </x-ui.card>
+    @if (session('invitation_link'))
+        <div class="callout callout-ok" x-data="{ copied: false, async copy() { try { await navigator.clipboard.writeText(this.$refs.link.value); this.copied = true; setTimeout(() => this.copied = false, 2500); } catch (e) { this.$refs.link.select(); } } }">
+            <label for="invitation-link" class="flex items-center gap-2 font-medium"><x-ui.icon name="send" size="h-4 w-4" /> Undangan dibuat. Kirim tautan ini ke penerima (berlaku {{ \App\Modules\Family\Application\InvitationService::TTL_DAYS }} hari, hanya bisa dipakai pemilik email).</label>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <input id="invitation-link" x-ref="link" type="text" readonly value="{{ session('invitation_link') }}" class="min-w-0 flex-1" @focus="$el.select()">
+                <button type="button" class="btn btn-secondary" @click="copy()"><x-ui.icon name="copy" size="h-4 w-4" /> Salin tautan</button>
+            </div>
+            <p class="mt-2 text-xs" role="status" aria-live="polite"><span x-show="copied" x-cloak>Tautan disalin.</span></p>
+        </div>
     @endif
 
-    @if ($canManage)
-        <x-ui.card title="Pengaturan">
-            <form method="POST" action="{{ route('household.update') }}" class="grid gap-4 md:grid-cols-2"
-                  x-data="{ country: @js(old('country_code', $household->country_code)) }">
-                @csrf @method('PUT')
-                <x-ui.input name="name" label="Nama" :value="$household->name" required />
-                @include('reference::partials.timezone-select', ['name' => 'timezone', 'label' => 'Zona waktu', 'value' => $household->timezone, 'required' => true])
-                <x-ui.textarea name="description" label="Deskripsi" :value="$household->description" />
-                <x-ui.select name="country_code" label="Negara" :value="$household->country_code" required :options="$countries" x-model="country" />
-                <x-ui.textarea name="address" label="Alamat" :value="$household->address" help="Jalan, nomor, RT/RW." />
-                <x-ui.input name="postal_code" label="Kode pos" :value="$household->postal_code" inputmode="numeric" autocomplete="postal-code" />
+    {{-- Anggota --}}
+    <x-ui.card title="Anggota" subtitle="Keanggotaan terpisah dari relasi keluarga dan kepemilikan aset.">
+        @if ($canInvite)
+            <x-slot:actions>
+                <button type="button" class="btn btn-primary" command="show-modal" commandfor="dlg-invite"><x-ui.icon name="user-plus" size="h-4 w-4" /> Undang</button>
+                <button type="button" class="btn btn-secondary" command="show-modal" commandfor="dlg-child"><x-ui.icon name="smile" size="h-4 w-4" /> Akun anak</button>
+            </x-slot:actions>
+        @endif
 
-                @if ($regionLabel)
-                    <p class="text-sm text-slate-600 md:col-span-2">Wilayah tersimpan: <strong>{{ $regionLabel }}</strong></p>
-                @elseif ($household->country_code === 'ID' && ($household->state || $household->regional))
-                    <p class="text-sm text-slate-600 md:col-span-2">Tercatat sebelumnya sebagai teks: <strong>{{ collect([$household->regional, $household->state])->filter()->implode(', ') }}</strong>. Pilih wilayah di bawah agar alamat terstruktur.</p>
-                @endif
+        <ul class="rows rows-members" aria-label="Daftar anggota">
+            @foreach ($members as $m)
+                @php
+                    $role = $roleByMember[$m->id] ?? 'member';
+                    $meta = $roleMeta[$role] ?? $roleMeta['member'];
+                    $isMe = $m->person_id === $myPersonId;
+                    $canAct = $canManageMembers && ! $isMe && ($isOwnerViewer || $role !== 'owner');
+                    $name = $m->person->full_name;
+                @endphp
+                <li class="row">
+                    <div class="row-main">
+                        <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($name, 0, 1)) }}</span>
+                        <div>
+                            <p class="row-title">{{ $name }}@if ($isMe) <x-ui.badge color="blue">Anda</x-ui.badge>@endif</p>
+                            <p class="row-meta">Bergabung {{ $m->joined_at->translatedFormat('d M Y') }}</p>
+                        </div>
+                    </div>
 
-                <div class="contents" x-show="country === 'ID'" x-cloak>
-                    @include('reference::partials.region-picker', ['value' => ['province' => $household->province_code, 'regency' => $household->regency_code, 'district' => $household->district_code, 'village' => $household->village_code]])
+                    <div class="row-end">
+                        <x-ui.badge :color="$meta['color']">{{ $roles[$role] ?? $role }}</x-ui.badge>
+
+                        @if ($canAct)
+                            <button type="button" class="icon-btn" command="show-modal" commandfor="dlg-role-{{ $m->id }}"
+                                    aria-label="Ubah peran {{ $name }}" title="Ubah peran"><x-ui.icon name="pencil" /></button>
+                            <button type="button" class="icon-btn icon-btn-danger" command="show-modal" commandfor="dlg-remove-{{ $m->id }}"
+                                    aria-label="Keluarkan {{ $name }}" title="Keluarkan"><x-ui.icon name="user-minus" /></button>
+                        @elseif ($isMe)
+                            <button type="button" class="icon-btn icon-btn-danger" command="show-modal" commandfor="dlg-remove-{{ $m->id }}"
+                                    aria-label="Keluar dari rumah tangga" title="Keluar"><x-ui.icon name="log-out" /></button>
+                        @endif
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+
+        @if ($canInvite && $invitations->isNotEmpty())
+            <h3 class="mb-3 mt-8 flex items-center gap-2 text-sm font-semibold"><x-ui.icon name="mail" size="h-4 w-4" /> Undangan aktif</h3>
+            <ul class="rows rows-invites" aria-label="Undangan aktif">
+                @foreach ($invitations as $inv)
+                    <li class="row">
+                        <div class="row-main">
+                            <span class="avatar" aria-hidden="true"><x-ui.icon name="mail" size="h-4 w-4" /></span>
+                            <div>
+                                <p class="row-title">{{ $inv->email }}</p>
+                                <p class="row-meta">{{ $roles[$inv->role_key] ?? $inv->role_key }} · berlaku s.d. {{ $inv->expires_at->translatedFormat('d M') }}</p>
+                            </div>
+                        </div>
+                        <div class="row-end">
+                            <x-ui.badge :color="$inv->status === 'pending' ? 'amber' : 'blue'">{{ $inv->status === 'pending' ? 'menunggu penerima' : 'menunggu persetujuan' }}</x-ui.badge>
+                            @if ($inv->status === 'awaiting_approval' && $canManageMembers)
+                                <form method="POST" action="{{ route('household.invitations.approve', $inv->id) }}">@csrf
+                                    <button class="icon-btn icon-btn-ok" aria-label="Setujui {{ $inv->email }}" title="Setujui"><x-ui.icon name="check" /></button>
+                                </form>
+                                <button type="button" class="icon-btn icon-btn-danger" command="show-modal" commandfor="dlg-reject-{{ $inv->id }}"
+                                        aria-label="Tolak {{ $inv->email }}" title="Tolak"><x-ui.icon name="x" /></button>
+                            @endif
+                            <button type="button" class="icon-btn icon-btn-danger" command="show-modal" commandfor="dlg-revoke-{{ $inv->id }}"
+                                    aria-label="Cabut undangan {{ $inv->email }}" title="Cabut undangan"><x-ui.icon name="trash" /></button>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </x-ui.card>
+
+    {{-- Detail (hanya baca; ubah lewat halaman terpisah) --}}
+    <x-ui.card title="Detail" subtitle="Identitas, alamat, dan wilayah rumah tangga.">
+        @if ($canManage)
+            <x-slot:actions>
+                <a href="{{ route('household.edit') }}" class="btn btn-secondary"><x-ui.icon name="pencil" size="h-4 w-4" /> Ubah data</a>
+            </x-slot:actions>
+        @endif
+        <dl class="detail-list">
+            <div><dt>Nama</dt><dd>{{ $household->name }}</dd></div>
+            <div><dt>Deskripsi</dt><dd @unless ($household->description) class="is-empty" @endunless>{{ $household->description ?: 'Belum diisi' }}</dd></div>
+            <div><dt>Zona waktu</dt><dd>{{ $household->timezone }}</dd></div>
+            <div><dt>Mata uang dasar</dt><dd>{{ $household->base_currency }} <span class="row-meta">(tidak dapat diubah)</span></dd></div>
+            <div><dt>Negara</dt><dd>{{ $countries[$household->country_code] ?? $household->country_code }}</dd></div>
+            <div><dt>Alamat</dt><dd @unless ($household->address) class="is-empty" @endunless>{{ $household->address ?: 'Belum diisi' }}</dd></div>
+            <div><dt>Wilayah</dt><dd @unless ($regionLabel || $household->state || $household->regional) class="is-empty" @endunless>{{ $regionLabel ?: (collect([$household->regional, $household->state])->filter()->implode(', ') ?: 'Belum diisi') }}</dd></div>
+            <div><dt>Kode pos</dt><dd @unless ($household->postal_code) class="is-empty" @endunless>{{ $household->postal_code ?: 'Belum diisi' }}</dd></div>
+        </dl>
+    </x-ui.card>
+
+
+    {{-- ===== Dialog ===== --}}
+
+    @foreach ($members as $m)
+        @php
+            $role = $roleByMember[$m->id] ?? 'member';
+            $isMe = $m->person_id === $myPersonId;
+            $canAct = $canManageMembers && ! $isMe && ($isOwnerViewer || $role !== 'owner');
+            $name = $m->person->full_name;
+        @endphp
+
+        @if ($canAct)
+            <x-ui.dialog id="dlg-role-{{ $m->id }}" title="Ubah peran" subtitle="{{ $name }}"
+                         x-data="{ value: '{{ $role }}', initial: '{{ $role }}' }" @close="value = initial">
+                <form method="POST" action="{{ route('household.members.role', $m->id) }}">
+                    @csrf @method('PUT')
+                    <fieldset class="choice-list">
+                        <legend class="sr-only">Pilih peran untuk {{ $name }}</legend>
+                        @foreach ($assignable as $key)
+                            @php($blocked = $key === 'owner' && ! $isOwnerViewer)
+                            <label class="choice">
+                                <input type="radio" name="role_key" value="{{ $key }}" x-model="value" @disabled($blocked)>
+                                <span class="choice-title"><x-ui.icon :name="$roleMeta[$key]['icon']" size="h-4 w-4" /> {{ $roles[$key] }}@if ($key === $role) <span class="text-xs font-normal text-zinc-500">(saat ini)</span>@endif</span>
+                                <span class="choice-help">{{ $blocked ? 'Hanya pemilik yang bisa menunjuk pemilik baru.' : $roleMeta[$key]['help'] }}</span>
+                            </label>
+                        @endforeach
+                    </fieldset>
+                    <div class="ui-dialog__foot">
+                        <button type="submit" formmethod="dialog" formnovalidate class="btn btn-secondary">Batal</button>
+                        <button type="submit" class="btn btn-primary" :disabled="value === initial"><x-ui.icon name="check" size="h-4 w-4" /> Simpan peran</button>
+                    </div>
+                </form>
+            </x-ui.dialog>
+        @endif
+
+        @if ($canAct)
+            <x-ui.confirm id="dlg-remove-{{ $m->id }}" :action="route('household.members.remove', $m->id)" method="DELETE"
+                          title="Keluarkan {{ $name }}?" confirm="Ya, keluarkan"
+                          message="{{ $name }} tidak lagi bisa mengakses data rumah tangga ini. Identitas dan relasi keluarganya tetap tersimpan, dan {{ $name }} bisa bergabung lagi lewat undangan." />
+        @elseif ($isMe)
+            <x-ui.confirm id="dlg-remove-{{ $m->id }}" :action="route('household.members.remove', $m->id)" method="DELETE"
+                          title="Keluar dari rumah tangga ini?" confirm="Ya, keluar"
+                          message="Anda tidak lagi bisa mengakses data rumah tangga ini. Untuk bergabung kembali, Anda perlu diundang lagi." />
+        @endif
+    @endforeach
+
+    @if ($canInvite)
+        <x-ui.dialog id="dlg-invite" title="Undang anggota" subtitle="Tautan undangan hanya bisa dipakai oleh pemilik email yang diundang." :open="old('dialog') === 'invite'" class="ui-dialog-wide">
+            <form method="POST" action="{{ route('household.invitations.store') }}" class="form-grid">
+                @csrf
+                <input type="hidden" name="dialog" value="invite">
+                <x-ui.input id="invite-email" name="email" type="email" label="Email" required wrap="span-all" />
+                <x-ui.select id="invite-role" name="role_key" label="Peran" :options="$roles" value="member" wrap="span-all" />
+                <x-ui.select id="invite-relationship" name="relationship" label="Relasi yang diusulkan (opsional)" :options="$relationshipOptions" placeholder="— tanpa relasi —" />
+                <x-ui.select id="invite-relationship-person" name="relationship_person_id" label="Dengan" :options="$people" placeholder="—" />
+                <div class="ui-dialog__foot span-all">
+                    <button type="submit" formmethod="dialog" formnovalidate class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary"><x-ui.icon name="send" size="h-4 w-4" /> Kirim undangan</button>
                 </div>
-                <div class="contents" x-show="country !== 'ID'" x-cloak>
-                    <x-ui.input name="state" label="Provinsi / negara bagian" :value="$household->state" />
-                    <x-ui.input name="regional" label="Kota / kabupaten" :value="$household->regional" />
-                </div>
-
-                <p class="text-sm text-slate-500 md:col-span-2">Mata uang dasar: <strong>{{ $household->base_currency }}</strong> (tidak dapat diubah).</p>
-                <div class="md:col-span-2"><x-ui.button>Simpan</x-ui.button></div>
             </form>
-        </x-ui.card>
+        </x-ui.dialog>
+
+        <x-ui.dialog id="dlg-child" title="Akun anak" subtitle="Untuk anak di bawah 18 tahun. Anda menjadi wali dan mengelola aksesnya." :open="old('dialog') === 'child'" class="ui-dialog-wide">
+            <form method="POST" action="{{ route('household.children.store') }}" class="form-grid">
+                @csrf
+                <input type="hidden" name="dialog" value="child">
+                <x-ui.input id="child-name" name="name" label="Nama anak" required wrap="span-all" />
+                <x-ui.input id="child-email" name="email" type="email" label="Email anak" required />
+                <x-ui.input id="child-birth-date" name="birth_date" type="date" label="Tanggal lahir" required />
+                <x-ui.input id="child-password" name="password" type="password" label="Kata sandi awal" required wrap="span-all" />
+                <div class="ui-dialog__foot span-all">
+                    <button type="submit" formmethod="dialog" formnovalidate class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary"><x-ui.icon name="user-plus" size="h-4 w-4" /> Buat akun anak</button>
+                </div>
+            </form>
+        </x-ui.dialog>
+
+        @foreach ($invitations as $inv)
+            @if ($inv->status === 'awaiting_approval' && $canManageMembers)
+                <x-ui.confirm id="dlg-reject-{{ $inv->id }}" :action="route('household.invitations.reject', $inv->id)"
+                              title="Tolak undangan?" confirm="Ya, tolak"
+                              message="Permintaan bergabung untuk {{ $inv->email }} ditolak dan orang itu tidak mendapat akses." />
+            @endif
+            <x-ui.confirm id="dlg-revoke-{{ $inv->id }}" :action="route('household.invitations.revoke', $inv->id)" method="DELETE"
+                          title="Cabut undangan?" confirm="Ya, cabut"
+                          message="Tautan undangan untuk {{ $inv->email }} tidak bisa dipakai lagi. Anda bisa mengundang ulang kapan saja." />
+        @endforeach
     @endif
 </x-layouts.app>

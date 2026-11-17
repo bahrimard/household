@@ -84,6 +84,12 @@ final class HouseholdController
         $roles = DB::table('roles')->pluck('name', 'key')->all();
         $roleByMember = DB::table('household_members as hm')->join('roles as r', 'r.id', '=', 'hm.role_id')
             ->where('hm.household_id', $id)->pluck('r.key', 'hm.id')->all();
+        // Urutan tetap: peran dulu (pemilik di atas), lalu nama. Tanpa ini urutan baris bergeser tiap ada UPDATE.
+        $rank = array_flip(['owner', 'admin', 'member', 'child', 'external']);
+        $members = $members->sortBy([
+            fn ($a, $b) => ($rank[$roleByMember[$a->id] ?? 'member'] ?? 9) <=> ($rank[$roleByMember[$b->id] ?? 'member'] ?? 9),
+            fn ($a, $b) => strcasecmp((string) data_get($a, 'person.full_name'), (string) data_get($b, 'person.full_name')),
+        ])->values();
         $userId = (string) auth()->id();
 
         $canInvite = $this->can('members.invite', ResourceContext::household($id));
@@ -111,6 +117,21 @@ final class HouseholdController
         ]);
     }
 
+    public function edit(): View
+    {
+        $id = $this->current->requireId();
+        $this->authorizeFor('household.manage', ResourceContext::household($id));
+
+        $household = Household::query()->findOrFail($id);
+        $deepest = $household->village_code ?? $household->district_code ?? $household->regency_code ?? $household->province_code;
+
+        return view('family::households.edit', [
+            'household' => $household,
+            'countries' => $this->countryOptions(),
+            'regionLabel' => $deepest === null ? null : $this->regions->path($deepest)?->label(),
+        ]);
+    }
+
     public function update(Request $request, HouseholdService $service): RedirectResponse
     {
         $id = $this->current->requireId();
@@ -129,7 +150,7 @@ final class HouseholdController
         ] + $this->regionRules());
         $service->update($current, $data, (string) $request->user()->id);
 
-        return back()->with('status', 'Pengaturan rumah tangga disimpan.');
+        return redirect()->route('household.show')->with('status', 'Data rumah tangga disimpan.');
     }
 
     public function changeRole(Request $request, string $member, MemberService $service): RedirectResponse
@@ -138,9 +159,16 @@ final class HouseholdController
         $this->authorizeFor('members.manage', ResourceContext::household($id));
         $data = $request->validate(['role_key' => ['required', Rule::in(MemberService::ASSIGNABLE_ROLES)]]);
 
-        $service->changeRole($id, $member, $data['role_key'], (string) $request->user()->id, (string) $this->memberships->roleKeyFor((string) $request->user()->id, $id));
+        $row = HouseholdMember::query()->with('person')->where('household_id', $id)->where('status', 'active')->findOrFail($member);
+        $changed = $service->changeRole($id, $member, $data['role_key'], (string) $request->user()->id, (string) $this->memberships->roleKeyFor((string) $request->user()->id, $id));
 
-        return back()->with('status', 'Peran diperbarui.');
+        // Selalu kembali ke halaman rumah tangga (bukan back()), supaya tidak mendarat di halaman lain bila Referer berubah.
+        $label = DB::table('roles')->where('key', $data['role_key'])->value('name');
+        $personName = (string) data_get($row, 'person.full_name');
+
+        return redirect()->route('household.show')->with('status', $changed
+            ? "Peran {$personName} diubah menjadi {$label}."
+            : "Peran {$personName} sudah {$label}, tidak ada yang diubah.");
     }
 
     public function removeMember(Request $request, string $member, MemberService $service): RedirectResponse

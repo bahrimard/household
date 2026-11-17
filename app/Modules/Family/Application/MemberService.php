@@ -44,12 +44,13 @@ final class MemberService
 
     /**
      * @param  string  $actorRoleKey  peran aktor di rumah tangga ini (hanya owner yang boleh memberi/mencabut owner)
+     * @return bool false bila peran sudah sama (tidak ada yang ditulis, tidak ada jejak audit)
      */
-    public function changeRole(string $householdId, string $memberId, string $roleKey, string $actorUserId, string $actorRoleKey): void
+    public function changeRole(string $householdId, string $memberId, string $roleKey, string $actorUserId, string $actorRoleKey): bool
     {
         $this->assertRole($roleKey);
 
-        DB::transaction(function () use ($householdId, $memberId, $roleKey, $actorUserId, $actorRoleKey) {
+        return DB::transaction(function () use ($householdId, $memberId, $roleKey, $actorUserId, $actorRoleKey): bool {
             $member = $this->lockedActiveMember($householdId, $memberId);
             $currentKey = $this->roleKey($member);
 
@@ -60,8 +61,14 @@ final class MemberService
                 throw new DomainRuleViolation('Rumah tangga harus memiliki sedikitnya satu pemilik. Tunjuk pemilik lain terlebih dahulu.');
             }
 
+            if ($currentKey === $roleKey) {
+                return false;
+            }
+
             $member->forceFill(['role_id' => $this->households->roleId($roleKey)])->save();
             $this->auditor->record('member.role_changed', $householdId, 'person', $member->person_id, ['from' => $currentKey, 'to' => $roleKey], $actorUserId);
+
+            return true;
         });
     }
 

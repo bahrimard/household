@@ -226,7 +226,8 @@ final class HouseholdRegionTest extends FeatureTestCase
             ->assertSee('IDR · Rupiah', false)->assertSee('Asia/Jakarta')->assertSee('WIB');
 
         World::household($owner);
-        $this->actingAs($owner)->get('/household')->assertOk()->assertSee('regionPicker', false)->assertSee('Cari wilayah');
+        $this->actingAs($owner)->get('/household/edit')->assertOk()->assertSee('regionPicker', false)->assertSee('Cari wilayah');
+        $this->actingAs($owner)->get('/household')->assertOk()->assertSee('Ubah data')->assertDontSee('regionPicker', false);
     }
 
     public function test_backfill_mengisi_kode_dari_teks_lama_bila_cocok_tunggal_dan_idempoten(): void
