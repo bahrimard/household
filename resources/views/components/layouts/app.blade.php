@@ -146,5 +146,6 @@
         </main>
     </div>
 </div>
+<div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

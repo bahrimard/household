@@ -3,6 +3,6 @@
         @csrf
         <p class="text-sm text-slate-600">Masukkan kode 6 digit dari aplikasi autentikator, atau salah satu kode pemulihan.</p>
         <x-ui.input name="code" label="Kode" required autofocus autocomplete="one-time-code" inputmode="numeric" />
-        <x-ui.button class="w-full">Verifikasi</x-ui.button>
+        <x-ui.button class="w-full" data-loading-text="Memverifikasi…">Verifikasi</x-ui.button>
     </form>
 </x-layouts.guest>

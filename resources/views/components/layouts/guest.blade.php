@@ -22,5 +22,6 @@
     </main>
     <p class="mt-8 text-center text-sm text-zinc-500">Kelola keluarga dan keuangan rumah tangga, dengan aman.</p>
 </div>
+<div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
