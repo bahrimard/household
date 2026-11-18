@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import './offline';
+import './loading';
 import regionPicker from './region-picker';
 import './table-scroll';
 import './dialog';
