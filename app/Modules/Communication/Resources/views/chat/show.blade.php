@@ -4,7 +4,7 @@
     <x-ui.card>
         <p class="mb-2 text-xs text-slate-500">Anggota: {{ implode(', ', $memberNames) }}</p>
 
-        <div x-data='chatApp(@js($config))' x-init="start()" class="flex min-h-[60vh] flex-col">
+        <div x-data="chatApp(@js($config))" x-init="start()" class="flex min-h-[60vh] flex-col">
             <div x-ref="list" class="flex-1 space-y-2 overflow-y-auto pb-2" style="max-height: 60vh" role="log" aria-live="polite" aria-label="Pesan">
                 <p x-show="messages.length === 0 && !error" class="py-6 text-center text-sm text-slate-500">Belum ada pesan.</p>
                 <template x-for="m in messages" :key="m.id">
