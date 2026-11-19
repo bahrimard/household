@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Http\Controllers;
 
 use App\Modules\Audit\Contracts\Auditor;
-use App\Modules\Family\Contracts\CurrentHousehold;
 use App\Modules\Family\Contracts\InvitationGateway;
 use App\Modules\Identity\Application\Credentials;
+use App\Modules\Identity\Application\DisplayName;
+use App\Modules\Identity\Application\InvitationJoiner;
 use App\Modules\Identity\Application\Mfa\TwoFactorService;
 use App\Modules\Identity\Application\RegisterUser;
 use App\Modules\Identity\Models\User;
-use App\Shared\Domain\DomainRuleViolation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +27,7 @@ final class AuthController
         private readonly Auditor $auditor,
         private readonly TwoFactorService $twoFactor,
         private readonly InvitationGateway $invitations,
-        private readonly CurrentHousehold $currentHousehold,
+        private readonly InvitationJoiner $joiner,
     ) {}
 
     public function showRegister(): View
@@ -173,8 +173,9 @@ final class AuthController
             throw ValidationException::withMessages(['invitation' => 'Undangan tidak berlaku lagi. Minta undangan baru kepada pengundang.']);
         }
 
+        // Nama tidak wajib: bila kosong dipakai nama dari email undangan, dan bisa diubah kapan saja di profil.
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
+            'name' => ['nullable', 'string', 'max:120'],
             'password' => ['required', 'confirmed', self::passwordRule()],
         ]);
 
@@ -182,7 +183,8 @@ final class AuthController
             throw ValidationException::withMessages(['email' => 'Email ini sudah punya akun. Masuk dengan kata sandi Anda untuk bergabung.']);
         }
 
-        $user = $register($data['name'], $preview->email, $data['password'], emailVerified: true);
+        $name = trim((string) ($data['name'] ?? '')) ?: DisplayName::fromEmail($preview->email);
+        $user = $register($name, $preview->email, $data['password'], emailVerified: true);
         $this->loginUser($request, $user, false);
         $this->auditor->record('auth.registered_via_invitation', null, 'user', $user->id, [], $user->id);
 
@@ -192,19 +194,11 @@ final class AuthController
     /** Menerima undangan atas nama pengguna yang baru masuk; kegagalan tidak menggagalkan login. */
     private function joinInvitation(User $user, string $token, bool $confirmRelationship): RedirectResponse
     {
-        try {
-            $result = $this->invitations->accept($token, (string) $user->id, $user->email, $confirmRelationship);
-        } catch (DomainRuleViolation $e) {
-            return redirect()->intended(route('dashboard'))->with('status', $e->getMessage());
-        }
+        $result = $this->joiner->join($user, $token, $confirmRelationship);
 
-        if ($result['status'] === 'accepted') {
-            $this->currentHousehold->switchTo($result['household_id']);
-
-            return redirect()->route('dashboard')->with('status', 'Selamat datang! Anda sekarang anggota rumah tangga ini.');
-        }
-
-        return redirect()->route('dashboard')->with('status', 'Undangan diterima. Menunggu persetujuan pengelola rumah tangga.');
+        return $result['joined']
+            ? redirect()->route('dashboard')->with('status', $result['message'])
+            : redirect()->intended(route('dashboard'))->with('status', $result['message']);
     }
 
     private function invitationToken(Request $request): ?string

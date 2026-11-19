@@ -69,6 +69,24 @@ final class InvitationOnboardingTest extends FeatureTestCase
         $this->get('/household')->assertOk()->assertSee('Keluarga Seamless');
     }
 
+    public function test_formulir_undangan_tidak_menanyakan_nama_dan_nama_diambil_dari_email(): void
+    {
+        [, $household, $token] = $this->ownerInvites('budi.santoso@example.test');
+
+        $this->get("/invitations/$token")->assertOk()->assertDontSee('Nama lengkap')->assertSee('Buat kata sandi');
+
+        $this->post('/register', ['invitation' => $token, 'password' => 'Rahasia-Aman-123', 'password_confirmation' => 'Rahasia-Aman-123'])
+            ->assertSessionHasNoErrors()->assertRedirect(route('dashboard'));
+
+        $user = User::query()->where('email', 'budi.santoso@example.test')->firstOrFail();
+        $this->assertSame('Budi Santoso', $user->name, 'nama awal dari email, bisa diubah di profil');
+        $this->assertDatabaseHas('persons', ['full_name' => 'Budi Santoso']);
+        $this->assertSame('member', app(MembershipLookup::class)->roleKeyFor($user->id, $household->id));
+
+        $this->put('/settings/account', ['name' => 'Budi Santoso Putra', 'locale' => 'id', 'timezone' => 'Asia/Jakarta'])->assertSessionHasNoErrors();
+        $this->assertSame('Budi Santoso Putra', $user->fresh()->name);
+    }
+
     public function test_undangan_dari_admin_membuat_akun_terverifikasi_tetapi_menunggu_persetujuan(): void
     {
         Mail::fake();

@@ -10,7 +10,6 @@ use App\Modules\Identity\Events\UserAnonymized;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Models\UserProfile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -50,8 +49,8 @@ final class AccountLifecycle
 
     public function requestDeletion(User $user, string $password): void
     {
-        if ($user->password === null || ! Hash::check($password, $user->password)) {
-            throw ValidationException::withMessages(['password' => 'Kata sandi salah.']);
+        if (! Credentials::confirms($user, $password)) {
+            throw ValidationException::withMessages(['password' => Credentials::confirmationError($user)]);
         }
 
         $user->forceFill([

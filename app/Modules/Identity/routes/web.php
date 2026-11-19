@@ -20,8 +20,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [PasswordController::class, 'showReset'])->name('password.reset');
     Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:10,1')->name('password.update');
 
-    Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
-    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+    Route::get('/auth/google', [GoogleController::class, 'redirect'])->middleware('throttle:20,1')->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->middleware('throttle:20,1')->name('google.callback');
 });
 
 Route::middleware('auth')->group(function () {
