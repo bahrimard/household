@@ -82,20 +82,24 @@ final class ProfileController
     public function updatePassword(Request $request): RedirectResponse
     {
         $user = $request->user();
-        $request->validate([
+        // Akun yang daftar lewat Google belum punya kata sandi: boleh mengaturnya tanpa kata sandi lama.
+        $hasPassword = $user->password !== null;
+        $request->validate($hasPassword ? [
             'current_password' => ['required', 'string'],
             'password' => ['required', 'confirmed', 'different:current_password', AuthController::passwordRule()],
+        ] : [
+            'password' => ['required', 'confirmed', AuthController::passwordRule()],
         ]);
-        if ($user->password === null || ! Hash::check((string) $request->input('current_password'), $user->password)) {
+        if ($hasPassword && ! Hash::check((string) $request->input('current_password'), $user->password)) {
             throw ValidationException::withMessages(['current_password' => 'Kata sandi saat ini salah.']);
         }
 
         $user->forceFill(['password' => $request->input('password')])->save();
         // Cabut sesi/token di perangkat lain.
         $this->devices->revokeOthers($user, (string) $request->cookie(DeviceRegistry::COOKIE) ?: null);
-        $this->auditor->record('auth.password_changed', null, 'user', $user->id);
+        $this->auditor->record($hasPassword ? 'auth.password_changed' : 'auth.password_set', null, 'user', $user->id);
 
-        return back()->with('status', 'Kata sandi diubah; perangkat lain telah dikeluarkan.');
+        return back()->with('status', $hasPassword ? 'Kata sandi diubah; perangkat lain telah dikeluarkan.' : 'Kata sandi diatur. Sekarang Anda bisa masuk dengan email dan kata sandi, selain Google.');
     }
 
     public function revokeDevice(Request $request, string $device): RedirectResponse

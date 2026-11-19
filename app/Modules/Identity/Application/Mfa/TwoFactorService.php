@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Application\Mfa;
 
 use App\Modules\Audit\Contracts\Auditor;
+use App\Modules\Identity\Application\Credentials;
 use App\Modules\Identity\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -39,8 +40,8 @@ final class TwoFactorService
 
     public function disable(User $user, string $password): void
     {
-        if ($user->password === null || ! Hash::check($password, $user->password)) {
-            throw ValidationException::withMessages(['password' => 'Kata sandi salah.']);
+        if (! Credentials::confirms($user, $password)) {
+            throw ValidationException::withMessages(['password' => Credentials::confirmationError($user)]);
         }
 
         $user->forceFill(['two_factor_secret' => null, 'two_factor_confirmed_at' => null, 'two_factor_recovery_codes' => null])->save();

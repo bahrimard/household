@@ -34,13 +34,19 @@
         </form>
     </x-ui.card>
 
+    @php $hasPassword = $user->password !== null; @endphp
     <x-ui.card title="Kata sandi">
+        @unless ($hasPassword)
+            <p class="mb-3 text-sm text-slate-600">Anda masuk lewat Google, jadi belum ada kata sandi. Atur satu bila ingin juga bisa masuk dengan email dan kata sandi.</p>
+        @endunless
         <form method="POST" action="{{ route('account.password') }}" class="grid gap-4 md:grid-cols-3">
             @csrf @method('PUT')
-            <x-ui.input name="current_password" type="password" label="Kata sandi saat ini" required autocomplete="current-password" />
+            @if ($hasPassword)
+                <x-ui.input name="current_password" type="password" label="Kata sandi saat ini" required autocomplete="current-password" />
+            @endif
             <x-ui.input id="new-password" name="password" type="password" label="Kata sandi baru" required autocomplete="new-password" />
             <x-ui.input name="password_confirmation" type="password" label="Ulangi kata sandi baru" required autocomplete="new-password" />
-            <div class="md:col-span-3"><x-ui.button>Ubah kata sandi</x-ui.button></div>
+            <div class="md:col-span-3"><x-ui.button>{{ $hasPassword ? 'Ubah kata sandi' : 'Atur kata sandi' }}</x-ui.button></div>
         </form>
     </x-ui.card>
 
@@ -49,7 +55,11 @@
             <p class="mb-3 text-sm text-emerald-700">Aktif.</p>
             <form method="POST" action="{{ route('account.2fa.disable') }}" class="flex items-end gap-3">
                 @csrf @method('DELETE')
-                <x-ui.input id="mfa-off-password" name="password" type="password" label="Konfirmasi kata sandi" required />
+                @if ($hasPassword)
+                    <x-ui.input id="mfa-off-password" name="password" type="password" label="Konfirmasi kata sandi" required />
+                @else
+                    <x-ui.input id="mfa-off-password" name="password" type="email" label="Ketik email akun untuk konfirmasi" required />
+                @endif
                 <x-ui.button variant="danger">Nonaktifkan</x-ui.button>
             </form>
         @elseif ($mfaSecret)
@@ -106,7 +116,11 @@
             <a href="{{ route('account.export') }}" class="btn btn-secondary">Unduh data saya (JSON)</a>
             @unless ($user->deletion_scheduled_at)
                 <form method="POST" action="{{ route('account.delete') }}" class="flex items-end gap-3">@csrf
-                    <x-ui.input id="delete-account-password" name="password" type="password" label="Konfirmasi kata sandi" required />
+                    @if ($hasPassword)
+                        <x-ui.input id="delete-account-password" name="password" type="password" label="Konfirmasi kata sandi" required />
+                    @else
+                        <x-ui.input id="delete-account-password" name="password" type="email" label="Ketik email akun untuk konfirmasi" required />
+                    @endif
                     <x-ui.button variant="danger">Hapus akun</x-ui.button>
                 </form>
             @endunless
