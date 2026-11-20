@@ -19,7 +19,7 @@
                 <h3 id="sec-alamat">Alamat utama (opsional)</h3>
                 <div class="form-grid">
                     <x-ui.select name="country_code" label="Negara" value="ID" required :options="$countries" x-model="country" />
-                    <x-ui.input name="postal_code" label="Kode pos" inputmode="numeric" autocomplete="postal-code" />
+                    @include('reference::partials.postal-code-field')
                     <x-ui.textarea name="address" label="Alamat" help="Jalan, nomor, RT/RW." wrap="span-all" />
 
                     <div class="contents" x-show="country === 'ID'" x-cloak>

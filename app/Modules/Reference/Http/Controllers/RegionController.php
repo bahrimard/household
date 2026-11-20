@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Reference\Http\Controllers;
 
 use App\Modules\Access\Contracts\AuthorizesResources;
+use App\Modules\Reference\Contracts\PostalCodeDirectory;
 use App\Modules\Reference\Contracts\RegionDirectory;
 use App\Modules\Reference\Data\RegionView;
 use App\Modules\Reference\Domain\RegionCode;
@@ -20,7 +21,7 @@ final class RegionController extends Controller
 {
     use AuthorizesResources;
 
-    public function __construct(private readonly RegionDirectory $regions) {}
+    public function __construct(private readonly RegionDirectory $regions, private readonly PostalCodeDirectory $postalCodes) {}
 
     /**
      * Tanpa parameter: daftar provinsi. `parent`: anak langsung. `q`: pencarian nama (opsional dengan `level`, `under`).
@@ -65,6 +66,20 @@ final class RegionController extends Controller
             'label' => $path->label(),
             'path' => array_map(fn (RegionView $n) => $n->toArray(), $path->nodes),
         ]);
+    }
+
+    /**
+     * Kode pos untuk satu kelurahan/desa: `data` = daftar string 5 digit (kosong bila belum ada datanya).
+     * 404 bila kode bukan kelurahan/desa yang dikenal.
+     */
+    public function postalCodes(string $code): JsonResponse
+    {
+        $this->authorizeFor('reference.view');
+
+        $region = RegionCode::isValid($code) ? $this->regions->find($code) : null;
+        abort_if($region === null || $region->level !== 4, 404);
+
+        return $this->respond($this->postalCodes->forVillage($code));
     }
 
     /** @return array<string, mixed> */
