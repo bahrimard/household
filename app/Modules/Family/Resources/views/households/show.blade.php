@@ -12,17 +12,14 @@
     $regionText = $regionLabel ?: ($household->country_code === 'ID' ? null : ($countries[$household->country_code] ?? $household->country_code));
 @endphp
 <x-layouts.app title="Rumah tangga: {{ $household->name }}" :wide="true">
-    {{-- Ringkasan --}}
-    <section class="hh-hero" aria-label="Ringkasan rumah tangga">
+    <div class="hh-layout">
+    <div class="hh-main">
+    {{-- Profil --}}
+    <section class="hh-hero" aria-label="Profil rumah tangga">
         <span class="hh-mark" aria-hidden="true"><x-ui.icon name="home" size="h-6 w-6" /></span>
         <div class="min-w-0 flex-1">
-            @if ($household->description)<p class="text-sm text-zinc-600">{{ $household->description }}</p>@endif
-            <ul class="mt-2 flex flex-wrap gap-2" aria-label="Rincian">
-                <li class="chip"><x-ui.icon name="users" size="h-4 w-4" /> {{ $members->count() }} anggota</li>
-                <li class="chip"><x-ui.icon name="wallet" size="h-4 w-4" /> {{ $household->base_currency }}</li>
-                <li class="chip"><x-ui.icon name="clock" size="h-4 w-4" /> {{ $household->timezone }}</li>
-                @if ($regionText)<li class="chip"><x-ui.icon name="map-pin" size="h-4 w-4" /> {{ $regionText }}</li>@endif
-            </ul>
+            <p class="text-sm text-zinc-600">{{ $household->description ?: 'Belum ada deskripsi rumah tangga.' }}</p>
+            @if ($myRole ?? null)<p class="mt-2 text-sm text-zinc-600">Peran Anda: <x-ui.badge :color="($roleMeta[$myRole] ?? $roleMeta['member'])['color']">{{ $roles[$myRole] ?? $myRole }}</x-ui.badge></p>@endif
         </div>
     </section>
 
@@ -39,12 +36,6 @@
 
     {{-- Anggota --}}
     <x-ui.card title="Anggota" subtitle="Keanggotaan terpisah dari relasi keluarga dan kepemilikan aset.">
-        @if ($canInvite)
-            <x-slot:actions>
-                <button type="button" class="btn btn-primary" command="show-modal" commandfor="dlg-invite"><x-ui.icon name="user-plus" size="h-4 w-4" /> Undang</button>
-                <button type="button" class="btn btn-secondary" command="show-modal" commandfor="dlg-child"><x-ui.icon name="smile" size="h-4 w-4" /> Akun anak</button>
-            </x-slot:actions>
-        @endif
 
         <ul class="rows rows-members" aria-label="Daftar anggota">
             @foreach ($members as $m)
@@ -129,7 +120,29 @@
             <div><dt>Kode pos</dt><dd @unless ($household->postal_code) class="is-empty" @endunless>{{ $household->postal_code ?: 'Belum diisi' }}</dd></div>
         </dl>
     </x-ui.card>
+    </div>
 
+    {{-- Panel samping: ringkasan dan aksi (di bawah konten utama pada layar sempit) --}}
+    <aside class="hh-side" aria-label="Ringkasan dan aksi">
+        <x-ui.card title="Ringkasan">
+            <dl class="stat-grid hh-stats">
+                <div class="stat"><span class="stat-icon" aria-hidden="true"><x-ui.icon name="users" /></span><div><dt>Anggota</dt><dd>{{ $members->count() }}</dd></div></div>
+                <div class="stat"><span class="stat-icon" aria-hidden="true"><x-ui.icon name="wallet" /></span><div><dt>Mata uang</dt><dd>{{ $household->base_currency }}</dd></div></div>
+                <div class="stat"><span class="stat-icon" aria-hidden="true"><x-ui.icon name="clock" /></span><div><dt>Zona waktu</dt><dd class="hh-stat-text">{{ $household->timezone }}</dd></div></div>
+                @if ($regionText)<div class="stat"><span class="stat-icon" aria-hidden="true"><x-ui.icon name="map-pin" /></span><div><dt>Wilayah</dt><dd class="hh-stat-text">{{ $regionText }}</dd></div></div>@endif
+            </dl>
+        </x-ui.card>
+
+        @if ($canInvite)
+            <x-ui.card title="Aksi" subtitle="Tambah orang ke rumah tangga.">
+                <div class="hh-actions">
+                    <button type="button" class="btn btn-primary" command="show-modal" commandfor="dlg-invite"><x-ui.icon name="user-plus" size="h-4 w-4" /> Undang anggota</button>
+                    <button type="button" class="btn btn-secondary" command="show-modal" commandfor="dlg-child"><x-ui.icon name="smile" size="h-4 w-4" /> Akun anak</button>
+                </div>
+            </x-ui.card>
+        @endif
+    </aside>
+    </div>
 
     {{-- ===== Dialog ===== --}}
 
