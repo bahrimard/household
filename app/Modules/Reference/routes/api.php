@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:sanctum', 'verified', 'throttle:120,1'])->prefix('reference')->name('api.reference.')->group(function () {
     Route::get('/regions', [RegionController::class, 'index'])->name('regions.index');
     Route::get('/regions/{code}', [RegionController::class, 'show'])->name('regions.show');
+    Route::get('/regions/{code}/postal-codes', [RegionController::class, 'postalCodes'])->name('regions.postal-codes');
     Route::get('/countries', [ReferenceController::class, 'countries'])->name('countries');
     Route::get('/currencies', [ReferenceController::class, 'currencies'])->name('currencies');
     Route::get('/timezones', [ReferenceController::class, 'timezones'])->name('timezones');

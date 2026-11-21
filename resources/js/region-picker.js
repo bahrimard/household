@@ -79,6 +79,12 @@ export default function regionPicker(config = {}) {
             }
             const next = LEVELS[i + 1];
             if (this[level] && next) await this.load(next, this[level]);
+            this.announceVillage();
+        },
+
+        /** Beri tahu isian kode pos (partial postal-code-field) bahwa kelurahan/desa berubah (kosong = dibersihkan). */
+        announceVillage() {
+            window.dispatchEvent(new CustomEvent('region-village-changed', { detail: { code: this.village || '' } }));
         },
 
         disabled(level) {
@@ -129,6 +135,7 @@ export default function regionPicker(config = {}) {
             this.results = [];
             this.searched = false;
             this.status = `Wilayah dipilih: ${item.label}.`;
+            this.announceVillage();
             const last = LEVELS[Math.min(codes.length, LEVELS.length) - 1];
             // Tombol hasil dilepas dari DOM saat daftar dikosongkan; pindahkan fokus ke tingkat terdalam setelah DOM stabil.
             this.$nextTick(() => window.setTimeout(() => this.$refs[last]?.focus(), 60));

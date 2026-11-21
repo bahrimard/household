@@ -17,7 +17,7 @@
             <h3 id="sec-alamat">Alamat</h3>
             <div class="form-grid">
                 <x-ui.select name="country_code" label="Negara" :value="$household->country_code" required :options="$countries" x-model="country" />
-                <x-ui.input name="postal_code" label="Kode pos" :value="$household->postal_code" inputmode="numeric" autocomplete="postal-code" />
+                @include('reference::partials.postal-code-field', ['value' => $household->postal_code])
                 <x-ui.textarea name="address" label="Alamat" :value="$household->address" help="Jalan, nomor, RT/RW." wrap="span-all" />
 
                 @if ($regionLabel)
