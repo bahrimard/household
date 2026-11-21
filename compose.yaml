@@ -55,16 +55,24 @@ services:
   redis:
     image: redis:7-alpine
 
+  # Image minio/minio (Docker Hub) dan quay.io/minio/minio tidak lagi bisa di-pull anonim
+  # (pull access denied / 401). Tag bitnamilegacy ini (build 2025-07 tanpa konsol web, jadi dipakai 2025-04) terverifikasi bisa di-pull dan
+  # disematkan; untuk dev lokal saja. Data di /bitnami/minio/data, API :9000, konsol :9001.
   minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
+    image: bitnamilegacy/minio:2025.4.22-debian-12-r1
     environment:
       MINIO_ROOT_USER: household
       MINIO_ROOT_PASSWORD: household-dev-secret
+      MINIO_DEFAULT_BUCKETS: household
     ports:
       - "9001:9001"
     volumes:
-      - miniodata:/data
+      - miniodata:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   mailpit:
     image: axllent/mailpit:latest
