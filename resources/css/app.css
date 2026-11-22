@@ -685,6 +685,8 @@ dialog.ui-dialog { margin: auto; }
 /* Spinner di dalam tombol (mewarisi warna teks tombol). */
 .spinner { width: 1.05em; height: 1.05em; flex-shrink: 0; animation: lm-spin 0.75s linear infinite; }
 @keyframes lm-spin { to { transform: rotate(360deg); } }
+/* Gerak berkurang: putaran diperlambat (bukan dihentikan) agar tetap terbaca sebagai "sedang memuat". */
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 
 /* Bilah progres tipis di atas halaman. */
 #page-progress {

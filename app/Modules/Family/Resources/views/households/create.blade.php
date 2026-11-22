@@ -19,8 +19,7 @@
                 <h3 id="sec-alamat">Alamat utama (opsional)</h3>
                 <div class="form-grid">
                     <x-ui.select name="country_code" label="Negara" value="ID" required :options="$countries" x-model="country" />
-                    @include('reference::partials.postal-code-field')
-                    <x-ui.textarea name="address" label="Alamat" help="Jalan, nomor, RT/RW." wrap="span-all" />
+                    @include('reference::partials.postal-code-field', ['country' => 'country'])
 
                     <div class="contents" x-show="country === 'ID'" x-cloak>
                         @include('reference::partials.region-picker')
@@ -29,6 +28,7 @@
                         <x-ui.input name="state" label="Provinsi / negara bagian" />
                         <x-ui.input name="regional" label="Kota / kabupaten" />
                     </div>
+                    <x-ui.textarea name="address" label="Alamat" help="Jalan, nomor, RT/RW." wrap="span-all" />
                 </div>
             </section>
 
