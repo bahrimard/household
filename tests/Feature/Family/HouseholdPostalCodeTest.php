@@ -52,6 +52,33 @@ final class HouseholdPostalCodeTest extends FeatureTestCase
             ->assertSee('postalCodeField', false);
     }
 
+    public function test_kolom_kode_pos_tepat_setelah_negara_dan_sebelum_wilayah_di_formulir_buat_dan_ubah(): void
+    {
+        $user = World::user('Budi');
+        $order = ['id="country_code"', 'id="postal_code"', 'id="province_code"', 'id="regency_code"', 'id="district_code"', 'id="village_code"', 'id="address"'];
+
+        $this->actingAs($user)->get('/households/create')->assertOk()
+            ->assertSeeInOrder($order, false)
+            ->assertSee('__POSTAL__', false)
+            ->assertSee('list="postal_code-list"', false);
+
+        $this->actingAs($user)->post('/households', $this->form())->assertSessionHasNoErrors();
+        $this->actingAs($user)->get('/household/edit')->assertOk()->assertSeeInOrder($order, false)->assertSee('__POSTAL__', false);
+    }
+
+    public function test_kode_pos_hasil_pilihan_ambigu_tersimpan_bersama_wilayah(): void
+    {
+        $user = World::user('Budi');
+
+        // 99010 dipakai dua kelurahan; pengguna memilih satu lalu kode posnya.
+        PostalCodeFixture::load([...PostalCodeFixture::ROWS, ['32.73.01.1001', '99010'], ['32.73.01.1002', '99010']]);
+        $this->actingAs($user)->post('/households', $this->form(['name' => 'Ambigu', 'village_code' => '32.73.01.1002', 'postal_code' => '99010']))->assertSessionHasNoErrors();
+
+        $h = Household::query()->where('name', 'Ambigu')->firstOrFail();
+        $this->assertSame('99010', $h->postal_code);
+        $this->assertSame('32.73.01.1002', $h->village_code);
+    }
+
     public function test_pilihan_tersedia_untuk_kelurahan_terpilih_dan_isian_manual_di_luar_pilihan_tetap_sah(): void
     {
         $user = World::user('Budi');

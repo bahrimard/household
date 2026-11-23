@@ -10,4 +10,5 @@ Route::middleware(['auth', 'verified', 'throttle:120,1'])->prefix('reference')->
     Route::get('/regions', [RegionController::class, 'index'])->name('regions.index');
     Route::get('/regions/{code}', [RegionController::class, 'show'])->name('regions.show');
     Route::get('/regions/{code}/postal-codes', [RegionController::class, 'postalCodes'])->name('regions.postal-codes');
+    Route::get('/postal-codes/{postal}', [RegionController::class, 'villagesByPostalCode'])->name('postal-codes.villages');
 });

@@ -17,8 +17,7 @@
             <h3 id="sec-alamat">Alamat</h3>
             <div class="form-grid">
                 <x-ui.select name="country_code" label="Negara" :value="$household->country_code" required :options="$countries" x-model="country" />
-                @include('reference::partials.postal-code-field', ['value' => $household->postal_code])
-                <x-ui.textarea name="address" label="Alamat" :value="$household->address" help="Jalan, nomor, RT/RW." wrap="span-all" />
+                @include('reference::partials.postal-code-field', ['value' => $household->postal_code, 'country' => 'country'])
 
                 @if ($regionLabel)
                     <p class="form-note">Wilayah tersimpan: <strong>{{ $regionLabel }}</strong></p>
@@ -33,6 +32,7 @@
                     <x-ui.input name="state" label="Provinsi / negara bagian" :value="$household->state" />
                     <x-ui.input name="regional" label="Kota / kabupaten" :value="$household->regional" />
                 </div>
+                <x-ui.textarea name="address" label="Alamat" :value="$household->address" help="Jalan, nomor, RT/RW." wrap="span-all" />
             </div>
         </section>
 

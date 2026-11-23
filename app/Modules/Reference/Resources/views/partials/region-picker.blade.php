@@ -21,8 +21,10 @@
     ];
 @endphp
 <fieldset class="span-all grid gap-4 md:grid-cols-2"
-          x-data="regionPicker({ endpoint: @js(route('reference.regions.index')), province: @js($initial['province']), regency: @js($initial['regency']), district: @js($initial['district']), village: @js($initial['village']) })">
+          x-data="regionPicker({ endpoint: @js(route('reference.regions.index')), province: @js($initial['province']), regency: @js($initial['regency']), district: @js($initial['district']), village: @js($initial['village']) })"
+          @postal-code-matches.window="applyPostal($event.detail)">
     <legend class="field-label md:col-span-2">Wilayah (alamat di Indonesia)</legend>
+    <p class="field-help md:col-span-2" x-show="matches" x-cloak>Pilihan dibatasi pada kelurahan atau desa dengan kode pos <strong x-text="postal"></strong>. <button type="button" class="link" @click="releaseFilter()">Tampilkan semua wilayah</button></p>
 
     <div class="md:col-span-2">
         <label for="{{ $uid }}-search" class="field-label">Cari wilayah</label>
