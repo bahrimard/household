@@ -148,6 +148,7 @@ final class CalendarController
             'myRsvp' => $participants->firstWhere('person_id', $myPersonId)?->rsvp,
             'reminders' => Reminder::query()->where('event_id', $model->id)->where('user_id', $userId)->orderBy('offset_minutes')->get(),
             'next' => $next,
+            'recurrenceText' => $model->recurrence_rule === null ? null : $model->rule()->describe(),
             'canManage' => $this->access->canManageEvent($userId, $model),
             'canComplete' => $model->isTask() && $this->access->canCompleteTask($userId, $model),
             'responsible' => $model->responsible_person_id === null ? null : ($this->people->findPerson($model->responsible_person_id)?->fullName),

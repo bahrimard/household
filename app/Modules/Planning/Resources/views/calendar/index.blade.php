@@ -33,25 +33,36 @@
     <div class="grid gap-4 xl:grid-cols-4">
         <div class="min-w-0 xl:col-span-3">
             @if ($view === 'month')
-                <div class="overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200">
-                    <div class="grid min-w-[40rem] grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-medium text-slate-500">
+                <div class="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+                    <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-medium text-slate-500">
                         @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $d)<div class="py-2">{{ $d }}</div>@endforeach
                     </div>
-                    <div class="grid min-w-[40rem] grid-cols-7">
+                    <div class="grid grid-cols-7">
                         @for ($day = $gridStart; $day->lessThan($gridEnd); $day = $day->addDay())
                             @php($key = $day->format('Y-m-d'))
-                            <div @class(['min-h-24 border-b border-r border-slate-100 p-1 text-xs', 'bg-slate-50 text-slate-600' => $day->month !== $date->month])>
-                                <a href="{{ route('calendar.index', ['view' => 'week', 'date' => $key]) }}" @class(['inline-flex h-6 w-6 items-center justify-center rounded-full', 'bg-brand-600 text-white' => $key === $today]) @if ($key === $today) aria-current="date" @endif>{{ $day->day }}</a>
-                                @foreach (array_slice($byDay[$key] ?? [], 0, 3) as $item)
-                                    <a href="{{ route('calendar.events.show', $item['event']->id) }}" class="mt-0.5 block truncate rounded px-1 py-0.5 text-white {{ $item['done'] || $item['event']->status === 'cancelled' ? 'line-through opacity-60' : '' }}" style="background-color: {{ $item['event']->calendar->color }}">{{ $item['event']->title }}</a>
+                            @php($dayItems = $byDay[$key] ?? [])
+                            <div @class(['min-h-16 min-w-0 border-b border-r border-slate-100 p-0.5 text-xs sm:min-h-24 sm:p-1', 'bg-slate-50 text-slate-600' => $day->month !== $date->month])>
+                                <a href="{{ route('calendar.index', ['view' => 'week', 'date' => $key]) }}" @class(['inline-flex h-6 w-6 items-center justify-center rounded-full', 'bg-brand-600 text-white' => $key === $today]) @if ($key === $today) aria-current="date" @endif @if (count($dayItems) > 0) aria-label="{{ $day->day }}, {{ count($dayItems) }} acara" @endif>{{ $day->day }}</a>
+                                {{-- Layar kecil: titik berwarna per acara (judul ada di tampilan minggu); sm ke atas: chip judul. --}}
+                                @if (count($dayItems) > 0)
+                                    <div class="mt-1 flex flex-wrap gap-0.5 sm:hidden" aria-hidden="true">
+                                        @foreach (array_slice($dayItems, 0, 4) as $item)
+                                            <span class="h-2 w-2 rounded-full {{ $item['done'] || $item['event']->status === 'cancelled' ? 'opacity-40' : '' }}" style="background-color: {{ $item['event']->calendar->color }}"></span>
+                                        @endforeach
+                                        @if (count($dayItems) > 4)<span class="text-[10px] leading-2 text-slate-500">+{{ count($dayItems) - 4 }}</span>@endif
+                                    </div>
+                                @endif
+                                @foreach (array_slice($dayItems, 0, 3) as $item)
+                                    <a href="{{ route('calendar.events.show', $item['event']->id) }}" class="mt-0.5 hidden truncate rounded px-1 py-0.5 text-white sm:block {{ $item['done'] || $item['event']->status === 'cancelled' ? 'line-through opacity-60' : '' }}" style="background-color: {{ $item['event']->calendar->color }}">{{ $item['event']->title }}</a>
                                 @endforeach
-                                @if (count($byDay[$key] ?? []) > 3)
-                                    <a href="{{ route('calendar.index', ['view' => 'week', 'date' => $key]) }}" class="mt-0.5 block text-slate-500">+{{ count($byDay[$key]) - 3 }} lagi</a>
+                                @if (count($dayItems) > 3)
+                                    <a href="{{ route('calendar.index', ['view' => 'week', 'date' => $key]) }}" class="mt-0.5 hidden text-slate-500 sm:block">+{{ count($dayItems) - 3 }} lagi</a>
                                 @endif
                             </div>
                         @endfor
                     </div>
                 </div>
+                <p class="mt-2 text-xs text-slate-600 sm:hidden">Ketuk tanggal untuk melihat judul acaranya.</p>
             @else
                 @php($days = $view === 'week' ? collect(range(0, 6))->map(fn ($i) => $gridStart->addDays($i)->format('Y-m-d'))->all() : array_keys($byDay))
                 <div class="space-y-3">

@@ -75,6 +75,25 @@ final class EventTest extends PlanningTestCase
             ->assertDontSee('<script>alert(1)</script>', false)->assertSee('&lt;script&gt;', false);
     }
 
+    public function test_detail_acara_berulang_menampilkan_kalimat_bukan_rrule_mentah(): void
+    {
+        $event = $this->makeEvent($this->owner, [], null, RecurrenceRule::make('WEEKLY', count: 3));
+
+        $this->actingAs($this->owner)->get('/calendar/events/'.$event->id)->assertOk()
+            ->assertSee('Setiap minggu, 3 kali')->assertDontSee('FREQ=WEEKLY', false);
+    }
+
+    public function test_tampilan_bulan_menyediakan_titik_untuk_layar_kecil_dan_judul_untuk_layar_lebar(): void
+    {
+        $this->makeEvent($this->owner, ['title' => 'Arisan RT', 'starts_at' => '2026-12-10T19:00', 'ends_at' => '2026-12-10T21:00']);
+
+        $this->actingAs($this->owner)->get('/calendar?view=month&date=2026-12-10')->assertOk()
+            ->assertSee('Arisan RT')
+            ->assertSee('sm:hidden', false)
+            ->assertSee('1 acara', false)
+            ->assertDontSee('min-w-[40rem]', false);
+    }
+
     public function test_peserta_harus_anggota_rumah_tangga_yang_sama(): void
     {
         $other = World::user('Orang Luar');
