@@ -12,7 +12,7 @@
             @if ($event->category)<dt class="text-slate-500">Kategori</dt><dd>{{ $event->category }}</dd>@endif
             <dt class="text-slate-500">Prioritas</dt><dd>{{ ['low' => 'Rendah', 'normal' => 'Normal', 'high' => 'Tinggi'][$event->priority] }}</dd>
             @if ($responsible)<dt class="text-slate-500">Penanggung jawab</dt><dd>{{ $responsible }}</dd>@endif
-            @if ($event->recurrence_rule)<dt class="text-slate-500">Pengulangan</dt><dd><code class="text-xs">{{ $event->recurrence_rule }}</code></dd>@endif
+            @if ($event->recurrence_rule)<dt class="text-slate-500">Pengulangan</dt><dd>{{ $recurrenceText }}</dd>@endif
         </dl>
         @if ($event->description)<p class="mt-3 whitespace-pre-line text-sm text-slate-700">{{ $event->description }}</p>@endif
 

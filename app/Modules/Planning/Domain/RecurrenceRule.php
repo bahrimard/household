@@ -160,6 +160,58 @@ final readonly class RecurrenceRule
         return implode(';', $out);
     }
 
+    private const DAY_NAMES = ['MO' => 'Senin', 'TU' => 'Selasa', 'WE' => 'Rabu', 'TH' => 'Kamis', 'FR' => 'Jumat', 'SA' => 'Sabtu', 'SU' => 'Minggu'];
+
+    private const MONTH_NAMES = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    /** Kalimat bahasa Indonesia untuk pengguna, mis. "Setiap minggu pada Senin dan Rabu, 3 kali". */
+    public function describe(): string
+    {
+        $unit = ['DAILY' => 'hari', 'WEEKLY' => 'minggu', 'MONTHLY' => 'bulan', 'YEARLY' => 'tahun'][$this->freq];
+        $text = $this->interval === 1 ? "Setiap {$unit}" : "Setiap {$this->interval} {$unit}";
+
+        if ($this->byDay !== []) {
+            $text .= ' pada '.$this->joinList(array_map($this->describeDay(...), $this->byDay));
+        }
+        if ($this->count !== null) {
+            $text .= ", {$this->count} kali";
+        }
+        $until = $this->untilDate ?? $this->untilAt?->utc()->format('Y-m-d');
+        if ($until !== null) {
+            [$y, $m, $d] = array_map('intval', explode('-', $until));
+            $text .= ', sampai '.$d.' '.self::MONTH_NAMES[$m].' '.$y;
+        }
+
+        return $text;
+    }
+
+    private function describeDay(string $token): string
+    {
+        preg_match('/^([+-]?\d{1,2})?(MO|TU|WE|TH|FR|SA|SU)$/', $token, $m);
+        $day = self::DAY_NAMES[$m[2]];
+        if ($m[1] === '') {
+            return $day;
+        }
+        $nth = (int) $m[1];
+
+        return match (true) {
+            $nth === -1 => "{$day} terakhir",
+            $nth < 0 => $day.' ke-'.abs($nth).' dari akhir',
+            default => "{$day} ke-{$nth}",
+        };
+    }
+
+    /** @param  list<string>  $items */
+    private function joinList(array $items): string
+    {
+        if (count($items) <= 1) {
+            return $items[0] ?? '';
+        }
+        $last = array_pop($items);
+
+        return implode(', ', $items).' dan '.$last;
+    }
+
     public function isFinite(): bool
     {
         return $this->count !== null || $this->untilDate !== null || $this->untilAt !== null;
