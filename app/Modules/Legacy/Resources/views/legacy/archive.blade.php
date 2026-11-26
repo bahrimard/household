@@ -10,7 +10,7 @@
                         <a href="{{ $item['type'] === 'will' ? route('will.show', $item['id']) : route('documents.show', $item['id']) }}" class="flex items-center justify-between gap-3 py-3 hover:bg-slate-50">
                             <span class="min-w-0 truncate font-medium">{{ $item['title'] }}</span>
                             <span class="flex shrink-0 items-center gap-2 text-xs text-slate-500">
-                                <x-ui.badge>{{ $item['category'] }}</x-ui.badge> {{ $item['owner'] }}
+                                <x-ui.badge>{{ \App\Modules\Legacy\Application\DocumentService::CATEGORY_LABELS[$item['category']] ?? $item['category'] }}</x-ui.badge> {{ $item['owner'] }}
                             </span>
                         </a>
                     </li>
