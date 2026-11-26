@@ -35,6 +35,12 @@ final class DocumentService
 {
     public const CATEGORIES = ['identity', 'legal', 'financial', 'medical', 'legacy', 'other'];
 
+    /** Label tampilan (Bahasa Indonesia) untuk tiap kategori; kunci harus sama dengan CATEGORIES. */
+    public const CATEGORY_LABELS = [
+        'identity' => 'Identitas', 'legal' => 'Hukum', 'financial' => 'Keuangan',
+        'medical' => 'Medis', 'legacy' => 'Warisan', 'other' => 'Lainnya',
+    ];
+
     public const CLASSIFICATIONS = ['shared', 'restricted', 'private', 'highly_sensitive'];
 
     public const MAX_SHARE_DAYS = 365;

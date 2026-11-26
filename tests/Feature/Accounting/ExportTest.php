@@ -100,6 +100,19 @@ final class ExportTest extends FeatureTestCase
         }
     }
 
+    public function test_semua_ekspor_keuangan_tidak_boleh_disimpan_cache_bersama(): void
+    {
+        [$user] = $this->scenario();
+
+        foreach (['xlsx', 'csv', 'pdf'] as $format) {
+            $response = $this->actingAs($user)->get("/finance/reports/balance-sheet?format={$format}&as_of=2026-03-31")->assertOk();
+            $cache = (string) $response->headers->get('Cache-Control');
+            $this->assertStringContainsString('private', $cache, $format);
+            $this->assertStringContainsString('no-store', $cache, $format);
+            $this->assertStringNotContainsString('public', $cache, $format);
+        }
+    }
+
     public function test_pdf_tidak_tersedia_untuk_arus_kas_dan_format_asing_ditolak(): void
     {
         [$user] = $this->scenario();

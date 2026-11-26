@@ -13,9 +13,12 @@ final class PdfReport
     /** @param  array<string, mixed>  $data */
     public static function download(string $view, array $data, string $filename, string $paper = 'a4', string $orientation = 'portrait'): Response
     {
-        return Pdf::setOption(['isRemoteEnabled' => false, 'defaultFont' => 'DejaVu Sans'])
+        $response = Pdf::setOption(['isRemoteEnabled' => false, 'defaultFont' => 'DejaVu Sans'])
             ->loadView($view, $data)
             ->setPaper($paper, $orientation)
             ->download(pathinfo($filename, PATHINFO_FILENAME).'.pdf');
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
     }
 }

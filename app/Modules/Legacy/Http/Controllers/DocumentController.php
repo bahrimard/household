@@ -106,7 +106,6 @@ final class DocumentController
             'canManage' => $this->access->canManageDocument($userId, $model),
             'shares' => $isOwner ? $this->decorateShares($this->documents->activeShares($model, $userId)) : [],
             'candidates' => $isOwner ? $this->shareCandidates($userId) : [],
-            'categories' => DocumentService::CATEGORIES,
         ]);
     }
 
