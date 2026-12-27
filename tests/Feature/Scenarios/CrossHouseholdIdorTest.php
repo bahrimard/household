@@ -107,7 +107,7 @@ final class CrossHouseholdIdorTest extends FeatureTestCase
         $this->ids['calendar'] = (string) DB::table('calendars')->where('household_id', $h)->where('name', 'Kalender '.$s)->value('id');
         $this->post('/calendar/events', ['kind' => 'event', 'title' => 'ACARA '.$s, 'starts_at' => '2026-12-01T10:00', 'ends_at' => '2026-12-01T11:00', 'timezone' => 'Asia/Jakarta', 'participants' => [$memberPerson]])->assertSessionHasNoErrors();
         $this->ids['event'] = (string) DB::table('events')->where('household_id', $h)->where('title', 'ACARA '.$s)->value('id');
-        $this->post('/calendar/reminders', ['title' => 'Pengingat '.$s, 'remind_at' => '2026-12-01T09:00', 'channel' => 'in_app'])->assertSessionHasNoErrors();
+        $this->post('/calendar/reminders', ['title' => 'Pengingat '.$s, 'remind_at' => now('Asia/Jakarta')->addDays(30)->format('Y-m-d\T09:00'), 'channel' => 'in_app'])->assertSessionHasNoErrors();
         $this->ids['reminder'] = (string) DB::table('reminders')->where('user_id', $this->ownerA->id)->value('id');
         $this->ids['notification'] = (string) (DB::table('notifications')->where('user_id', $this->memberA->id)->value('id') ?? (string) Str::uuid7());
         // Obrolan
