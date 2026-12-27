@@ -446,4 +446,18 @@ final class DocumentTest extends LegacyTestCase
         $this->login($this->owner)->get('/documents/create')->assertOk()->assertSee('Unggah dan enkripsi');
         $this->login($this->owner)->get('/documents/'.Str::uuid())->assertNotFound();
     }
+
+    public function test_kategori_tampil_dengan_label_indonesia_bukan_slug_mentah(): void
+    {
+        $this->login($this->owner)->post('/documents', [
+            'title' => 'Akta Nikah', 'category' => 'identity', 'classification' => 'shared', 'file' => $this->pdf('akta.pdf'),
+            'legacy_shareable' => '1',
+        ])->assertRedirect();
+        $document = Document::query()->firstOrFail();
+
+        $this->login($this->owner)->get('/documents')->assertOk()->assertSee('Identitas')->assertDontSee('>identity<', false);
+        $this->login($this->owner)->get('/legacy/archive')->assertOk()->assertSee('Identitas')->assertDontSee('>identity<', false);
+        $detail = $this->login($this->owner)->get('/documents/'.$document->id)->assertOk();
+        $detail->assertSee('Identitas')->assertSee('Hukum')->assertDontSee('>identity<', false)->assertDontSee('>legal<', false);
+    }
 }

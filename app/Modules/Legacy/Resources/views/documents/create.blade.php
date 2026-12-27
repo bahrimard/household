@@ -4,7 +4,7 @@
             @csrf
             <x-ui.input name="title" label="Judul" maxlength="200" required />
             <x-ui.select name="category" label="Kategori" value="legal"
-                         :options="['identity' => 'Identitas', 'legal' => 'Hukum', 'financial' => 'Keuangan', 'medical' => 'Medis', 'legacy' => 'Warisan', 'other' => 'Lainnya']" />
+                         :options="\App\Modules\Legacy\Application\DocumentService::CATEGORY_LABELS" />
             <x-ui.select name="classification" label="Klasifikasi" value="highly_sensitive"
                          :options="['highly_sensitive' => 'Sangat sensitif (hanya saya)', 'private' => 'Pribadi (hanya saya)', 'restricted' => 'Terbatas (anggota berizin)', 'shared' => 'Bersama rumah tangga']" />
             <x-ui.input name="file" type="file" label="Berkas (PDF, JPG, PNG, WebP, TXT, DOCX; maks. 20 MB)" required />

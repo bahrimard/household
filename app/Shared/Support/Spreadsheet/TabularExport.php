@@ -28,9 +28,14 @@ final class TabularExport
         $path = self::write($format, $headers, $rows, $sheetName);
         $name = pathinfo($filename, PATHINFO_FILENAME).'.'.$format;
 
-        return response()->download($path, $name, [
+        $response = response()->download($path, $name, [
             'Content-Type' => $format === 'csv' ? 'text/csv; charset=UTF-8' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         ])->deleteFileAfterSend(true);
+
+        // Isi ekspor adalah data keuangan/pribadi: jangan pernah disimpan oleh cache bersama (BinaryFileResponse bawaannya "public").
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
     }
 
     /**

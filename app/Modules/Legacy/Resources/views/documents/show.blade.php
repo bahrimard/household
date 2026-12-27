@@ -11,7 +11,7 @@
             </x-slot:actions>
         @endif
         <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <x-ui.badge>{{ $document->category }}</x-ui.badge>
+            <x-ui.badge>{{ \App\Modules\Legacy\Application\DocumentService::CATEGORY_LABELS[$document->category] ?? $document->category }}</x-ui.badge>
             @if ($document->classification === 'highly_sensitive')<x-ui.badge color="red">sangat sensitif</x-ui.badge>@endif
             @if ($document->legacy_shareable)<x-ui.badge color="blue">arsip warisan</x-ui.badge>@endif
             @unless ($isOwner)<x-ui.badge color="amber">dibagikan kepada Anda (hanya baca)</x-ui.badge>@endunless
@@ -47,7 +47,7 @@
                 @csrf @method('PUT')
                 <input type="hidden" name="_dialog" value="doc-edit">
                 <x-ui.input name="title" label="Judul" :value="$document->title" maxlength="200" required />
-                <x-ui.select name="category" label="Kategori" :value="$document->category" :options="array_combine($categories, $categories)" />
+                <x-ui.select name="category" label="Kategori" :value="$document->category" :options="\App\Modules\Legacy\Application\DocumentService::CATEGORY_LABELS" />
                 <x-ui.select name="classification" label="Klasifikasi" :value="$document->classification"
                              :options="['highly_sensitive' => 'Sangat sensitif', 'private' => 'Pribadi', 'restricted' => 'Terbatas', 'shared' => 'Bersama rumah tangga']" />
                 <label class="span-all flex items-center gap-3 text-sm"><input type="checkbox" name="legacy_shareable" value="1" @checked($document->legacy_shareable)> Arsip warisan</label>
