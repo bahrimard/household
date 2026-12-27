@@ -127,7 +127,7 @@ final class AccountDeletionLifecycleTest extends FeatureTestCase
         // Kalender: kalender pribadi, acara, pengingat.
         $this->post('/calendar/calendars', ['name' => 'ZQ-kalender', 'color' => '#336699', 'scope' => 'personal', 'visibility' => 'private'])->assertSessionHasNoErrors();
         $this->post('/calendar/events', ['kind' => 'event', 'title' => 'ZQ-acara', 'description' => 'ZQ-deskripsi-acara', 'location' => 'ZQ-lokasi-acara', 'starts_at' => '2026-12-01T10:00', 'ends_at' => '2026-12-01T11:00', 'timezone' => 'Asia/Jakarta'])->assertSessionHasNoErrors();
-        $this->post('/calendar/reminders', ['title' => 'ZQ-pengingat', 'remind_at' => '2026-12-01T09:00', 'channel' => 'in_app'])->assertSessionHasNoErrors();
+        $this->post('/calendar/reminders', ['title' => 'ZQ-pengingat', 'remind_at' => now('Asia/Jakarta')->addDays(30)->format('Y-m-d\T09:00'), 'channel' => 'in_app'])->assertSessionHasNoErrors();
 
         // Media: foto dengan keterangan.
         $jpeg = (function () {

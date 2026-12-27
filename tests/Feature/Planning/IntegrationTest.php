@@ -91,7 +91,7 @@ final class IntegrationTest extends PlanningTestCase
     public function test_widget_tidak_menampilkan_acara_yang_tidak_boleh_dilihat_anak(): void
     {
         $child = World::member($this->household, $this->owner, 'child', 'Anak');
-        $this->makeEvent($this->owner, ['title' => 'Urusan Dewasa', 'starts_at' => now('Asia/Jakarta')->addDay()->format('Y-m-d\T10:00')]);
+        $this->makeEvent($this->owner, ['title' => 'Urusan Dewasa', 'starts_at' => now('Asia/Jakarta')->addDay()->format('Y-m-d\T10:00'), 'ends_at' => null]);
 
         $this->actingAs($child)->get('/')->assertOk()->assertDontSee('Urusan Dewasa');
     }
