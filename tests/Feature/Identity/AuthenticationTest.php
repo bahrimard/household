@@ -87,6 +87,22 @@ final class AuthenticationTest extends FeatureTestCase
         $this->assertGuest();
     }
 
+    public function test_email_verifikasi_berbahasa_indonesia(): void
+    {
+        $user = World::user('Siti Aminah');
+
+        $mail = (new VerifyEmail)->toMail($user);
+        $html = (string) $mail->render();
+
+        $this->assertSame('Verifikasi alamat email Anda', $mail->subject);
+        $this->assertStringContainsString('Halo Siti Aminah', $html);
+        $this->assertStringContainsString('Verifikasi email', $html);
+        $this->assertStringContainsString('/email/verify/'.$user->id.'/', $html);
+        foreach (['Verify Email Address', 'Regards', 'Hello!', 'All rights reserved', 'trouble clicking'] as $english) {
+            $this->assertStringNotContainsString($english, $html);
+        }
+    }
+
     public function test_halaman_aplikasi_wajib_login_dan_email_terverifikasi(): void
     {
         $this->get('/')->assertRedirect('/login');
